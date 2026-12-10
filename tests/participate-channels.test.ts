@@ -1,8 +1,8 @@
-// Participate, "Four ways to join in" (#channels): the heading and the 2 x 2 tiles are one centred
-// block, the tiles sized to their content rather than stretched to fill the window (the md tile size,
-// tests/tile-size.test.tsx), on a narrower centred grid; and every two-by-two tile grid is one column
-// on phones. Source-level checks (jsdom has no layout); the measured sizes are in the change's
-// screenshots.
+// Participate, "Four ways to join in" (#channels): the same section and tiles as Sponsors and
+// Contribute "#ways" (the lg tile size, tests/tile-size.test.tsx): a full-width Paper fill stack with
+// a left-aligned heading, the tiles sized to their content rather than stretched to fill the window;
+// and every two-by-two tile grid is one column on phones. Source-level checks (jsdom has no layout);
+// the measured sizes are in the change's screenshots.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
@@ -10,19 +10,28 @@ const css = readFileSync('src/styles/pages.css', 'utf8');
 const base = readFileSync('src/styles/base.css', 'utf8');
 const layout = readFileSync('src/layouts/BaseLayout.astro', 'utf8');
 const page = readFileSync('src/views/community/participate/Page.tsx', 'utf8');
+const sponsors = readFileSync('src/components/sections/Sponsorship.tsx', 'utf8');
 
 describe('Participate channel tiles', () => {
-  it('the section is a content-sized fill stack with a centred heading', () => {
-    expect(page).toMatch(/<Section id="channels"[^>]*className="ml-fill-stack ml-fill-stack--fit"/);
-    expect(page).toMatch(/id="channels-title"\s+align="center"/);
-    expect(page).toMatch(/<IconCards\s+layout="pairs"\s+size="md"/);
+  it('the section is the same fill stack as Sponsors #ways, with a left-aligned heading and lg tiles', () => {
+    // the <Section …> and <SectionHeader …/> tags of a section, attributes in any order
+    const tag = (src: string, name: string, id: string) =>
+      src.match(new RegExp(`<${name}\\b(?:[^>]*?)\\bid="${id}"[^>]*>`))?.[0] ?? '';
+    const attrs = (t: string) => Object.fromEntries([...t.matchAll(/(\w+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+    const mine = attrs(tag(page, 'Section', 'channels'));
+    const ref = attrs(tag(sponsors, 'Section', 'ways'));
+    for (const k of ['theme', 'width', 'className']) expect(mine[k], k).toBe(ref[k]);
+    expect(mine.className).toBe('ml-fill-stack');
+    // the heading: no alignment of its own, like Sponsors (left-aligned by default)
+    expect(tag(page, 'SectionHeader', 'channels-title')).not.toBe('');
+    expect(attrs(tag(page, 'SectionHeader', 'channels-title')).align).toBeUndefined();
+    expect(attrs(tag(sponsors, 'SectionHeader', 'ways-title')).align).toBeUndefined();
+    expect(page).toMatch(/<IconCards\s+layout="pairs"\s+size="lg"/);
   });
 
-  it('the fit stack caps and centres the grid and the lead', () => {
-    expect(css).toMatch(
-      /\.ml-fill-stack--fit \.ml-scards--pairs \{\s*width: 100%;\s*max-width: 1040px;\s*margin-inline: auto;\s*\}/,
-    );
-    expect(css).toMatch(/\.ml-fill-stack--fit \.ml-section-head--center \.ml-lead \{\s*max-width: 60ch;\s*\}/);
+  it('the narrow centred grid of the old fit stack is gone', () => {
+    expect(css).not.toMatch(/\.ml-fill-stack--fit/);
+    expect(page).not.toMatch(/ml-fill-stack--fit/);
   });
 
   it('the overrides come after what they override, at the same selector prefix', () => {

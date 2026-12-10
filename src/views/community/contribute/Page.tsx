@@ -51,8 +51,13 @@ export default function ContributePage() {
         <Reasons items={contributeReasons} />
       </Section>
 
-      <Section id="ways" theme="paper" width="wide" className="ml-fill-stack">
-        <SectionHeader eyebrow="Ways to help" title="Four ways to help." />
+      <Section id="ways" theme="paper" width="wide" labelledBy="ways-title" className="ml-fill-stack">
+        <SectionHeader
+          id="ways-title"
+          eyebrow="Ways to help"
+          title="Four ways to help."
+          lead="Fix a bug or build a feature, improve the docs, review and triage, or help shape the roadmap. Issues labelled “good first issue” are a good place to start."
+        />
         <IconCards
           layout="pairs"
           size="lg"

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-// Two-by-two tiles with a tile size (IconCards layout="pairs" size="md" | "lg"): one component draws
-// the four-card sets on Participate (#channels, md), Contribute and Sponsors (#ways, lg). The tiles
-// keep their content size (at least the size's height) instead of stretching to fill the window, and
-// keep the width their section gives them. jsdom has no layout: the component is rendered, the CSS
+// Two-by-two tiles with a tile size (IconCards layout="pairs" size="lg"): one component and one size
+// draw the four-card sets on Participate (#channels), Contribute and Sponsors (#ways), so the three
+// look the same (Sponsors is the reference). The tiles keep their content size (at least the size's
+// height) instead of stretching to fill the window, and keep the width their section gives them. jsdom has no layout: the component is rendered, the CSS
 // and the pages are checked at source level; the measured sizes are in the change's screenshots.
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -26,7 +26,7 @@ describe('IconCards tile size', () => {
   afterEach(cleanup);
 
   it('a sized pairs grid carries its size; the tiles keep their copy, links, icons and accents', () => {
-    for (const size of ['md', 'lg'] as const) {
+    for (const size of ['lg'] as const) {
       const ul = grid({ size });
       expect(ul.className).toBe('ml-scards ml-scards--bento ml-scards--pairs');
       expect(ul.dataset.size).toBe(size);
@@ -49,14 +49,14 @@ describe('IconCards tile size', () => {
     cleanup();
     expect(grid({ layout: 'bento', size: 'lg' }).hasAttribute('data-size')).toBe(false);
     cleanup();
-    expect(grid({ layout: 'row', size: 'md' }).hasAttribute('data-size')).toBe(false);
+    expect(grid({ layout: 'row', size: 'lg' }).hasAttribute('data-size')).toBe(false);
   });
 
-  it('each size sets its padding, minimum height and corner-mark inset; lg is the larger', () => {
+  it('lg sets the padding, minimum height and corner-mark inset; it is the only size', () => {
     const block = (s: string) => css.match(new RegExp(`\\.ml-scards--pairs\\[data-size='${s}'\\] \\{([^}]*)\\}`))![1];
-    expect(block('md')).toMatch(/--tile-pad: 26px 28px;/);
+    expect(css.match(/\.ml-scards--pairs\[data-size='[a-z]+'\] \{/g)).toEqual([".ml-scards--pairs[data-size='lg'] {"]);
     expect(block('lg')).toMatch(/--tile-pad: 34px 38px;/);
-    expect(block('md')).toMatch(/--tile-min: 0;/);
+    expect(block('lg')).toMatch(/--tile-mark: 32px;/);
     expect(block('lg')).toMatch(/--tile-min: clamp\(260px, min\(20vw, 30svh\), 300px\);/);
     expect(css).toMatch(
       /main:has\(\[data-snap\]\) \.ml-fill-stack \.ml-scards--pairs\[data-size\] > li > \.ml-scard \{\s*min-height: var\(--tile-min\);\s*padding: var\(--tile-pad\);/,
@@ -85,19 +85,18 @@ describe('tile size on short windows and below the desktop', () => {
     const at = css.indexOf(
       `@media ${q} {\n  main:has([data-snap]) .ml-fill-stack > .ml-container > .ml-scards--pairs[data-size]`,
     );
-    const alt = at > -1 ? at : css.indexOf(`@media ${q} {\n  .ml-scards--pairs[data-size='lg']`);
+    const alt = at > -1 ? at : css.indexOf(`@media ${q} {\n  .ml-scards--pairs[data-size]`);
     expect(alt, q).toBeGreaterThan(-1);
     return css.slice(alt, css.indexOf('\n}\n', alt));
   };
-  it('short windows: every size compact, lg a step larger, after the compact rule it overrides', () => {
+  it('short windows: the tiles go compact, with a height from the window, at the fill-stack prefix', () => {
     const short = media('(max-height: 880px) and (min-width: 961px)');
-    const compact = short.search(/\.ml-scards--pairs\[data-size\] > li > \.ml-scard \{\s*min-height: 0;\s*padding: 16px 22px;/);
-    const lg = short.search(/\[data-size='lg'\] > li > \.ml-scard \{\s*min-height: min\(26svh, 230px\);\s*padding: 20px 26px;/);
-    expect(compact).toBeGreaterThan(-1);
-    expect(lg).toBeGreaterThan(compact);
+    expect(short).toMatch(
+      /main:has\(\[data-snap\]\) \.ml-fill-stack \.ml-scards--pairs\[data-size\] > li > \.ml-scard \{\s*min-height: min\(26svh, 230px\);\s*padding: 20px 26px;/,
+    );
   });
-  it('tablets and phones: lg keeps more padding than the base tile', () => {
-    expect(media('(max-width: 960px)')).toMatch(/\[data-size='lg'\] > li > \.ml-scard \{\s*padding: 28px;/);
+  it('tablets and phones: a sized tile keeps more padding than the base tile', () => {
+    expect(media('(max-width: 960px)')).toMatch(/\.ml-scards--pairs\[data-size\] > li > \.ml-scard \{\s*padding: 28px;/);
   });
 });
 
@@ -106,17 +105,49 @@ describe('the four-card sets use the shared sized tiles', () => {
     const src = readFileSync(file, 'utf8');
     expect(src, file).toMatch(new RegExp(`<IconCards\\s+layout="pairs"\\s+size="${size}"\\s+label="${label}"`));
   };
-  it('Participate: md; Contribute and Sponsors: lg', () => {
-    uses('src/views/community/participate/Page.tsx', 'Ways to take part', 'md');
+  it('Participate, Contribute and Sponsors: all lg', () => {
+    uses('src/views/community/participate/Page.tsx', 'Ways to take part', 'lg');
     uses('src/views/community/contribute/Page.tsx', 'Ways to contribute', 'lg');
     uses('src/components/sections/Sponsorship.tsx', 'Ways to sponsor', 'lg');
   });
-  it('Contribute and Sponsors keep their full-width section (no narrow --fit cap)', () => {
+  it('all three sit in the same full-width Paper fill stack with a left-aligned heading (as Sponsors)', () => {
+    const participate = readFileSync('src/views/community/participate/Page.tsx', 'utf8');
+    expect(participate).toMatch(
+      /<Section id="channels" theme="paper" width="wide" labelledBy="channels-title" className="ml-fill-stack">/,
+    );
+    expect(participate).not.toMatch(/id="channels-title"\s+align="center"/);
+    expect(css).not.toMatch(/ml-fill-stack--fit/);
     expect(readFileSync('src/views/community/contribute/Page.tsx', 'utf8')).toMatch(
-      /<Section id="ways" theme="paper" width="wide" className="ml-fill-stack">/,
+      /<Section id="ways" theme="paper" width="wide" labelledBy="ways-title" className="ml-fill-stack">/,
     );
     expect(readFileSync('src/components/sections/Sponsorship.tsx', 'utf8')).toMatch(
       /<Section id="ways" theme="paper" width="wide" labelledBy="ways-title" className="ml-fill-stack">/,
     );
+  });
+});
+
+describe('every four-card heading has a lead under it', () => {
+  // the <SectionHeader …/> of a section (attributes in any order) and its lead
+  const lead = (file: string, id: string) => {
+    const tag = readFileSync(file, 'utf8').match(new RegExp(`<SectionHeader\\b[^>]*?\\bid="${id}"[^>]*/>`))?.[0] ?? '';
+    return tag.match(/\blead="([^"]*)"/)?.[1] ?? '';
+  };
+  const sections = [
+    ['src/views/community/participate/Page.tsx', 'channels-title'],
+    ['src/views/community/contribute/Page.tsx', 'ways-title'],
+    ['src/components/sections/Sponsorship.tsx', 'ways-title'],
+  ] as const;
+  it('Participate, Contribute and Sponsors: a lead of one or two sentences', () => {
+    for (const [file, id] of sections) {
+      const l = lead(file, id);
+      expect(l.trim(), file).not.toBe('');
+      const sentences = l.split(/(?<=[.!?])\s+/).filter(Boolean).length;
+      expect(sentences, file).toBeGreaterThanOrEqual(1);
+      expect(sentences, file).toBeLessThanOrEqual(2);
+    }
+  });
+  it('Contribute #ways: its lead names the four ways on its cards', () => {
+    const l = lead('src/views/community/contribute/Page.tsx', 'ways-title');
+    for (const w of ['bug', 'docs', 'triage', 'roadmap']) expect(l, w).toContain(w);
   });
 });

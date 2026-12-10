@@ -42,17 +42,16 @@ export default function ParticipatePage() {
         <Reasons items={participateReasons} />
       </Section>
 
-      <Section id="channels" theme="paper" width="wide" labelledBy="channels-title" className="ml-fill-stack ml-fill-stack--fit">
+      <Section id="channels" theme="paper" width="wide" labelledBy="channels-title" className="ml-fill-stack">
         <SectionHeader
           id="channels-title"
-          align="center"
           eyebrow="Ways to take part"
           title="Four ways to join in."
           lead="Everything happens in the open: code on GitHub, everyday chat on Slack, decisions in the monthly meeting and news in the newsletter."
         />
         <IconCards
           layout="pairs"
-          size="md"
+          size="lg"
           label="Ways to take part"
           items={channels.map((c, i) => ({
             href: c.href,

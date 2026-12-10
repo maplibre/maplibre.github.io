@@ -113,16 +113,16 @@ const TONES = ['tint', 'tint', 'light'] as const;
 export type { IconCard };
 
 /** Tile sizes of the two-by-two tiles (layout="pairs"), drawn in pages.css (.ml-scards--pairs[data-size]). */
-export type TileSize = 'md' | 'lg';
+export type TileSize = 'lg';
 
 /**
  * Icon cards (label, headline, one line, call to action) — the overview card pattern. `bento` lays
  * them out on the tile grid: mixed sizes, one tile colour and one accent per grid, with a gradient
  * from the side covering the grid, and each card's icon drawn large as art.
  * `size` (pairs only): the tiles keep their content size, at least the size's height, instead of
- * stretching to fill a full-screen section; the title sits beside the corner icon. `md` is the
- * compact tile (Participate), `lg` a taller tile with more room (Contribute, Sponsors). The width is
- * the section's.
+ * stretching to fill a full-screen section; the title sits beside the corner icon. `lg` is the
+ * four-ways tile every two-by-two set uses (Participate, Contribute, Sponsors), so they look the
+ * same. The width is the section's.
  */
 export function IconCards({
   items,
