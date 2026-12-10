@@ -55,6 +55,7 @@ export default function ContributePage() {
         <SectionHeader eyebrow="Ways to help" title="Four ways to help." />
         <IconCards
           layout="pairs"
+          size="lg"
           label="Ways to contribute"
           items={contributeWays.map((w, i) => ({
             href: w.href,

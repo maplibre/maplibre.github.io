@@ -52,6 +52,7 @@ export default function ParticipatePage() {
         />
         <IconCards
           layout="pairs"
+          size="md"
           label="Ways to take part"
           items={channels.map((c, i) => ({
             href: c.href,

@@ -112,22 +112,32 @@ const TONES = ['tint', 'tint', 'light'] as const;
 // IconCard lives with the card data in src/content/sections.ts; re-exported for its users here.
 export type { IconCard };
 
+/** Tile sizes of the two-by-two tiles (layout="pairs"), drawn in pages.css (.ml-scards--pairs[data-size]). */
+export type TileSize = 'md' | 'lg';
+
 /**
  * Icon cards (label, headline, one line, call to action) — the overview card pattern. `bento` lays
  * them out on the tile grid: mixed sizes, one tile colour and one accent per grid, with a gradient
  * from the side covering the grid, and each card's icon drawn large as art.
+ * `size` (pairs only): the tiles keep their content size, at least the size's height, instead of
+ * stretching to fill a full-screen section; the title sits beside the corner icon. `md` is the
+ * compact tile (Participate), `lg` a taller tile with more room (Contribute, Sponsors). The width is
+ * the section's.
  */
 export function IconCards({
   items,
   label,
   layout = 'row',
   tone,
+  size,
 }: {
   items: readonly IconCard[];
   label: string;
   layout?: 'row' | 'bento' | 'pairs' | 'wide-narrow';
   /** One tone for every tile (a calm grid: About), instead of taking turns. */
   tone?: 'tint' | 'light';
+  /** Tile size of the two-by-two tiles; ignored by the other layouts. */
+  size?: TileSize;
 }) {
   // The tile grid of the design guidelines (3 × 3); outside 3–9 cards it is a plain row
   // 'pairs': tiles two by two, every tile the same size (four ways in)
@@ -177,6 +187,7 @@ export function IconCards({
           : 'ml-scards'
       }
       data-n={items.length}
+      data-size={pairs ? size : undefined}
       style={{ ['--n' as string]: items.length, ...(bento && { ['--areas' as string]: bento.areas }) }}
       aria-label={label}
     >

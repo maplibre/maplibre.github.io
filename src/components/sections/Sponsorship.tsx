@@ -96,6 +96,7 @@ export function WaysToSponsor() {
       />
       <IconCards
         layout="pairs"
+        size="lg"
         label="Ways to sponsor"
         items={[
           {

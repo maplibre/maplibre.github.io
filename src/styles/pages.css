@@ -1535,11 +1535,85 @@
     min-height: 0;
   }
 }
-/* A full-screen section whose tiles keep their content size (.ml-fill-stack--fit, Participate
-   #channels): the heading and the grid are one block, centred in the window by the section's
-   align-content. The grid always takes its content's height (each row its tallest tile), so a tile
-   never clips its link; on a window too short for it the section grows and scrolls like a taller
-   chapter (SectionSnap) */
+/* Two-by-two tiles with a tile size (IconCards layout="pairs" size="md" | "lg": Participate #channels,
+   Contribute and Sponsors #ways). The tiles keep their content size, at least the size's height,
+   instead of stretching to fill the window: in a full-screen section the heading and the grid are one
+   block, centred in the window by the section's align-content. The grid always takes its content's
+   height (each row its tallest tile), so a tile never clips its link; on a window too short for it the
+   section grows and scrolls like a taller chapter (SectionSnap). The width is the section's.
+   md: the compact tile; lg: a taller tile with more room around the copy */
+.ml-scards--pairs[data-size='md'] {
+  --tile-pad: 26px 28px;
+  --tile-min: 0;
+  --tile-mark: 26px;
+}
+.ml-scards--pairs[data-size='lg'] {
+  --tile-pad: 34px 38px;
+  --tile-min: clamp(260px, min(20vw, 30svh), 300px);
+  --tile-mark: 32px;
+}
+@media (min-width: 961px) {
+  main:has([data-snap]) .ml-fill-stack > .ml-container:has(> .ml-scards--pairs[data-size]) {
+    height: auto;
+  }
+  main:has([data-snap]) .ml-fill-stack > .ml-container > .ml-scards--pairs[data-size] {
+    flex: none;
+    height: auto;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+  /* (the fill stack's li > .ml-scard sets min-height: 0; this overrides it at the same prefix) */
+  .ml-scards--pairs[data-size] > li > .ml-scard,
+  main:has([data-snap]) .ml-fill-stack .ml-scards--pairs[data-size] > li > .ml-scard {
+    min-height: var(--tile-min);
+    padding: var(--tile-pad);
+  }
+  /* each title beside its corner mark rather than under it */
+  .ml-scards--pairs[data-size] > li[data-cols] .ml-scard__t {
+    padding-top: 0;
+    padding-right: 80px;
+  }
+  .ml-scards--pairs[data-size] > li[data-cols] .ml-scard__art {
+    top: var(--tile-mark);
+    right: var(--tile-mark);
+  }
+}
+/* Short laptop windows: the tiles go compact (lg a step larger than md); on a snapping page the marks
+   are hidden (base.css), so there the titles take the full width */
+@media (max-height: 880px) and (min-width: 961px) {
+  main:has([data-snap]) .ml-fill-stack > .ml-container > .ml-scards--pairs[data-size] {
+    gap: 12px;
+  }
+  .ml-scards--pairs[data-size] > li > .ml-scard,
+  main:has([data-snap]) .ml-fill-stack .ml-scards--pairs[data-size] > li > .ml-scard {
+    min-height: 0;
+    padding: 16px 22px;
+    gap: 8px;
+  }
+  main:has([data-snap]) .ml-scards--pairs[data-size] > li[data-cols] .ml-scard__t {
+    padding-right: 0;
+  }
+  .ml-scards--pairs[data-size] .ml-scard__cta {
+    margin-top: 4px;
+  }
+  /* lg stays a step larger than md: more room, and a height from the window */
+  .ml-scards--pairs[data-size='lg'] > li > .ml-scard,
+  main:has([data-snap]) .ml-fill-stack .ml-scards--pairs[data-size='lg'] > li > .ml-scard {
+    min-height: min(26svh, 230px);
+    padding: 20px 26px;
+  }
+}
+/* Tablets and phones: lg keeps a little more room around the copy (md is the base tile) */
+@media (max-width: 960px) {
+  .ml-scards--pairs[data-size='lg'] > li > .ml-scard {
+    padding: 28px;
+  }
+  .ml-scards--pairs[data-size='lg'] > li[data-cols] .ml-scard__art {
+    top: 28px;
+    right: 28px;
+  }
+}
+/* Participate #channels (.ml-fill-stack--fit): a centred heading over a narrower, centred grid */
 .ml-fill-stack--fit .ml-section-head--center .ml-lead {
   max-width: 60ch;
 }
@@ -1547,44 +1621,6 @@
   width: 100%;
   max-width: 1040px;
   margin-inline: auto;
-}
-@media (min-width: 961px) {
-  main:has([data-snap]) .ml-fill-stack--fit > .ml-container {
-    height: auto;
-  }
-  main:has([data-snap]) .ml-fill-stack--fit > .ml-container > :last-child {
-    flex: none;
-  }
-  main:has([data-snap]) .ml-fill-stack--fit .ml-scards--bento {
-    height: auto;
-    grid-template-rows: none;
-    grid-auto-rows: auto;
-  }
-  /* each title beside its corner mark rather than under it */
-  .ml-fill-stack--fit .ml-scards--pairs .ml-scard {
-    padding: 26px 28px;
-  }
-  .ml-fill-stack--fit .ml-scards--pairs > li[data-cols] .ml-scard__t {
-    padding-top: 0;
-    padding-right: 80px;
-  }
-}
-/* Short laptop windows: the tiles go compact; on a snapping page the marks are hidden (base.css),
-   so there the titles take the full width */
-@media (max-height: 880px) and (min-width: 961px) {
-  main:has([data-snap]) .ml-fill-stack--fit .ml-scards--pairs {
-    gap: 12px;
-  }
-  .ml-fill-stack--fit .ml-scards--pairs .ml-scard {
-    padding: 16px 22px;
-    gap: 8px;
-  }
-  main:has([data-snap]) .ml-fill-stack--fit .ml-scards--pairs > li[data-cols] .ml-scard__t {
-    padding-right: 0;
-  }
-  .ml-fill-stack--fit .ml-scards--pairs .ml-scard__cta {
-    margin-top: 4px;
-  }
 }
 @media (min-width: 961px) {
   /* every tile, one row or two, has the same type and padding: label, headline, line, link */
