@@ -117,8 +117,8 @@ export function Hero() {
       cooperativeGestures: true,
       // Arrow keys and space scroll the page here (the hero is a showcase, not a map tool).
       keyboard: false,
-      // Attribution lives in the page footnotes (see content/footnotes.tsx).
-      attributionControl: false,
+      // The credits: the ⓘ control (folded until the visitor opens it) and the page footnotes (content/footnotes.tsx).
+      attributionControl: { compact: true },
       transformStyle: (_prev, next) => augment(next, modeRef.current, tour),
     });
     // Keep the globe clear of the headline: above it on phones, to the right of it on wider screens.

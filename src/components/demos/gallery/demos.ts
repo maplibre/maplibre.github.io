@@ -588,31 +588,6 @@ map.on('style.load', () => {
       ],
     }),
     camera: { center: [-43.2096, -22.9619], zoom: 12.4, pitch: 62, bearing: 40 },
-    // EOX's licence asks for the imagery credit to be clearly visible: on a map wider than MapLibre's own compact
-    // breakpoint (640 px) the gallery's compact attribution is kept open while this demo shows the imagery (MapLibre
-    // folds it on a drag, so it opens again when the drag ends, and on a resize it follows the width); on a narrower map
-    // it stays MapLibre's credits button. Another demo puts it back to compact.
-    setup: ({ map }) => {
-      const el = map.getContainer();
-      const attrib = el.querySelector('.maplibregl-ctrl-attrib');
-      const show = () => {
-        // MapLibre's control is a <details>: open, with its compact-show class, it shows the credits
-        if (el.offsetWidth > 640) {
-          attrib?.setAttribute('open', '');
-          attrib?.classList.add('maplibregl-compact-show');
-        } else attrib?.classList.remove('maplibregl-compact-show');
-      };
-      show();
-      map.on('dragend', show);
-      map.on('resize', show);
-      return {
-        cleanup: () => {
-          map.off('dragend', show);
-          map.off('resize', show);
-          attrib?.classList.remove('maplibregl-compact-show');
-        },
-      };
-    },
     options: [
       {
         label: 'Hybrid',

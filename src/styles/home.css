@@ -232,8 +232,9 @@
   color: var(--ml-white);
   font-weight: var(--ml-weight-semibold);
 }
+/* The credits (the ⓘ control): above the dock, which is up to 69 px tall from 28 px up, so an opened panel clears it */
 .ml-hero .maplibregl-ctrl-bottom-right {
-  bottom: 84px;
+  bottom: 92px;
 }
 @media (max-width: 760px) {
   .ml-hero {
@@ -251,6 +252,8 @@
   .ml-hero__place {
     display: none;
   }
+  /* No room for the credits panel here: opened, it would cover the dock or the copy above it, so the hero map's
+     credits are the page footnote's alone at this width */
   .ml-hero .maplibregl-ctrl-bottom-right {
     display: none;
   }
@@ -387,9 +390,9 @@
 .ml-gallery__overlay > * {
   pointer-events: auto;
 }
-/* The open credits line (the satellite demo opens it, as the imagery's licence asks) stays clear of the options */
-.ml-gallery__map .maplibregl-ctrl-attrib.maplibregl-compact-show {
-  max-width: calc(100% - 280px);
+/* The credits (the ⓘ control, folded until the visitor opens it): while open, the options row rises above them */
+.ml-gallery__face:has(.maplibregl-ctrl-attrib.maplibregl-compact-show) .ml-gallery__overlay {
+  bottom: calc(var(--gallery-credits-h, 0px) + 6px);
 }
 .ml-gallery__options {
   /* Overlay glass (Surfaces): the visitor changes the map style under it, so it never changes tone */

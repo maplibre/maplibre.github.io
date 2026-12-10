@@ -33,26 +33,50 @@ export function loadMapLibre(): Promise<MapLibre> {
       const ml = ((m as unknown as { default?: MapLibre }).default ?? m) as MapLibre;
       const base = import.meta.env.PUBLIC_BASE_PATH ?? '';
       ml.setWorkerUrl(new URL(`${base}/maplibre-gl-worker.mjs`, window.location.origin).href);
-      // Every map created through this loader gets the shared tile-cache defaults.
+      // Every map created through this loader gets the shared tile-cache defaults, and its attribution is MapLibre's
+      // compact control (the ⓘ button), folded until the visitor opens it, whatever width the map is.
       class CachedMap extends ml.Map {
         constructor(options: ML.MapOptions) {
-          super({ ...TILE_CACHE, ...options });
-          // Attribution starts collapsed (the ⓘ button); MapLibre opens it on wide maps by default.
-          const collapse = () =>
-            this.getContainer()
-              .querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact')
-              .forEach((el) => {
-                el.classList.remove('maplibregl-compact-show');
-                el.removeAttribute('open');
-              });
-          collapse();
-          this.once('load', collapse);
+          const a = options.attributionControl;
+          // left out, it stays MapLibre's default (compact, with its own credit); false stays false
+          super({ ...TILE_CACHE, ...options, ...(a && { attributionControl: { ...a, compact: true } }) });
+          this.once('remove', foldAttribution(this.getContainer()));
         }
       }
       return { ...ml, Map: CachedMap } as MapLibre;
     });
   }
   return modPromise;
+}
+
+/**
+ * Keeps every attribution control under `root` folded to its ⓘ button until the visitor opens it. MapLibre opens a
+ * compact control itself the first time it turns compact (as its credits arrive, or when a control is added later,
+ * as the Studio does), so each control is folded once at that moment; after that only the visitor's ⓘ click (and
+ * MapLibre folding it on a drag) changes it. Returns the function that stops watching.
+ */
+export function foldAttribution(root: HTMLElement): () => void {
+  const folded = new WeakSet<Element>();
+  const fold = () =>
+    root.querySelectorAll('.maplibregl-ctrl-attrib').forEach((el) => {
+      // a control that leaves compact mode (one without compact: true, on a map widening past 640 px) folds again when
+      // it turns compact once more
+      if (!el.classList.contains('maplibregl-compact')) return void folded.delete(el);
+      if (folded.has(el)) return;
+      folded.add(el);
+      el.classList.remove('maplibregl-compact-show');
+      el.removeAttribute('open');
+    });
+  fold();
+  const watch = new MutationObserver(fold);
+  // only the controls' corner, so markers and popups changing their classes as the map moves never wake it
+  watch.observe(root.querySelector('.maplibregl-control-container') ?? root, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+  return () => watch.disconnect();
 }
 
 let webglSupport: boolean | null = null;

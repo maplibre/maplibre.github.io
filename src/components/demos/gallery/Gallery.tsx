@@ -125,6 +125,18 @@ export function Gallery() {
   }, [active, map, ml, reduced, demo]);
 
   useEffect(() => () => cleanupRef.current?.(), []);
+  // The map's bottom-right controls' height (the ⓘ credits among them), so the options row rises above the credits
+  // while the visitor has them open, never under them (home.css); the ⓘ button itself stays where it was clicked
+  useEffect(() => {
+    const ctrls = map?.getContainer().querySelector<HTMLElement>('.maplibregl-ctrl-bottom-right');
+    const face = container.current?.closest<HTMLElement>('.ml-gallery__face');
+    if (!ctrls || !face) return;
+    const set = () => face.style.setProperty('--gallery-credits-h', `${ctrls.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(ctrls);
+    return () => ro.disconnect();
+  }, [map]);
 
   const onKeyTabs = (e: React.KeyboardEvent) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;

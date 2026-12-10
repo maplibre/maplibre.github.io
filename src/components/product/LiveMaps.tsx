@@ -221,9 +221,8 @@ export function StoryMap({
         ...stops[0],
         interactive: false,
         maxPitch: 80,
-        // the credits are in the page's footnotes (Map data); a map that shows the satellite imagery also credits it
-        // on the map itself, expanded, as EOX's licence asks (clearly visible wherever the imagery is shown)
-        attributionControl: satSteps.length ? { compact: false } : false,
+        // the credits are in the ⓘ control (folded until the visitor opens it) and in the page's footnotes (Map data)
+        attributionControl: { compact: true },
         // high-resolution Mapterhorn elevation under the story's terrain
         transformStyle: (_p, s) => decorateStyle(s, { globe, terrain, sky: 'day', dem: MAPTERHORN_SOURCE }),
       });
