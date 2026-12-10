@@ -55,6 +55,14 @@ describe('About hero sheets: abstract drawings', () => {
     for (const html of [job, rep]) expect(html).toContain('ml-sheet__period');
   });
 
+  it('the Docs sheet code block is a light panel, not a black block with lines tinted for it', () => {
+    const block = css.slice(css.indexOf('.ml-docsheet__code {'), css.indexOf('@media', css.indexOf('.ml-docsheet__code {')));
+    expect(block).toMatch(/background: var\(--ml-bg\);/);
+    expect(block).not.toMatch(/--ml-dark/);
+    expect(block).toMatch(/color-mix\(in srgb, var\(--ml-accent\) \d+%, transparent\)/);
+    expect(block).toMatch(/color-mix\(in srgb, var\(--ml-fg\) \d+%, transparent\)/);
+  });
+
   it('keeps the drawing animations', () => {
     for (const k of ['rsheet-grow', 'sheet-line', 'sheet-bar', 'plug-in', 'ballot-tick', 'ahero-rise'])
       expect(css).toMatch(new RegExp(`@keyframes ${k}\\b`));
