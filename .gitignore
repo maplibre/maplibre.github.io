@@ -1,28 +1,14 @@
-# build output
-dist/
-
-# generated types
-.astro/
-
-# dependencies
-node_modules/
-pnpm-lock.yaml
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
+node_modules
+dist
+.dist-next
+.dist-old*
+out
+.out-next
+.out-old*
+public/maplibre-gl-worker.mjs
+*.log
+tsconfig.tsbuildinfo
+.astro
 .DS_Store
-
-# IDE
-.idea/
-.vscode
-
-.link-checker
+coverage
+tests/screens/latest

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PageRoot } from '@/views/RootBody';
+import View, { generateMetadata, generateStaticParams } from '@/views/news/[slug]/Page';
+
+export function getStaticPaths() {
+  return generateStaticParams().map((params) => ({ params }));
+}
+const params = Astro.params as ReturnType<typeof generateStaticParams>[number];
+---
+
+<BaseLayout metadata={generateMetadata({ params })}><PageRoot pathname={Astro.url.pathname} view={View} props={{ params }} /></BaseLayout>

@@ -1,69 +1,79 @@
-import { defineCollection } from "astro:content";
-import { z } from "astro/zod";
+import { defineCollection, z } from 'astro:content';
+import { file } from 'astro/loaders';
+import { readFileSync } from 'node:fs';
 
-import { glob } from "astro/loaders";
-import { ROADMAP_STATUSES } from "./constants";
+/**
+ * The content imported from maplibre.org (scripts/import-content.py) and makewithmaplibre.com
+ * (scripts/import-makewith.py), as typed collections. Astro checks every entry against these
+ * schemas on each build, so a bad import fails the build instead of a page. The pages read the
+ * same JSON through src/content/site.ts, synchronously, because they are React server components
+ * that need their data synchronously and Astro's getCollection is async.
+ */
+const ref = z.object({ slug: z.string(), name: z.string() });
+const link = z.object({ label: z.string(), href: z.string() });
+const json = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+
+/** A loader for one JSON file whose entries come from `pick`, each keyed by its id. */
+const entries = (path: string, pick: (data: never) => Record<string, unknown>[]) =>
+  file(path, { parser: () => pick(json(path) as never) });
 
 const news = defineCollection({
-  loader: glob({ pattern: "**/*.mdx", base: "./src/content/news" }),
+  loader: entries('src/content/generated/news.json', (posts: { slug: string }[]) => posts.map((p) => ({ id: p.slug, ...p }))),
   schema: z.object({
+    slug: z.string(),
     title: z.string(),
-    date: z.coerce.date(),
-    categories: z.array(z.string()),
-    authors: z.array(z.string()),
-    draft: z.optional(z.boolean()),
-    description: z.optional(z.string()),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    categories: z.array(ref),
+    authors: z.array(ref),
+    summary: z.string(),
+    image: z.string(),
+    html: z.string(),
   }),
 });
 
-const bios = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/bio" }),
+const people = defineCollection({
+  loader: entries('src/content/generated/people.json', (d: { profiles: Record<string, object> }) =>
+    Object.entries(d.profiles).map(([id, p]) => ({ id, ...p })),
+  ),
+  schema: z.object({ name: z.string(), avatar: z.string(), position: z.string(), links: z.array(link), html: z.string() }),
+});
+
+const roadmapItem = z.object({ slug: z.string(), title: z.string(), image: z.string() });
+const roadmap = defineCollection({
+  loader: entries('src/content/generated/roadmap.json', (d: { projects: { slug: string }[] }) =>
+    d.projects.map((p) => ({ id: p.slug, ...p })),
+  ),
   schema: z.object({
+    slug: z.string(),
+    name: z.string(),
     title: z.string(),
-    handle: z.string(),
-    github: z.optional(z.string()),
+    summary: z.string(),
+    intro: z.string(),
+    counts: z.record(z.number()),
+    sections: z.array(z.object({ status: z.string(), items: z.array(roadmapItem) })),
   }),
 });
 
 const roadmapItems = defineCollection({
-  loader: glob({ pattern: "**/*.mdx", base: "./src/content/roadmap" }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      heroImage: z.optional(
-        z.preprocess(
-          (val) => (typeof val === "string" ? { url: val } : val),
-          z.object({
-            url: image(),
-            fit: z.optional(z.enum(["fill", "contain", "cover"])),
-            credit: z.optional(z.string()),
-            creditUrl: z.optional(z.string().url()),
-          }),
-        ),
-      ),
-      status: z.enum(ROADMAP_STATUSES),
-      project: z
-        .enum([
-          "general",
-          "maplibre-native",
-          "maplibre-gl-js",
-          "maplibre-tile-format",
-          "martin-tile-server",
-        ])
-        .default("general"),
-      released: z.optional(
-        z.string().transform((str) => {
-          const [month, year] = str.split(" ");
-          return new Date(`${month} 1, ${year}`);
-        }),
-      ),
-      links: z.optional(
-        z.object({
-          developer: z.optional(z.string().url()),
-          funding: z.optional(z.string().url()),
-        }),
-      ),
-    }),
+  loader: entries('src/content/generated/roadmap.json', (d: { items: Record<string, object> }) =>
+    Object.entries(d.items).map(([id, it]) => ({ id, ...it })),
+  ),
+  schema: z.object({
+    status: z.string(),
+    project: z.string(),
+    slug: z.string(),
+    title: z.string(),
+    image: z.string(),
+    released: z.string(),
+    html: z.string(),
+  }),
 });
 
-export const collections = { news, bios, roadmapItems };
+const pages = defineCollection({
+  loader: entries('src/content/generated/pages.json', (d: Record<string, unknown>) =>
+    ['jobs', 'reports', 'brand', 'privacy', 'sponsorsPage', 'communityPage'].map((id) => ({ id, ...(d[id] as object) })),
+  ),
+  schema: z.object({ title: z.string(), html: z.string() }),
+});
+
+export const collections = { news, people, roadmap, roadmapItems, pages };

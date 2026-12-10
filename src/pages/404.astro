@@ -1,0 +1,8 @@
+---
+/* Built as /404.html (what static hosts serve for unknown paths); astro.config copies it to /404/. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PageRoot } from '@/views/RootBody';
+import View, { metadata } from '@/views/not-found/Page';
+---
+
+<BaseLayout metadata={metadata}><PageRoot pathname={Astro.url.pathname} view={View} props={{}} /></BaseLayout>

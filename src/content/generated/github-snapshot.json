@@ -1,0 +1,4396 @@
+{
+ "repos/maplibre/flutter-maplibre-gl/releases?per_page=100": [
+  {
+   "tag_name": "v0.28.0",
+   "name": "v0.28.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.28.0",
+   "published_at": "2026-11-03T09:40:44Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.27.1",
+   "name": "v0.27.1",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.27.1",
+   "published_at": "2026-09-10T08:35:56Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.27.0",
+   "name": "v0.27.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.27.0",
+   "published_at": "2026-08-19T16:07:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.26.2",
+   "name": "v0.26.2",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.26.2",
+   "published_at": "2026-06-19T15:17:24Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.26.1",
+   "name": "v0.26.1",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.26.1",
+   "published_at": "2026-05-14T20:30:51Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.26.0",
+   "name": "v0.26.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.26.0",
+   "published_at": "2026-04-24T15:56:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.25.0",
+   "name": "v0.25.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.25.0",
+   "published_at": "2026-01-07T21:19:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.24.1",
+   "name": "v0.24.1",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.24.1",
+   "published_at": "2025-10-20T16:15:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.24.0",
+   "name": "v0.24.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.24.0",
+   "published_at": "2025-10-02T00:38:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.23.0",
+   "name": "v0.23.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.23.0",
+   "published_at": "2025-09-30T22:44:21Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v0.21.0",
+   "name": "v0.21.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.21.0",
+   "published_at": "2025-02-26T15:01:18Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.20.0",
+   "name": "v0.20.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.20.0",
+   "published_at": "2024-06-07T10:45:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v0.19.0",
+   "name": "v0.19.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/v0.19.0",
+   "published_at": "2024-05-22T20:52:10Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "0.18.0",
+   "name": "0.18.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/0.18.0",
+   "published_at": "2023-11-28T09:17:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "0.17.0",
+   "name": "0.17.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/0.17.0",
+   "published_at": "2023-11-10T12:43:44Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "0.16.0",
+   "name": "0.16.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/0.16.0",
+   "published_at": "2022-06-28T09:51:47Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "0.15.1",
+   "name": "0.15.1",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/0.15.1",
+   "published_at": "2022-05-24T10:45:39Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "0.15.0",
+   "name": "0.15.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/0.15.0",
+   "published_at": "2021-10-26T11:41:04Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "0.14.0",
+   "name": "0.14.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/0.14.0",
+   "published_at": "2021-10-14T09:50:53Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "0.13.0",
+   "name": "0.13.0",
+   "html_url": "https://github.com/maplibre/flutter-maplibre-gl/releases/tag/0.13.0",
+   "published_at": "2021-10-06T17:13:46Z",
+   "prerelease": false
+  }
+ ],
+ "repos/maplibre/maplibre-gl-js": {
+  "stargazers_count": 12105,
+  "forks_count": 1339,
+  "open_issues_count": 298,
+  "html_url": "https://github.com/maplibre/maplibre-gl-js"
+ },
+ "repos/maplibre/maplibre-gl-js/contributors?per_page=100": [
+  {
+   "login": "dependabot[bot]",
+   "avatar_url": "https://avatars.githubusercontent.com/in/29110?v=4",
+   "html_url": "https://github.com/apps/dependabot",
+   "contributions": 3223
+  },
+  {
+   "login": "jfirebaugh",
+   "avatar_url": "https://avatars.githubusercontent.com/u/98601?v=4",
+   "html_url": "https://github.com/jfirebaugh",
+   "contributions": 1621
+  },
+  {
+   "login": "ansis",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1421652?v=4",
+   "html_url": "https://github.com/ansis",
+   "contributions": 1262
+  },
+  {
+   "login": "mourner",
+   "avatar_url": "https://avatars.githubusercontent.com/u/25395?v=4",
+   "html_url": "https://github.com/mourner",
+   "contributions": 1112
+  },
+  {
+   "login": "kkaefer",
+   "avatar_url": "https://avatars.githubusercontent.com/u/52399?v=4",
+   "html_url": "https://github.com/kkaefer",
+   "contributions": 478
+  },
+  {
+   "login": "tmcw",
+   "avatar_url": "https://avatars.githubusercontent.com/u/32314?v=4",
+   "html_url": "https://github.com/tmcw",
+   "contributions": 459
+  },
+  {
+   "login": "HarelM",
+   "avatar_url": "https://avatars.githubusercontent.com/u/3269297?v=4",
+   "html_url": "https://github.com/HarelM",
+   "contributions": 342
+  },
+  {
+   "login": "birkskyum",
+   "avatar_url": "https://avatars.githubusercontent.com/u/74932975?v=4",
+   "html_url": "https://github.com/birkskyum",
+   "contributions": 298
+  },
+  {
+   "login": "yhahn",
+   "avatar_url": "https://avatars.githubusercontent.com/u/83384?v=4",
+   "html_url": "https://github.com/yhahn",
+   "contributions": 296
+  },
+  {
+   "login": "ChrisLoer",
+   "avatar_url": "https://avatars.githubusercontent.com/u/375121?v=4",
+   "html_url": "https://github.com/ChrisLoer",
+   "contributions": 226
+  },
+  {
+   "login": "wipfli",
+   "avatar_url": "https://avatars.githubusercontent.com/u/53421382?v=4",
+   "html_url": "https://github.com/wipfli",
+   "contributions": 204
+  },
+  {
+   "login": "tristen",
+   "avatar_url": "https://avatars.githubusercontent.com/u/61150?v=4",
+   "html_url": "https://github.com/tristen",
+   "contributions": 158
+  },
+  {
+   "login": "anandthakker",
+   "avatar_url": "https://avatars.githubusercontent.com/u/4974151?v=4",
+   "html_url": "https://github.com/anandthakker",
+   "contributions": 156
+  },
+  {
+   "login": "mollymerp",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2425307?v=4",
+   "html_url": "https://github.com/mollymerp",
+   "contributions": 136
+  },
+  {
+   "login": "github-actions[bot]",
+   "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+   "html_url": "https://github.com/apps/github-actions",
+   "contributions": 120
+  },
+  {
+   "login": "andrewharvey",
+   "avatar_url": "https://avatars.githubusercontent.com/u/117278?v=4",
+   "html_url": "https://github.com/andrewharvey",
+   "contributions": 116
+  },
+  {
+   "login": "bhousel",
+   "avatar_url": "https://avatars.githubusercontent.com/u/38784?v=4",
+   "html_url": "https://github.com/bhousel",
+   "contributions": 111
+  },
+  {
+   "login": "CommanderStorm",
+   "avatar_url": "https://avatars.githubusercontent.com/u/26258709?v=4",
+   "html_url": "https://github.com/CommanderStorm",
+   "contributions": 88
+  },
+  {
+   "login": "tatsvc",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2894119?v=4",
+   "html_url": "https://github.com/tatsvc",
+   "contributions": 87
+  },
+  {
+   "login": "dmitrig01",
+   "avatar_url": "https://avatars.githubusercontent.com/u/10422?v=4",
+   "html_url": "https://github.com/dmitrig01",
+   "contributions": 82
+  },
+  {
+   "login": "mikemorris",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1149913?v=4",
+   "html_url": "https://github.com/mikemorris",
+   "contributions": 77
+  },
+  {
+   "login": "astridx",
+   "avatar_url": "https://avatars.githubusercontent.com/u/9974686?v=4",
+   "html_url": "https://github.com/astridx",
+   "contributions": 69
+  },
+  {
+   "login": "1ec5",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1231218?v=4",
+   "html_url": "https://github.com/1ec5",
+   "contributions": 69
+  },
+  {
+   "login": "brunoabinader",
+   "avatar_url": "https://avatars.githubusercontent.com/u/76133?v=4",
+   "html_url": "https://github.com/brunoabinader",
+   "contributions": 64
+  },
+  {
+   "login": "johncarmack1984",
+   "avatar_url": "https://avatars.githubusercontent.com/u/20649979?v=4",
+   "html_url": "https://github.com/johncarmack1984",
+   "contributions": 63
+  },
+  {
+   "login": "katydecorah",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2180540?v=4",
+   "html_url": "https://github.com/katydecorah",
+   "contributions": 47
+  },
+  {
+   "login": "scothis",
+   "avatar_url": "https://avatars.githubusercontent.com/u/302992?v=4",
+   "html_url": "https://github.com/scothis",
+   "contributions": 45
+  },
+  {
+   "login": "coliff",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1212885?v=4",
+   "html_url": "https://github.com/coliff",
+   "contributions": 37
+  },
+  {
+   "login": "ryanhamley",
+   "avatar_url": "https://avatars.githubusercontent.com/u/4523080?v=4",
+   "html_url": "https://github.com/ryanhamley",
+   "contributions": 37
+  },
+  {
+   "login": "zhangyiatmicrosoft",
+   "avatar_url": "https://avatars.githubusercontent.com/u/37553549?v=4",
+   "html_url": "https://github.com/zhangyiatmicrosoft",
+   "contributions": 37
+  },
+  {
+   "login": "samanpwbb",
+   "avatar_url": "https://avatars.githubusercontent.com/u/108094?v=4",
+   "html_url": "https://github.com/samanpwbb",
+   "contributions": 30
+  },
+  {
+   "login": "pozdnyakov",
+   "avatar_url": "https://avatars.githubusercontent.com/u/998253?v=4",
+   "html_url": "https://github.com/pozdnyakov",
+   "contributions": 28
+  },
+  {
+   "login": "karimnaaji",
+   "avatar_url": "https://avatars.githubusercontent.com/u/7061573?v=4",
+   "html_url": "https://github.com/karimnaaji",
+   "contributions": 28
+  },
+  {
+   "login": "vicapow",
+   "avatar_url": "https://avatars.githubusercontent.com/u/583385?v=4",
+   "html_url": "https://github.com/vicapow",
+   "contributions": 27
+  },
+  {
+   "login": "xabbu42",
+   "avatar_url": "https://avatars.githubusercontent.com/u/98500?v=4",
+   "html_url": "https://github.com/xabbu42",
+   "contributions": 26
+  },
+  {
+   "login": "rotu",
+   "avatar_url": "https://avatars.githubusercontent.com/u/119948?v=4",
+   "html_url": "https://github.com/rotu",
+   "contributions": 25
+  },
+  {
+   "login": "lucaswoj",
+   "avatar_url": "https://avatars.githubusercontent.com/u/281306?v=4",
+   "html_url": "https://github.com/lucaswoj",
+   "contributions": 25
+  },
+  {
+   "login": "peterqliu",
+   "avatar_url": "https://avatars.githubusercontent.com/u/4551508?v=4",
+   "html_url": "https://github.com/peterqliu",
+   "contributions": 25
+  },
+  {
+   "login": "jingsam",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1522494?v=4",
+   "html_url": "https://github.com/jingsam",
+   "contributions": 23
+  },
+  {
+   "login": "incanus",
+   "avatar_url": "https://avatars.githubusercontent.com/u/17722?v=4",
+   "html_url": "https://github.com/incanus",
+   "contributions": 23
+  },
+  {
+   "login": "davidtheclark",
+   "avatar_url": "https://avatars.githubusercontent.com/u/628431?v=4",
+   "html_url": "https://github.com/davidtheclark",
+   "contributions": 23
+  },
+  {
+   "login": "msbarry",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1480504?v=4",
+   "html_url": "https://github.com/msbarry",
+   "contributions": 21
+  },
+  {
+   "login": "edenh",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1577766?v=4",
+   "html_url": "https://github.com/edenh",
+   "contributions": 20
+  },
+  {
+   "login": "wayofthefuture",
+   "avatar_url": "https://avatars.githubusercontent.com/u/5134107?v=4",
+   "html_url": "https://github.com/wayofthefuture",
+   "contributions": 20
+  },
+  {
+   "login": "NathanMOlson",
+   "avatar_url": "https://avatars.githubusercontent.com/u/20308014?v=4",
+   "html_url": "https://github.com/NathanMOlson",
+   "contributions": 19
+  },
+  {
+   "login": "mcwhittemore",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1551510?v=4",
+   "html_url": "https://github.com/mcwhittemore",
+   "contributions": 19
+  },
+  {
+   "login": "kubapelc",
+   "avatar_url": "https://avatars.githubusercontent.com/u/57600346?v=4",
+   "html_url": "https://github.com/kubapelc",
+   "contributions": 19
+  },
+  {
+   "login": "cherenkov",
+   "avatar_url": "https://avatars.githubusercontent.com/u/30701?v=4",
+   "html_url": "https://github.com/cherenkov",
+   "contributions": 18
+  },
+  {
+   "login": "stepankuzmin",
+   "avatar_url": "https://avatars.githubusercontent.com/u/533564?v=4",
+   "html_url": "https://github.com/stepankuzmin",
+   "contributions": 18
+  },
+  {
+   "login": "nyurik",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1641515?v=4",
+   "html_url": "https://github.com/nyurik",
+   "contributions": 18
+  },
+  {
+   "login": "ibesora",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2301378?v=4",
+   "html_url": "https://github.com/ibesora",
+   "contributions": 18
+  },
+  {
+   "login": "ahk",
+   "avatar_url": "https://avatars.githubusercontent.com/u/58012?v=4",
+   "html_url": "https://github.com/ahk",
+   "contributions": 17
+  },
+  {
+   "login": "lshig",
+   "avatar_url": "https://avatars.githubusercontent.com/u/9087698?v=4",
+   "html_url": "https://github.com/lshig",
+   "contributions": 16
+  },
+  {
+   "login": "colleenmcginnis",
+   "avatar_url": "https://avatars.githubusercontent.com/u/10479155?v=4",
+   "html_url": "https://github.com/colleenmcginnis",
+   "contributions": 16
+  },
+  {
+   "login": "danswick",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2365503?v=4",
+   "html_url": "https://github.com/danswick",
+   "contributions": 16
+  },
+  {
+   "login": "alexshalamov",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1001009?v=4",
+   "html_url": "https://github.com/alexshalamov",
+   "contributions": 15
+  },
+  {
+   "login": "pramilk",
+   "avatar_url": "https://avatars.githubusercontent.com/u/15951646?v=4",
+   "html_url": "https://github.com/pramilk",
+   "contributions": 15
+  },
+  {
+   "login": "lyzidiamond",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2523165?v=4",
+   "html_url": "https://github.com/lyzidiamond",
+   "contributions": 14
+  },
+  {
+   "login": "melitele",
+   "avatar_url": "https://avatars.githubusercontent.com/u/77260?v=4",
+   "html_url": "https://github.com/melitele",
+   "contributions": 14
+  },
+  {
+   "login": "sbachinin",
+   "avatar_url": "https://avatars.githubusercontent.com/u/11789697?v=4",
+   "html_url": "https://github.com/sbachinin",
+   "contributions": 14
+  },
+  {
+   "login": "neodescis",
+   "avatar_url": "https://avatars.githubusercontent.com/u/17054260?v=4",
+   "html_url": "https://github.com/neodescis",
+   "contributions": 14
+  },
+  {
+   "login": "vanilla-lake",
+   "avatar_url": "https://avatars.githubusercontent.com/u/95251033?v=4",
+   "html_url": "https://github.com/vanilla-lake",
+   "contributions": 13
+  },
+  {
+   "login": "clement-igonet",
+   "avatar_url": "https://avatars.githubusercontent.com/u/7684243?v=4",
+   "html_url": "https://github.com/clement-igonet",
+   "contributions": 13
+  },
+  {
+   "login": "xavierjs",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1659000?v=4",
+   "html_url": "https://github.com/xavierjs",
+   "contributions": 13
+  },
+  {
+   "login": "louwers",
+   "avatar_url": "https://avatars.githubusercontent.com/u/649392?v=4",
+   "html_url": "https://github.com/louwers",
+   "contributions": 13
+  },
+  {
+   "login": "drwestco",
+   "avatar_url": "https://avatars.githubusercontent.com/u/743030?v=4",
+   "html_url": "https://github.com/drwestco",
+   "contributions": 12
+  },
+  {
+   "login": "DoFabien",
+   "avatar_url": "https://avatars.githubusercontent.com/u/10403759?v=4",
+   "html_url": "https://github.com/DoFabien",
+   "contributions": 12
+  },
+  {
+   "login": "kapadia",
+   "avatar_url": "https://avatars.githubusercontent.com/u/581337?v=4",
+   "html_url": "https://github.com/kapadia",
+   "contributions": 12
+  },
+  {
+   "login": "lazerg",
+   "avatar_url": "https://avatars.githubusercontent.com/u/20501725?v=4",
+   "html_url": "https://github.com/lazerg",
+   "contributions": 11
+  },
+  {
+   "login": "petersirota",
+   "avatar_url": "https://avatars.githubusercontent.com/u/4119477?v=4",
+   "html_url": "https://github.com/petersirota",
+   "contributions": 11
+  },
+  {
+   "login": "johanrd",
+   "avatar_url": "https://avatars.githubusercontent.com/u/4601554?v=4",
+   "html_url": "https://github.com/johanrd",
+   "contributions": 11
+  },
+  {
+   "login": "kelvinabrokwa",
+   "avatar_url": "https://avatars.githubusercontent.com/u/7795202?v=4",
+   "html_url": "https://github.com/kelvinabrokwa",
+   "contributions": 11
+  },
+  {
+   "login": "larsmaxfield",
+   "avatar_url": "https://avatars.githubusercontent.com/u/83759569?v=4",
+   "html_url": "https://github.com/larsmaxfield",
+   "contributions": 10
+  },
+  {
+   "login": "mondsichtung",
+   "avatar_url": "https://avatars.githubusercontent.com/u/257105799?v=4",
+   "html_url": "https://github.com/mondsichtung",
+   "contributions": 10
+  },
+  {
+   "login": "willwhite",
+   "avatar_url": "https://avatars.githubusercontent.com/u/93564?v=4",
+   "html_url": "https://github.com/willwhite",
+   "contributions": 10
+  },
+  {
+   "login": "zmiao",
+   "avatar_url": "https://avatars.githubusercontent.com/u/11026055?v=4",
+   "html_url": "https://github.com/zmiao",
+   "contributions": 10
+  },
+  {
+   "login": "tordans",
+   "avatar_url": "https://avatars.githubusercontent.com/u/111561?v=4",
+   "html_url": "https://github.com/tordans",
+   "contributions": 9
+  },
+  {
+   "login": "zstadler",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1304610?v=4",
+   "html_url": "https://github.com/zstadler",
+   "contributions": 9
+  },
+  {
+   "login": "sgolbabaei",
+   "avatar_url": "https://avatars.githubusercontent.com/u/32684731?v=4",
+   "html_url": "https://github.com/sgolbabaei",
+   "contributions": 9
+  },
+  {
+   "login": "pstaszek",
+   "avatar_url": "https://avatars.githubusercontent.com/u/5161135?v=4",
+   "html_url": "https://github.com/pstaszek",
+   "contributions": 8
+  },
+  {
+   "login": "friedbunny",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1198851?v=4",
+   "html_url": "https://github.com/friedbunny",
+   "contributions": 8
+  },
+  {
+   "login": "HeyStenson",
+   "avatar_url": "https://avatars.githubusercontent.com/u/8186438?v=4",
+   "html_url": "https://github.com/HeyStenson",
+   "contributions": 8
+  },
+  {
+   "login": "mapsam",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1943001?v=4",
+   "html_url": "https://github.com/mapsam",
+   "contributions": 8
+  },
+  {
+   "login": "boundsj",
+   "avatar_url": "https://avatars.githubusercontent.com/u/63186?v=4",
+   "html_url": "https://github.com/boundsj",
+   "contributions": 8
+  },
+  {
+   "login": "jseppi",
+   "avatar_url": "https://avatars.githubusercontent.com/u/697848?v=4",
+   "html_url": "https://github.com/jseppi",
+   "contributions": 8
+  },
+  {
+   "login": "ZeLonewolf",
+   "avatar_url": "https://avatars.githubusercontent.com/u/3254090?v=4",
+   "html_url": "https://github.com/ZeLonewolf",
+   "contributions": 8
+  },
+  {
+   "login": "acalcutt",
+   "avatar_url": "https://avatars.githubusercontent.com/u/3792408?v=4",
+   "html_url": "https://github.com/acalcutt",
+   "contributions": 8
+  },
+  {
+   "login": "astojilj",
+   "avatar_url": "https://avatars.githubusercontent.com/u/549216?v=4",
+   "html_url": "https://github.com/astojilj",
+   "contributions": 8
+  },
+  {
+   "login": "malwoodsantoro",
+   "avatar_url": "https://avatars.githubusercontent.com/u/19801577?v=4",
+   "html_url": "https://github.com/malwoodsantoro",
+   "contributions": 8
+  },
+  {
+   "login": "kircher1",
+   "avatar_url": "https://avatars.githubusercontent.com/u/20366429?v=4",
+   "html_url": "https://github.com/kircher1",
+   "contributions": 7
+  },
+  {
+   "login": "kkokkojeong",
+   "avatar_url": "https://avatars.githubusercontent.com/u/42694076?v=4",
+   "html_url": "https://github.com/kkokkojeong",
+   "contributions": 7
+  },
+  {
+   "login": "nreese",
+   "avatar_url": "https://avatars.githubusercontent.com/u/373691?v=4",
+   "html_url": "https://github.com/nreese",
+   "contributions": 7
+  },
+  {
+   "login": "captainbarbosa",
+   "avatar_url": "https://avatars.githubusercontent.com/u/10850812?v=4",
+   "html_url": "https://github.com/captainbarbosa",
+   "contributions": 7
+  },
+  {
+   "login": "smellyshovel",
+   "avatar_url": "https://avatars.githubusercontent.com/u/9782236?v=4",
+   "html_url": "https://github.com/smellyshovel",
+   "contributions": 7
+  },
+  {
+   "login": "lbud",
+   "avatar_url": "https://avatars.githubusercontent.com/u/3170312?v=4",
+   "html_url": "https://github.com/lbud",
+   "contributions": 7
+  },
+  {
+   "login": "chloekraw",
+   "avatar_url": "https://avatars.githubusercontent.com/u/34117059?v=4",
+   "html_url": "https://github.com/chloekraw",
+   "contributions": 7
+  },
+  {
+   "login": "Kanahiro",
+   "avatar_url": "https://avatars.githubusercontent.com/u/20744195?v=4",
+   "html_url": "https://github.com/Kanahiro",
+   "contributions": 6
+  },
+  {
+   "login": "ramyaragupathy",
+   "avatar_url": "https://avatars.githubusercontent.com/u/12103383?v=4",
+   "html_url": "https://github.com/ramyaragupathy",
+   "contributions": 6
+  },
+  {
+   "login": "Syntaf",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1827631?v=4",
+   "html_url": "https://github.com/Syntaf",
+   "contributions": 6
+  },
+  {
+   "login": "IvanSanchez",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1125786?v=4",
+   "html_url": "https://github.com/IvanSanchez",
+   "contributions": 6
+  }
+ ],
+ "repos/maplibre/maplibre-gl-js/contributors?per_page=48": [
+  {
+   "login": "dependabot[bot]",
+   "avatar_url": "https://avatars.githubusercontent.com/in/29110?v=4",
+   "html_url": "https://github.com/apps/dependabot",
+   "contributions": 3223
+  },
+  {
+   "login": "jfirebaugh",
+   "avatar_url": "https://avatars.githubusercontent.com/u/98601?v=4",
+   "html_url": "https://github.com/jfirebaugh",
+   "contributions": 1621
+  },
+  {
+   "login": "ansis",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1421652?v=4",
+   "html_url": "https://github.com/ansis",
+   "contributions": 1262
+  },
+  {
+   "login": "mourner",
+   "avatar_url": "https://avatars.githubusercontent.com/u/25395?v=4",
+   "html_url": "https://github.com/mourner",
+   "contributions": 1112
+  },
+  {
+   "login": "kkaefer",
+   "avatar_url": "https://avatars.githubusercontent.com/u/52399?v=4",
+   "html_url": "https://github.com/kkaefer",
+   "contributions": 478
+  },
+  {
+   "login": "tmcw",
+   "avatar_url": "https://avatars.githubusercontent.com/u/32314?v=4",
+   "html_url": "https://github.com/tmcw",
+   "contributions": 459
+  },
+  {
+   "login": "HarelM",
+   "avatar_url": "https://avatars.githubusercontent.com/u/3269297?v=4",
+   "html_url": "https://github.com/HarelM",
+   "contributions": 342
+  },
+  {
+   "login": "birkskyum",
+   "avatar_url": "https://avatars.githubusercontent.com/u/74932975?v=4",
+   "html_url": "https://github.com/birkskyum",
+   "contributions": 298
+  },
+  {
+   "login": "yhahn",
+   "avatar_url": "https://avatars.githubusercontent.com/u/83384?v=4",
+   "html_url": "https://github.com/yhahn",
+   "contributions": 296
+  },
+  {
+   "login": "ChrisLoer",
+   "avatar_url": "https://avatars.githubusercontent.com/u/375121?v=4",
+   "html_url": "https://github.com/ChrisLoer",
+   "contributions": 226
+  },
+  {
+   "login": "wipfli",
+   "avatar_url": "https://avatars.githubusercontent.com/u/53421382?v=4",
+   "html_url": "https://github.com/wipfli",
+   "contributions": 204
+  },
+  {
+   "login": "tristen",
+   "avatar_url": "https://avatars.githubusercontent.com/u/61150?v=4",
+   "html_url": "https://github.com/tristen",
+   "contributions": 158
+  },
+  {
+   "login": "anandthakker",
+   "avatar_url": "https://avatars.githubusercontent.com/u/4974151?v=4",
+   "html_url": "https://github.com/anandthakker",
+   "contributions": 156
+  },
+  {
+   "login": "mollymerp",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2425307?v=4",
+   "html_url": "https://github.com/mollymerp",
+   "contributions": 136
+  },
+  {
+   "login": "github-actions[bot]",
+   "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+   "html_url": "https://github.com/apps/github-actions",
+   "contributions": 120
+  },
+  {
+   "login": "andrewharvey",
+   "avatar_url": "https://avatars.githubusercontent.com/u/117278?v=4",
+   "html_url": "https://github.com/andrewharvey",
+   "contributions": 116
+  },
+  {
+   "login": "bhousel",
+   "avatar_url": "https://avatars.githubusercontent.com/u/38784?v=4",
+   "html_url": "https://github.com/bhousel",
+   "contributions": 111
+  },
+  {
+   "login": "CommanderStorm",
+   "avatar_url": "https://avatars.githubusercontent.com/u/26258709?v=4",
+   "html_url": "https://github.com/CommanderStorm",
+   "contributions": 88
+  },
+  {
+   "login": "tatsvc",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2894119?v=4",
+   "html_url": "https://github.com/tatsvc",
+   "contributions": 87
+  },
+  {
+   "login": "dmitrig01",
+   "avatar_url": "https://avatars.githubusercontent.com/u/10422?v=4",
+   "html_url": "https://github.com/dmitrig01",
+   "contributions": 82
+  },
+  {
+   "login": "mikemorris",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1149913?v=4",
+   "html_url": "https://github.com/mikemorris",
+   "contributions": 77
+  },
+  {
+   "login": "astridx",
+   "avatar_url": "https://avatars.githubusercontent.com/u/9974686?v=4",
+   "html_url": "https://github.com/astridx",
+   "contributions": 69
+  },
+  {
+   "login": "1ec5",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1231218?v=4",
+   "html_url": "https://github.com/1ec5",
+   "contributions": 69
+  },
+  {
+   "login": "brunoabinader",
+   "avatar_url": "https://avatars.githubusercontent.com/u/76133?v=4",
+   "html_url": "https://github.com/brunoabinader",
+   "contributions": 64
+  },
+  {
+   "login": "johncarmack1984",
+   "avatar_url": "https://avatars.githubusercontent.com/u/20649979?v=4",
+   "html_url": "https://github.com/johncarmack1984",
+   "contributions": 63
+  },
+  {
+   "login": "katydecorah",
+   "avatar_url": "https://avatars.githubusercontent.com/u/2180540?v=4",
+   "html_url": "https://github.com/katydecorah",
+   "contributions": 47
+  },
+  {
+   "login": "scothis",
+   "avatar_url": "https://avatars.githubusercontent.com/u/302992?v=4",
+   "html_url": "https://github.com/scothis",
+   "contributions": 45
+  },
+  {
+   "login": "coliff",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1212885?v=4",
+   "html_url": "https://github.com/coliff",
+   "contributions": 37
+  },
+  {
+   "login": "ryanhamley",
+   "avatar_url": "https://avatars.githubusercontent.com/u/4523080?v=4",
+   "html_url": "https://github.com/ryanhamley",
+   "contributions": 37
+  },
+  {
+   "login": "zhangyiatmicrosoft",
+   "avatar_url": "https://avatars.githubusercontent.com/u/37553549?v=4",
+   "html_url": "https://github.com/zhangyiatmicrosoft",
+   "contributions": 37
+  },
+  {
+   "login": "samanpwbb",
+   "avatar_url": "https://avatars.githubusercontent.com/u/108094?v=4",
+   "html_url": "https://github.com/samanpwbb",
+   "contributions": 30
+  },
+  {
+   "login": "pozdnyakov",
+   "avatar_url": "https://avatars.githubusercontent.com/u/998253?v=4",
+   "html_url": "https://github.com/pozdnyakov",
+   "contributions": 28
+  },
+  {
+   "login": "karimnaaji",
+   "avatar_url": "https://avatars.githubusercontent.com/u/7061573?v=4",
+   "html_url": "https://github.com/karimnaaji",
+   "contributions": 28
+  },
+  {
+   "login": "vicapow",
+   "avatar_url": "https://avatars.githubusercontent.com/u/583385?v=4",
+   "html_url": "https://github.com/vicapow",
+   "contributions": 27
+  },
+  {
+   "login": "xabbu42",
+   "avatar_url": "https://avatars.githubusercontent.com/u/98500?v=4",
+   "html_url": "https://github.com/xabbu42",
+   "contributions": 26
+  },
+  {
+   "login": "rotu",
+   "avatar_url": "https://avatars.githubusercontent.com/u/119948?v=4",
+   "html_url": "https://github.com/rotu",
+   "contributions": 25
+  },
+  {
+   "login": "lucaswoj",
+   "avatar_url": "https://avatars.githubusercontent.com/u/281306?v=4",
+   "html_url": "https://github.com/lucaswoj",
+   "contributions": 25
+  },
+  {
+   "login": "peterqliu",
+   "avatar_url": "https://avatars.githubusercontent.com/u/4551508?v=4",
+   "html_url": "https://github.com/peterqliu",
+   "contributions": 25
+  },
+  {
+   "login": "jingsam",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1522494?v=4",
+   "html_url": "https://github.com/jingsam",
+   "contributions": 23
+  },
+  {
+   "login": "incanus",
+   "avatar_url": "https://avatars.githubusercontent.com/u/17722?v=4",
+   "html_url": "https://github.com/incanus",
+   "contributions": 23
+  },
+  {
+   "login": "davidtheclark",
+   "avatar_url": "https://avatars.githubusercontent.com/u/628431?v=4",
+   "html_url": "https://github.com/davidtheclark",
+   "contributions": 23
+  },
+  {
+   "login": "msbarry",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1480504?v=4",
+   "html_url": "https://github.com/msbarry",
+   "contributions": 21
+  },
+  {
+   "login": "edenh",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1577766?v=4",
+   "html_url": "https://github.com/edenh",
+   "contributions": 20
+  },
+  {
+   "login": "wayofthefuture",
+   "avatar_url": "https://avatars.githubusercontent.com/u/5134107?v=4",
+   "html_url": "https://github.com/wayofthefuture",
+   "contributions": 20
+  },
+  {
+   "login": "NathanMOlson",
+   "avatar_url": "https://avatars.githubusercontent.com/u/20308014?v=4",
+   "html_url": "https://github.com/NathanMOlson",
+   "contributions": 19
+  },
+  {
+   "login": "mcwhittemore",
+   "avatar_url": "https://avatars.githubusercontent.com/u/1551510?v=4",
+   "html_url": "https://github.com/mcwhittemore",
+   "contributions": 19
+  },
+  {
+   "login": "kubapelc",
+   "avatar_url": "https://avatars.githubusercontent.com/u/57600346?v=4",
+   "html_url": "https://github.com/kubapelc",
+   "contributions": 19
+  },
+  {
+   "login": "cherenkov",
+   "avatar_url": "https://avatars.githubusercontent.com/u/30701?v=4",
+   "html_url": "https://github.com/cherenkov",
+   "contributions": 18
+  }
+ ],
+ "repos/maplibre/maplibre-gl-js/releases/latest": {
+  "tag_name": "v6.18.0",
+  "name": "v6.18.0",
+  "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.18.0",
+  "published_at": "2026-11-11T21:25:02Z",
+  "prerelease": false
+ },
+ "repos/maplibre/maplibre-gl-js/releases?per_page=100": [
+  {
+   "tag_name": "v6.19.0",
+   "name": "v6.19.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.19.0",
+   "published_at": "2026-11-17T12:08:07Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.18.0",
+   "name": "v6.18.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.18.0",
+   "published_at": "2026-11-11T21:25:02Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.24.1",
+   "name": "v5.24.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.24.1",
+   "published_at": "2026-11-11T13:39:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.17.0",
+   "name": "v6.17.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.17.0",
+   "published_at": "2026-11-07T22:58:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.16.0",
+   "name": "v6.16.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.16.0",
+   "published_at": "2026-10-25T13:14:29Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.15.0",
+   "name": "v6.15.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.15.0",
+   "published_at": "2026-10-18T12:57:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.14.0",
+   "name": "v6.14.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.14.0",
+   "published_at": "2026-10-11T14:30:36Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.13.0",
+   "name": "v6.13.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.13.0",
+   "published_at": "2026-10-06T19:51:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.12.0",
+   "name": "v6.12.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.12.0",
+   "published_at": "2026-10-03T21:42:54Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.11.2",
+   "name": "v6.11.2",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.11.2",
+   "published_at": "2026-09-24T12:42:04Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.11.1",
+   "name": "v6.11.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.11.1",
+   "published_at": "2026-09-23T09:45:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.11.0",
+   "name": "v6.11.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.11.0",
+   "published_at": "2026-09-22T22:02:06Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.10.0",
+   "name": "v6.10.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.10.0",
+   "published_at": "2026-09-15T20:26:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.9.1",
+   "name": "v6.9.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.9.1",
+   "published_at": "2026-09-14T17:25:01Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.9.0",
+   "name": "v6.9.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.9.0",
+   "published_at": "2026-09-09T12:45:58Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.8.0",
+   "name": "v6.8.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.8.0",
+   "published_at": "2026-09-07T22:23:36Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.7.0",
+   "name": "v6.7.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.7.0",
+   "published_at": "2026-09-02T14:24:31Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.6.0",
+   "name": "v6.6.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.6.0",
+   "published_at": "2026-08-24T15:15:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.5.0",
+   "name": "v6.5.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.5.0",
+   "published_at": "2026-08-21T12:19:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.4.1",
+   "name": "v6.4.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.4.1",
+   "published_at": "2026-08-18T13:33:25Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.4.0",
+   "name": "v6.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.4.0",
+   "published_at": "2026-08-16T08:42:35Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.3.0",
+   "name": "v6.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.3.0",
+   "published_at": "2026-08-10T19:07:35Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.2.0",
+   "name": "v6.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.2.0",
+   "published_at": "2026-08-06T08:30:13Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.1.0",
+   "name": "v6.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.1.0",
+   "published_at": "2026-07-30T20:49:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.0.0",
+   "name": "v6.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0",
+   "published_at": "2026-07-22T16:15:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v6.0.0-22",
+   "name": "v6.0.0-22",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-22",
+   "published_at": "2026-07-15T12:34:12Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-21",
+   "name": "v6.0.0-21",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-21",
+   "published_at": "2026-07-12T18:40:20Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-20",
+   "name": "v6.0.0-20",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-20",
+   "published_at": "2026-07-05T12:37:18Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-19",
+   "name": "v6.0.0-19",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-19",
+   "published_at": "2026-07-05T08:59:13Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-18",
+   "name": "v6.0.0-18",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-18",
+   "published_at": "2026-06-29T06:35:17Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-17",
+   "name": "v6.0.0-17",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-17",
+   "published_at": "2026-06-24T07:51:09Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-16",
+   "name": "v6.0.0-16",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-16",
+   "published_at": "2026-06-17T11:28:29Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-15",
+   "name": "v6.0.0-15",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-15",
+   "published_at": "2026-06-15T12:07:55Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-14",
+   "name": "v6.0.0-14",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-14",
+   "published_at": "2026-06-09T19:54:39Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-13",
+   "name": "v6.0.0-13",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-13",
+   "published_at": "2026-06-09T08:18:58Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-12",
+   "name": "v6.0.0-12",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-12",
+   "published_at": "2026-06-07T06:23:14Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-11",
+   "name": "v6.0.0-11",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-11",
+   "published_at": "2026-05-21T20:36:27Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-10",
+   "name": "v6.0.0-10",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-10",
+   "published_at": "2026-05-21T09:43:34Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-9",
+   "name": "v6.0.0-9",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-9",
+   "published_at": "2026-05-08T20:45:45Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-8",
+   "name": "v6.0.0-8",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-8",
+   "published_at": "2026-05-03T15:36:06Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-7",
+   "name": "v6.0.0-7",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-7",
+   "published_at": "2026-05-03T11:35:35Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-6",
+   "name": "v6.0.0-6",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-6",
+   "published_at": "2026-05-01T10:27:16Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-5",
+   "name": "v6.0.0-5",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-5",
+   "published_at": "2026-04-29T11:36:13Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-4",
+   "name": "v6.0.0-4",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-4",
+   "published_at": "2026-04-29T07:59:43Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-3",
+   "name": "v6.0.0-3",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-3",
+   "published_at": "2026-04-29T06:37:07Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-2",
+   "name": "v6.0.0-2",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-2",
+   "published_at": "2026-04-28T20:28:37Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-1",
+   "name": "v6.0.0-1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-1",
+   "published_at": "2026-04-27T21:09:32Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v6.0.0-0",
+   "name": "v6.0.0-0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.0.0-0",
+   "published_at": "2026-04-27T20:06:40Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.24.0",
+   "name": "v5.24.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.24.0",
+   "published_at": "2026-04-23T06:30:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.23.0",
+   "name": "v5.23.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.23.0",
+   "published_at": "2026-04-13T04:12:38Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.22.0",
+   "name": "v5.22.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.22.0",
+   "published_at": "2026-04-03T12:57:06Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.21.1",
+   "name": "v5.21.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.21.1",
+   "published_at": "2026-03-25T09:49:30Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.21.0",
+   "name": "v5.21.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.21.0",
+   "published_at": "2026-03-20T11:57:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.20.2",
+   "name": "v5.20.2",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.20.2",
+   "published_at": "2026-03-17T13:24:47Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.20.1",
+   "name": "v5.20.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.20.1",
+   "published_at": "2026-03-13T12:08:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.20.0",
+   "name": "v5.20.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.20.0",
+   "published_at": "2026-03-10T23:10:08Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.19.0",
+   "name": "v5.19.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.19.0",
+   "published_at": "2026-02-23T07:48:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.18.0",
+   "name": "v5.18.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.18.0",
+   "published_at": "2026-02-10T15:55:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.17.0",
+   "name": "v5.17.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.17.0",
+   "published_at": "2026-01-27T15:33:33Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.16.0",
+   "name": "v5.16.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.16.0",
+   "published_at": "2026-01-12T10:01:20Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.15.0",
+   "name": "v5.15.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.15.0",
+   "published_at": "2025-12-17T07:34:08Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.14.0",
+   "name": "v5.14.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.14.0",
+   "published_at": "2025-12-03T10:46:37Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.13.0",
+   "name": "v5.13.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.13.0",
+   "published_at": "2025-11-14T21:56:31Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.12.0",
+   "name": "v5.12.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.12.0",
+   "published_at": "2025-11-09T07:18:35Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.11.0",
+   "name": "v5.11.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.11.0",
+   "published_at": "2025-11-03T22:18:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.10.0",
+   "name": "v5.10.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.10.0",
+   "published_at": "2025-10-26T08:15:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.9.0",
+   "name": "v5.9.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.9.0",
+   "published_at": "2025-10-09T11:49:08Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.8.0",
+   "name": "v5.8.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.8.0",
+   "published_at": "2025-09-30T13:02:21Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.7.3",
+   "name": "v5.7.3",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.7.3",
+   "published_at": "2025-09-19T12:41:09Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.7.2",
+   "name": "v5.7.2",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.7.2",
+   "published_at": "2025-09-17T09:24:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.7.1",
+   "name": "v5.7.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.7.1",
+   "published_at": "2025-09-05T06:49:01Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.7.0",
+   "name": "v5.7.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.7.0",
+   "published_at": "2025-08-25T07:47:47Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.6.2",
+   "name": "v5.6.2",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.6.2",
+   "published_at": "2025-08-06T13:52:35Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.6.1",
+   "name": "v5.6.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.6.1",
+   "published_at": "2025-07-02T07:52:31Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.6.0",
+   "name": "v5.6.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.6.0",
+   "published_at": "2025-06-03T21:16:50Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.5.0",
+   "name": "v5.5.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.5.0",
+   "published_at": "2025-05-06T13:10:37Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.4.0",
+   "name": "v5.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.4.0",
+   "published_at": "2025-04-21T12:11:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.3.1",
+   "name": "v5.3.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.3.1",
+   "published_at": "2025-04-15T08:13:12Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.3.0",
+   "name": "v5.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.3.0",
+   "published_at": "2025-03-26T19:17:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.2.0",
+   "name": "v5.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.2.0",
+   "published_at": "2025-03-03T15:07:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.1.1",
+   "name": "v5.1.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.1.1",
+   "published_at": "2025-02-21T11:15:52Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.1.0",
+   "name": "v5.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.1.0",
+   "published_at": "2025-01-28T13:50:26Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.0.1",
+   "name": "v5.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.1",
+   "published_at": "2025-01-12T17:28:32Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.0.0",
+   "name": "v5.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0",
+   "published_at": "2024-12-31T13:06:29Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v5.0.0-pre.10",
+   "name": "v5.0.0-pre.10",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.10",
+   "published_at": "2024-12-17T10:27:28Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.9",
+   "name": "v5.0.0-pre.9",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.9",
+   "published_at": "2024-12-09T15:00:08Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.8",
+   "name": "v5.0.0-pre.8",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.8",
+   "published_at": "2024-11-28T08:58:27Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.7",
+   "name": "v5.0.0-pre.7",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.7",
+   "published_at": "2024-11-20T15:35:52Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.6",
+   "name": "v5.0.0-pre.6",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.6",
+   "published_at": "2024-11-07T13:46:11Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.5",
+   "name": "v5.0.0-pre.5",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.5",
+   "published_at": "2024-11-03T14:06:03Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.4",
+   "name": "v5.0.0-pre.4",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.4",
+   "published_at": "2024-10-29T12:16:35Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.3",
+   "name": "v5.0.0-pre.3",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.3",
+   "published_at": "2024-10-21T11:30:50Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.2",
+   "name": "v5.0.0-pre.2",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.2",
+   "published_at": "2024-10-15T13:14:14Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v5.0.0-pre.1",
+   "name": "v5.0.0-pre.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0-pre.1",
+   "published_at": "2024-09-30T07:42:17Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v4.7.1",
+   "name": "v4.7.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v4.7.1",
+   "published_at": "2024-09-23T09:03:02Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v4.7.0",
+   "name": "v4.7.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v4.7.0",
+   "published_at": "2024-09-06T16:05:01Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v4.6.0",
+   "name": "v4.6.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v4.6.0",
+   "published_at": "2024-08-22T11:47:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v4.5.2",
+   "name": "v4.5.2",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v4.5.2",
+   "published_at": "2024-08-11T11:07:44Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v4.5.1",
+   "name": "v4.5.1",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v4.5.1",
+   "published_at": "2024-08-01T20:12:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v4.5.0",
+   "name": "v4.5.0",
+   "html_url": "https://github.com/maplibre/maplibre-gl-js/releases/tag/v4.5.0",
+   "published_at": "2024-06-27T07:41:16Z",
+   "prerelease": false
+  }
+ ],
+ "repos/maplibre/maplibre-native-qt/releases?per_page=100": [
+  {
+   "tag_name": "v3.0.0",
+   "name": "v3.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-native-qt/releases/tag/v3.0.0",
+   "published_at": "2024-10-11T18:09:50Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v2.1.0",
+   "name": "v2.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-native-qt/releases/tag/v2.1.0",
+   "published_at": "2023-04-11T14:38:46Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v2.0.2",
+   "name": "v2.0.2",
+   "html_url": "https://github.com/maplibre/maplibre-native-qt/releases/tag/v2.0.2",
+   "published_at": "2022-11-12T16:28:34Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v2.0.1",
+   "name": "v2.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-native-qt/releases/tag/v2.0.1",
+   "published_at": "2022-09-26T12:47:30Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v2.0.0",
+   "name": "v2.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-native-qt/releases/tag/v2.0.0",
+   "published_at": "2022-09-14T09:58:04Z",
+   "prerelease": false
+  }
+ ],
+ "repos/maplibre/maplibre-native": {
+  "stargazers_count": 2319,
+  "forks_count": 694,
+  "open_issues_count": 646,
+  "html_url": "https://github.com/maplibre/maplibre-native"
+ },
+ "repos/maplibre/maplibre-native/releases?per_page=100": [
+  {
+   "tag_name": "android-v13.5.4",
+   "name": "android-v13.5.4",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.5.4",
+   "published_at": "2026-11-09T17:58:29Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v2026.11.2-globe",
+   "name": "ios-v2026.11.2-globe",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v2026.11.2-globe",
+   "published_at": "2026-11-02T23:29:14Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v2026.11.2-globe",
+   "name": "android-v2026.11.2-globe",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v2026.11.2-globe",
+   "published_at": "2026-11-02T23:18:49Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v7.0.0",
+   "name": "ios-v7.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v7.0.0",
+   "published_at": "2026-10-28T01:30:36Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v2026.10.19-globe",
+   "name": "ios-v2026.10.19-globe",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v2026.10.19-globe",
+   "published_at": "2026-10-19T12:55:45Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v2026.10.19-globe",
+   "name": "android-v2026.10.19-globe",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v2026.10.19-globe",
+   "published_at": "2026-10-19T12:28:57Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v13.7.1",
+   "name": "android-v13.7.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.7.1",
+   "published_at": "2026-10-15T12:56:04Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v7.0.0-pre2",
+   "name": "ios-v7.0.0-pre2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v7.0.0-pre2",
+   "published_at": "2026-10-14T12:56:49Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v13.5.3",
+   "name": "android-v13.5.3",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.5.3",
+   "published_at": "2026-10-08T12:04:08Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v7.0.0-pre1",
+   "name": "ios-v7.0.0-pre1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v7.0.0-pre1",
+   "published_at": "2026-10-08T13:32:43Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v7.0.0-pre-globe.0",
+   "name": "ios-v7.0.0-pre-globe.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v7.0.0-pre-globe.0",
+   "published_at": "2026-10-08T22:14:32Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v13.7.0-pre-globe.0",
+   "name": "android-v13.7.0-pre-globe.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.7.0-pre-globe.0",
+   "published_at": "2026-10-08T22:28:36Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v7.0.0-pre0",
+   "name": "ios-v7.0.0-pre0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v7.0.0-pre0",
+   "published_at": "2026-10-05T01:20:09Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v13.6.1-pre935d410353da9d701ad42c97f2e0c300c8d408b8",
+   "name": "android-v13.6.1-pre935d410353da9d701ad42c97f2e0c300c8d408b8",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.6.1-pre935d410353da9d701ad42c97f2e0c300c8d408b8",
+   "published_at": "2026-09-29T15:08:59Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v13.5.2",
+   "name": "android-v13.5.2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.5.2",
+   "published_at": "2026-09-23T17:33:23Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.31.0",
+   "name": "ios-v6.31.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.31.0",
+   "published_at": "2026-09-11T19:14:09Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.30.0",
+   "name": "ios-v6.30.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.30.0",
+   "published_at": "2026-09-10T17:37:14Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.6.1",
+   "name": "android-v13.6.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.6.1",
+   "published_at": "2026-09-08T23:24:03Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.6.1-pre0",
+   "name": "android-v13.6.1-pre0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.6.1-pre0",
+   "published_at": "2026-09-09T00:06:25Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "core-a33d3f00fb9dbf9117ce18edd799aa0ca5bcce5b",
+   "name": "core-a33d3f00fb9dbf9117ce18edd799aa0ca5bcce5b",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/core-a33d3f00fb9dbf9117ce18edd799aa0ca5bcce5b",
+   "published_at": "2026-09-06T08:02:47Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "core-be3f03b86ec5dffc9ecb09ba1478fac84e9f66d0",
+   "name": "core-be3f03b86ec5dffc9ecb09ba1478fac84e9f66d0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/core-be3f03b86ec5dffc9ecb09ba1478fac84e9f66d0",
+   "published_at": "2026-08-30T12:42:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.6.0",
+   "name": "android-v13.6.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.6.0",
+   "published_at": "2026-08-28T13:38:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.29.0",
+   "name": "ios-v6.29.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.29.0",
+   "published_at": "2026-08-23T12:52:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.5.1",
+   "name": "android-v13.5.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.5.1",
+   "published_at": "2026-08-21T15:27:33Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.5.0",
+   "name": "android-v13.5.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.5.0",
+   "published_at": "2026-08-13T01:58:24Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.4.0-pre-0",
+   "name": "android-v13.4.0-pre-0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.4.0-pre-0",
+   "published_at": "2026-07-29T20:50:46Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v6.28.0",
+   "name": "ios-v6.28.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.28.0",
+   "published_at": "2026-07-23T20:38:13Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.4.1",
+   "name": "android-v13.4.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.4.1",
+   "published_at": "2026-07-23T17:30:46Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.4.0",
+   "name": "android-v13.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.4.0",
+   "published_at": "2026-07-21T22:30:50Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-testapp-63293b3b2e4f819dd6e810ae53f1c4d7388be7ba",
+   "name": "android-testapp-63293b3b2e4f819dd6e810ae53f1c4d7388be7ba",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-testapp-63293b3b2e4f819dd6e810ae53f1c4d7388be7ba",
+   "published_at": "2026-07-21T16:40:45Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.3.1",
+   "name": "android-v13.3.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.3.1",
+   "published_at": "2026-06-24T02:56:46Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "core-fa8a9c8e3261ce64940127aecc1d52f540c21c57",
+   "name": "core-fa8a9c8e3261ce64940127aecc1d52f540c21c57",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/core-fa8a9c8e3261ce64940127aecc1d52f540c21c57",
+   "published_at": "2026-06-14T08:15:11Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.27.0",
+   "name": "ios-v6.27.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.27.0",
+   "published_at": "2026-06-07T23:57:32Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.3.0",
+   "name": "android-v13.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.3.0",
+   "published_at": "2026-06-07T21:58:08Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-testapp-1b6ed35426d5508e95f659733b9674df6073ba07",
+   "name": "android-testapp-1b6ed35426d5508e95f659733b9674df6073ba07",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-testapp-1b6ed35426d5508e95f659733b9674df6073ba07",
+   "published_at": "2026-06-06T00:06:03Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.5.0-pre.1",
+   "name": "node-v6.5.0-pre.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.5.0-pre.1",
+   "published_at": "2026-06-05T19:37:33Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v6.26.1",
+   "name": "ios-v6.26.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.26.1",
+   "published_at": "2026-06-01T14:12:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.26.0-pre9b405f51e547859299bd4cbb14cb3bf3ad717a52",
+   "name": "ios-v6.26.0-pre9b405f51e547859299bd4cbb14cb3bf3ad717a52",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.26.0-pre9b405f51e547859299bd4cbb14cb3bf3ad717a52",
+   "published_at": "2026-05-28T16:24:47Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v13.2.0",
+   "name": "android-v13.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.2.0",
+   "published_at": "2026-05-25T23:01:02Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.26.0-pre6aa804f7e2f2c91d57e838cca9ddaf14d8101462",
+   "name": "ios-v6.26.0-pre6aa804f7e2f2c91d57e838cca9ddaf14d8101462",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.26.0-pre6aa804f7e2f2c91d57e838cca9ddaf14d8101462",
+   "published_at": "2026-05-05T19:24:34Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v6.26.0",
+   "name": "ios-v6.26.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.26.0",
+   "published_at": "2026-04-28T20:42:07Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.1.0",
+   "name": "android-v13.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.1.0",
+   "published_at": "2026-04-28T23:51:12Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.0.3-pre0",
+   "name": "android-v13.0.3-pre0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.0.3-pre0",
+   "published_at": "2026-04-22T09:12:27Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v6.25.1",
+   "name": "ios-v6.25.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.25.1",
+   "published_at": "2026-04-21T15:15:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-testapp-9cd8e64cc9820f64aa9bedba1bbc3ed1b4cf92ce",
+   "name": "android-testapp-9cd8e64cc9820f64aa9bedba1bbc3ed1b4cf92ce",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-testapp-9cd8e64cc9820f64aa9bedba1bbc3ed1b4cf92ce",
+   "published_at": "2026-04-07T16:47:33Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.25.0",
+   "name": "ios-v6.25.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.25.0",
+   "published_at": "2026-03-31T19:30:04Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.0.2",
+   "name": "android-v13.0.2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.0.2",
+   "published_at": "2026-03-31T17:03:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.4.1",
+   "name": "node-v6.4.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.4.1",
+   "published_at": "2026-03-30T13:21:02Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.4.1-pre.0",
+   "name": "node-v6.4.1-pre.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.4.1-pre.0",
+   "published_at": "2026-03-16T16:45:28Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v13.0.1",
+   "name": "android-v13.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.0.1",
+   "published_at": "2026-03-13T21:58:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.24.0",
+   "name": "ios-v6.24.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.24.0",
+   "published_at": "2026-03-10T23:27:20Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.4.0",
+   "name": "node-v6.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.4.0",
+   "published_at": "2026-03-05T23:57:52Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v13.0.0",
+   "name": "android-v13.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.0.0",
+   "published_at": "2026-03-03T19:30:34Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.3.1-pre.0",
+   "name": "node-v6.3.1-pre.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.3.1-pre.0",
+   "published_at": "2026-02-26T15:48:02Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v13.0.0-pre0",
+   "name": "android-v13.0.0-pre0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v13.0.0-pre0",
+   "published_at": "2026-02-11T21:00:34Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v6.23.1-pre1",
+   "name": "ios-v6.23.1-pre1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.23.1-pre1",
+   "published_at": "2026-02-10T19:25:59Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v6.23.0",
+   "name": "ios-v6.23.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.23.0",
+   "published_at": "2026-01-21T16:02:26Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.22.2",
+   "name": "ios-v6.22.2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.22.2",
+   "published_at": "2026-01-21T00:22:23Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "core-cc8aa6fe74564180e2eed277dabd2043907c7fd8",
+   "name": "core-cc8aa6fe74564180e2eed277dabd2043907c7fd8",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/core-cc8aa6fe74564180e2eed277dabd2043907c7fd8",
+   "published_at": "2026-01-13T10:07:10Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.3.0",
+   "name": "node-v6.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.3.0",
+   "published_at": "2025-12-30T18:18:35Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.3.0-pre.2",
+   "name": "node-v6.3.0-pre.2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.3.0-pre.2",
+   "published_at": "2025-12-29T01:16:13Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v12.2.3",
+   "name": "android-v12.2.3",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.2.3",
+   "published_at": "2025-12-19T01:40:05Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.22.1",
+   "name": "ios-v6.22.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.22.1",
+   "published_at": "2025-12-18T20:47:47Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.3.1",
+   "name": "android-v12.3.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.3.1",
+   "published_at": "2025-12-18T19:03:15Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v10.3.7",
+   "name": "android-v10.3.7",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v10.3.7",
+   "published_at": "2025-12-16T14:53:06Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.22.0",
+   "name": "ios-v6.22.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.22.0",
+   "published_at": "2025-12-10T22:51:03Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.3.0",
+   "name": "android-v12.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.3.0",
+   "published_at": "2025-12-10T20:42:32Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-testapp-52b8911e0e9c89fe99b497436d3f48118cb7777a",
+   "name": "android-testapp-52b8911e0e9c89fe99b497436d3f48118cb7777a",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-testapp-52b8911e0e9c89fe99b497436d3f48118cb7777a",
+   "published_at": "2025-12-10T18:10:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.2.2",
+   "name": "android-v12.2.2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.2.2",
+   "published_at": "2025-12-10T00:11:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.21.2",
+   "name": "ios-v6.21.2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.21.2",
+   "published_at": "2025-12-01T13:05:14Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.2.1",
+   "name": "android-v12.2.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.2.1",
+   "published_at": "2025-12-01T11:02:30Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.21.1",
+   "name": "ios-v6.21.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.21.1",
+   "published_at": "2025-11-28T01:03:14Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.3.0-pre0",
+   "name": "android-v12.3.0-pre0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.3.0-pre0",
+   "published_at": "2025-11-28T12:19:43Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "ios-v6.21.0",
+   "name": "ios-v6.21.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.21.0",
+   "published_at": "2025-11-26T16:57:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.2.0",
+   "name": "android-v12.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.2.0",
+   "published_at": "2025-11-25T21:47:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-testapp-b30207bcb92396afc77c7456a68706adeecca50c",
+   "name": "android-testapp-b30207bcb92396afc77c7456a68706adeecca50c",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-testapp-b30207bcb92396afc77c7456a68706adeecca50c",
+   "published_at": "2025-11-25T16:13:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.20.1",
+   "name": "ios-v6.20.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.20.1",
+   "published_at": "2025-11-19T16:13:11Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.1.3",
+   "name": "android-v12.1.3",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.1.3",
+   "published_at": "2025-11-17T16:12:24Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.1.2",
+   "name": "android-v12.1.2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.1.2",
+   "published_at": "2025-11-15T13:10:57Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.1.1",
+   "name": "android-v12.1.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.1.1",
+   "published_at": "2025-11-14T22:29:39Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.1.1-pre1",
+   "name": "android-v12.1.1-pre1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.1.1-pre1",
+   "published_at": "2025-11-14T12:51:15Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v12.1.0",
+   "name": "android-v12.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.1.0",
+   "published_at": "2025-11-11T02:15:14Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.18.0-patch0",
+   "name": "ios-v6.18.0-patch0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.18.0-patch0",
+   "published_at": "2025-11-07T16:03:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.20.0",
+   "name": "ios-v6.20.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.20.0",
+   "published_at": "2025-11-05T14:21:56Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.19.3",
+   "name": "ios-v6.19.3",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.19.3",
+   "published_at": "2025-10-23T14:28:11Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.19.2",
+   "name": "ios-v6.19.2",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.19.2",
+   "published_at": "2025-10-17T12:45:28Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v12.0.1",
+   "name": "android-v12.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.0.1",
+   "published_at": "2025-10-15T20:34:44Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.3.0-pre.1",
+   "name": "node-v6.3.0-pre.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.3.0-pre.1",
+   "published_at": "2025-10-14T12:18:53Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v12.0.0",
+   "name": "android-v12.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v12.0.0",
+   "published_at": "2025-10-01T22:47:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.19.1",
+   "name": "ios-v6.19.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.19.1",
+   "published_at": "2025-09-29T21:25:15Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.3.0-pre.0",
+   "name": "node-v6.3.0-pre.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.3.0-pre.0",
+   "published_at": "2025-09-20T11:31:43Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "android-v11.13.5",
+   "name": "android-v11.13.5",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v11.13.5",
+   "published_at": "2025-09-18T14:24:04Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "core-9b6325a14e2cf1cc29ab28c1855ad376f1ba4903",
+   "name": "core-9b6325a14e2cf1cc29ab28c1855ad376f1ba4903",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/core-9b6325a14e2cf1cc29ab28c1855ad376f1ba4903",
+   "published_at": "2025-09-02T20:16:03Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "ios-v6.18.1",
+   "name": "ios-v6.18.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/ios-v6.18.1",
+   "published_at": "2025-08-27T17:38:08Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v11.13.1",
+   "name": "android-v11.13.1",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v11.13.1",
+   "published_at": "2025-08-27T17:04:33Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-testapp-426e519665a7a0a7b28f7e3598a824bdaf51d410",
+   "name": "android-testapp-426e519665a7a0a7b28f7e3598a824bdaf51d410",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-testapp-426e519665a7a0a7b28f7e3598a824bdaf51d410",
+   "published_at": "2025-08-27T20:19:11Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-testapp-8de8b8c5c09ce9a383b18ddd69bc5ace4df45b40",
+   "name": "android-testapp-8de8b8c5c09ce9a383b18ddd69bc5ace4df45b40",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-testapp-8de8b8c5c09ce9a383b18ddd69bc5ace4df45b40",
+   "published_at": "2025-08-19T15:37:29Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-v10.3.5",
+   "name": "android-v10.3.5",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-v10.3.5",
+   "published_at": "2025-08-18T19:26:26Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "android-testapp-b0907131772c0e55200bccec6f0a026cd24aa816",
+   "name": "android-testapp-b0907131772c0e55200bccec6f0a026cd24aa816",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/android-testapp-b0907131772c0e55200bccec6f0a026cd24aa816",
+   "published_at": "2025-08-18T11:27:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "node-v6.2.0",
+   "name": "node-v6.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-native/releases/tag/node-v6.2.0",
+   "published_at": "2025-08-14T21:05:39Z",
+   "prerelease": false
+  }
+ ],
+ "repos/maplibre/maplibre-react-native/releases?per_page=100": [
+  {
+   "tag_name": "v11.5.1",
+   "name": "v11.5.1",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.5.1",
+   "published_at": "2026-10-29T21:43:03Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.5.0",
+   "name": "v11.5.0",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.5.0",
+   "published_at": "2026-10-04T19:01:40Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.4.1",
+   "name": "v11.4.1",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.4.1",
+   "published_at": "2026-10-01T05:11:16Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.4.0",
+   "name": "v11.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.4.0",
+   "published_at": "2026-09-19T10:04:11Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.10",
+   "name": "v11.3.10",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.10",
+   "published_at": "2026-09-07T05:04:23Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.9",
+   "name": "v11.3.9",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.9",
+   "published_at": "2026-09-05T19:10:18Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.8",
+   "name": "v11.3.8",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.8",
+   "published_at": "2026-09-01T06:03:08Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.7",
+   "name": "v11.3.7",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.7",
+   "published_at": "2026-08-22T20:11:58Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.6",
+   "name": "v11.3.6",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.6",
+   "published_at": "2026-06-25T08:56:57Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.5",
+   "name": "v11.3.5",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.5",
+   "published_at": "2026-06-24T01:31:46Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.4",
+   "name": "v11.3.4",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.4",
+   "published_at": "2026-06-08T17:24:33Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.3",
+   "name": "v11.3.3",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.3",
+   "published_at": "2026-06-06T05:37:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.2",
+   "name": "v11.3.2",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.2",
+   "published_at": "2026-06-01T22:01:13Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.1",
+   "name": "v11.3.1",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.1",
+   "published_at": "2026-06-01T19:08:53Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.3.0",
+   "name": "v11.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.3.0",
+   "published_at": "2026-05-30T17:18:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.2.1",
+   "name": "v11.2.1",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.2.1",
+   "published_at": "2026-05-12T16:25:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.2.0",
+   "name": "v11.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.2.0",
+   "published_at": "2026-05-12T05:51:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.1.2",
+   "name": "v11.1.2",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.1.2",
+   "published_at": "2026-05-11T14:51:51Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.1.1",
+   "name": "v11.1.1",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.1.1",
+   "published_at": "2026-05-08T21:41:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.1.0",
+   "name": "v11.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.1.0",
+   "published_at": "2026-05-07T22:48:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.0.3",
+   "name": "v11.0.3",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.3",
+   "published_at": "2026-05-06T21:41:49Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.0.2",
+   "name": "v11.0.2",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.2",
+   "published_at": "2026-04-24T19:15:50Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.0.1",
+   "name": "v11.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.1",
+   "published_at": "2026-04-21T04:29:33Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.0.0",
+   "name": "v11.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0",
+   "published_at": "2026-04-17T21:06:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.0.0-beta.31",
+   "name": "v11.0.0-beta.31",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.31",
+   "published_at": "2026-04-15T16:24:20Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.30",
+   "name": "v11.0.0-beta.30",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.30",
+   "published_at": "2026-04-10T05:46:20Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.29",
+   "name": "v11.0.0-beta.29",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.29",
+   "published_at": "2026-04-10T05:08:42Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.28",
+   "name": "v11.0.0-beta.28",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.28",
+   "published_at": "2026-04-10T04:11:26Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.27",
+   "name": "v11.0.0-beta.27",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.27",
+   "published_at": "2026-04-09T17:45:54Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.26",
+   "name": "v11.0.0-beta.26",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.26",
+   "published_at": "2026-04-09T12:59:07Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.25",
+   "name": "v11.0.0-beta.25",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.25",
+   "published_at": "2026-04-02T06:45:11Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.24",
+   "name": "v11.0.0-beta.24",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.24",
+   "published_at": "2026-03-31T06:29:51Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.23",
+   "name": "v11.0.0-beta.23",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.23",
+   "published_at": "2026-03-30T05:44:37Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.22",
+   "name": "v11.0.0-beta.22",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.22",
+   "published_at": "2026-03-29T22:15:55Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.21",
+   "name": "v11.0.0-beta.21",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.21",
+   "published_at": "2026-03-29T09:00:58Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.20",
+   "name": "v11.0.0-beta.20",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.20",
+   "published_at": "2026-03-29T01:34:29Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.19",
+   "name": "v11.0.0-beta.19",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.19",
+   "published_at": "2026-03-23T22:29:43Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.18",
+   "name": "v11.0.0-beta.18",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.18",
+   "published_at": "2026-03-22T22:00:24Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.17",
+   "name": "v11.0.0-beta.17",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.17",
+   "published_at": "2026-03-22T06:28:48Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.16",
+   "name": "v11.0.0-beta.16",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.16",
+   "published_at": "2026-03-22T05:16:21Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.15",
+   "name": "v11.0.0-beta.15",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.15",
+   "published_at": "2026-03-21T21:27:37Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.14",
+   "name": "v11.0.0-beta.14",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.14",
+   "published_at": "2026-03-21T19:39:21Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.13",
+   "name": "v11.0.0-beta.13",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.13",
+   "published_at": "2026-03-21T07:09:38Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.12",
+   "name": "v11.0.0-beta.12",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.12",
+   "published_at": "2026-03-13T06:36:06Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.11",
+   "name": "v11.0.0-beta.11",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.11",
+   "published_at": "2026-03-11T20:35:19Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.10",
+   "name": "v11.0.0-beta.10",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.10",
+   "published_at": "2026-02-23T21:59:42Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.9",
+   "name": "v11.0.0-beta.9",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.9",
+   "published_at": "2026-02-21T22:14:00Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.8",
+   "name": "v11.0.0-beta.8",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.8",
+   "published_at": "2026-02-21T17:44:34Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.7",
+   "name": "v11.0.0-beta.7",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.7",
+   "published_at": "2026-02-21T17:00:55Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.6",
+   "name": "v11.0.0-beta.6",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.6",
+   "published_at": "2026-02-12T09:59:39Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.5",
+   "name": "v11.0.0-beta.5",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.5",
+   "published_at": "2026-02-09T17:37:59Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.4",
+   "name": "v11.0.0-beta.4",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.4",
+   "published_at": "2026-02-09T05:36:07Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.3",
+   "name": "v11.0.0-beta.3",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.3",
+   "published_at": "2026-02-08T22:41:40Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.2",
+   "name": "v11.0.0-beta.2",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.2",
+   "published_at": "2026-02-08T22:12:15Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-beta.1",
+   "name": "v11.0.0-beta.1",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-beta.1",
+   "published_at": "2026-02-06T17:15:09Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.47",
+   "name": "v11.0.0-alpha.47",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.47",
+   "published_at": "2026-02-06T05:50:49Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.46",
+   "name": "v11.0.0-alpha.46",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.46",
+   "published_at": "2026-02-05T03:54:03Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.45",
+   "name": "v11.0.0-alpha.45",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.45",
+   "published_at": "2026-02-04T23:12:06Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.44",
+   "name": "v11.0.0-alpha.44",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.44",
+   "published_at": "2026-02-04T11:24:23Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.43",
+   "name": "v11.0.0-alpha.43",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.43",
+   "published_at": "2026-02-03T23:08:52Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.42",
+   "name": "v11.0.0-alpha.42",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.42",
+   "published_at": "2026-02-01T20:46:00Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.41",
+   "name": "v11.0.0-alpha.41",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.41",
+   "published_at": "2026-02-01T12:27:02Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.40",
+   "name": "v11.0.0-alpha.40",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.40",
+   "published_at": "2026-01-31T23:56:39Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.39",
+   "name": "v11.0.0-alpha.39",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.39",
+   "published_at": "2026-01-30T22:36:42Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.38",
+   "name": "v11.0.0-alpha.38",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.38",
+   "published_at": "2026-01-28T07:08:57Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.37",
+   "name": "v11.0.0-alpha.37",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.37",
+   "published_at": "2026-01-24T19:45:55Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.36",
+   "name": "v11.0.0-alpha.36",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.36",
+   "published_at": "2026-01-23T21:07:44Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.35",
+   "name": "v11.0.0-alpha.35",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.35",
+   "published_at": "2026-01-23T18:11:46Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.34",
+   "name": "v11.0.0-alpha.34",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.34",
+   "published_at": "2026-01-23T08:31:27Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.33",
+   "name": "v11.0.0-alpha.33",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.33",
+   "published_at": "2026-01-22T14:31:45Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.32",
+   "name": "v11.0.0-alpha.32",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.32",
+   "published_at": "2026-01-22T11:13:22Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.31",
+   "name": "v11.0.0-alpha.31",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.31",
+   "published_at": "2026-01-19T21:50:35Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.30",
+   "name": "v11.0.0-alpha.30",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.30",
+   "published_at": "2026-01-17T10:06:06Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.29",
+   "name": "v11.0.0-alpha.29",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.29",
+   "published_at": "2026-01-16T18:22:14Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.28",
+   "name": "v11.0.0-alpha.28",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.28",
+   "published_at": "2026-01-08T06:10:15Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.27",
+   "name": "v11.0.0-alpha.27",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.27",
+   "published_at": "2026-01-07T22:02:48Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.26",
+   "name": "v11.0.0-alpha.26",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.26",
+   "published_at": "2026-01-06T19:37:18Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.25",
+   "name": "v11.0.0-alpha.25",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.25",
+   "published_at": "2025-12-26T14:39:40Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.24",
+   "name": "v11.0.0-alpha.24",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.24",
+   "published_at": "2025-12-24T10:55:04Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.23",
+   "name": "v11.0.0-alpha.23",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.23",
+   "published_at": "2025-12-18T07:54:28Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.22",
+   "name": "v11.0.0-alpha.22",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.22",
+   "published_at": "2025-12-14T16:30:53Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.21",
+   "name": "v11.0.0-alpha.21",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.21",
+   "published_at": "2025-12-03T21:01:49Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v10.4.2",
+   "name": "v10.4.2",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v10.4.2",
+   "published_at": "2025-12-03T15:52:44Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.0.0-alpha.20",
+   "name": "v11.0.0-alpha.20",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.20",
+   "published_at": "2025-12-02T12:26:49Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.19",
+   "name": "v11.0.0-alpha.19",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.19",
+   "published_at": "2025-12-01T06:55:18Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.18",
+   "name": "v11.0.0-alpha.18",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.18",
+   "published_at": "2025-11-30T20:06:43Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.17",
+   "name": "v11.0.0-alpha.17",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.17",
+   "published_at": "2025-11-26T20:12:22Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.16",
+   "name": "v11.0.0-alpha.16",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.16",
+   "published_at": "2025-11-25T10:19:17Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.15",
+   "name": "v11.0.0-alpha.15",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.15",
+   "published_at": "2025-11-24T20:46:06Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v10.4.1",
+   "name": "v10.4.1",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v10.4.1",
+   "published_at": "2025-11-24T09:59:25Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.0.0-alpha.14",
+   "name": "v11.0.0-alpha.14",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.14",
+   "published_at": "2025-11-18T19:35:38Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.13",
+   "name": "v11.0.0-alpha.13",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.13",
+   "published_at": "2025-11-18T16:47:36Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.12",
+   "name": "v11.0.0-alpha.12",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.12",
+   "published_at": "2025-11-17T21:41:49Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.11",
+   "name": "v11.0.0-alpha.11",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.11",
+   "published_at": "2025-11-11T20:45:01Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.10",
+   "name": "v11.0.0-alpha.10",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.10",
+   "published_at": "2025-11-05T16:50:36Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.9",
+   "name": "v11.0.0-alpha.9",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.9",
+   "published_at": "2025-11-02T19:19:22Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.8",
+   "name": "v11.0.0-alpha.8",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.8",
+   "published_at": "2025-10-28T20:00:31Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v11.0.0-alpha.7",
+   "name": "v11.0.0-alpha.7",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.7",
+   "published_at": "2025-10-22T18:04:09Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "v10.4.0",
+   "name": "v10.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v10.4.0",
+   "published_at": "2025-10-22T17:35:58Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v11.0.0-alpha.6",
+   "name": "v11.0.0-alpha.6",
+   "html_url": "https://github.com/maplibre/maplibre-react-native/releases/tag/v11.0.0-alpha.6",
+   "published_at": "2025-10-21T23:04:31Z",
+   "prerelease": true
+  }
+ ],
+ "repos/maplibre/maplibre-style-spec": {
+  "stargazers_count": 267,
+  "forks_count": 130,
+  "open_issues_count": 74,
+  "html_url": "https://github.com/maplibre/maplibre-style-spec"
+ },
+ "repos/maplibre/maplibre-style-spec/releases?per_page=100": [
+  {
+   "tag_name": "v26.8.0",
+   "name": "v26.8.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.8.0",
+   "published_at": "2026-11-14T16:07:49Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.7.0",
+   "name": "v26.7.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.7.0",
+   "published_at": "2026-11-13T14:22:10Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.6.0",
+   "name": "v26.6.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.6.0",
+   "published_at": "2026-11-09T16:14:30Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.5.1",
+   "name": "v26.5.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.5.1",
+   "published_at": "2026-11-01T14:47:39Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.5.0",
+   "name": "v26.5.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.5.0",
+   "published_at": "2026-10-28T13:37:54Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.4.4",
+   "name": "v26.4.4",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.4.4",
+   "published_at": "2026-09-15T13:10:04Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.4.3",
+   "name": "v26.4.3",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.4.3",
+   "published_at": "2026-09-14T19:39:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.4.2",
+   "name": "v26.4.2",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.4.2",
+   "published_at": "2026-09-08T19:27:30Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.4.1",
+   "name": "v26.4.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.4.1",
+   "published_at": "2026-08-25T21:44:45Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.4.0",
+   "name": "v26.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.4.0",
+   "published_at": "2026-08-24T20:12:27Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.3.0",
+   "name": "v26.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.3.0",
+   "published_at": "2026-08-24T11:53:07Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.2.1",
+   "name": "v26.2.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.2.1",
+   "published_at": "2026-07-23T19:05:32Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.2.0",
+   "name": "v26.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.2.0",
+   "published_at": "2026-07-23T16:03:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.1.0",
+   "name": "v26.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.1.0",
+   "published_at": "2026-07-14T10:06:27Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v26.0.0",
+   "name": "v26.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v26.0.0",
+   "published_at": "2026-07-12T18:51:49Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v25.0.2",
+   "name": "v25.0.2",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v25.0.2",
+   "published_at": "2026-07-07T19:46:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v25.0.1",
+   "name": "v25.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v25.0.1",
+   "published_at": "2026-06-29T06:29:27Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v25.0.0",
+   "name": "v25.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v25.0.0",
+   "published_at": "2026-06-15T11:00:53Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.10.0",
+   "name": "v24.10.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.10.0",
+   "published_at": "2026-06-08T20:41:06Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.9.0",
+   "name": "v24.9.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.9.0",
+   "published_at": "2026-06-07T05:20:31Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.8.5",
+   "name": "v24.8.5",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.8.5",
+   "published_at": "2026-05-05T20:37:13Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.8.4",
+   "name": "v24.8.4",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.8.4",
+   "published_at": "2026-05-05T10:33:05Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.8.3",
+   "name": "v24.8.3",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.8.3",
+   "published_at": "2026-05-03T13:55:40Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.8.2",
+   "name": "v24.8.2",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.8.2",
+   "published_at": "2026-05-01T19:57:54Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.8.1",
+   "name": "v24.8.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.8.1",
+   "published_at": "2026-04-03T07:48:19Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.8.0",
+   "name": "v24.8.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.8.0",
+   "published_at": "2026-04-02T16:59:47Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.7.0",
+   "name": "v24.7.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.7.0",
+   "published_at": "2026-03-08T12:19:40Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.6.0",
+   "name": "v24.6.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.6.0",
+   "published_at": "2026-02-26T19:32:38Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.5.0",
+   "name": "v24.5.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.5.0",
+   "published_at": "2026-02-23T13:47:40Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.4.1",
+   "name": "v24.4.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.4.1",
+   "published_at": "2025-12-15T07:37:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.4.0",
+   "name": "v24.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.4.0",
+   "published_at": "2025-12-10T17:04:45Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.3.1",
+   "name": "v24.3.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.3.1",
+   "published_at": "2025-10-30T14:12:37Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.3.0",
+   "name": "v24.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.3.0",
+   "published_at": "2025-10-15T07:23:06Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.2.0",
+   "name": "v24.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.2.0",
+   "published_at": "2025-09-27T11:09:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.1.1",
+   "name": "v24.1.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.1.1",
+   "published_at": "2025-09-19T11:17:49Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.1.0",
+   "name": "v24.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.1.0",
+   "published_at": "2025-09-15T06:30:53Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v24.0.0",
+   "name": "v24.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v24.0.0",
+   "published_at": "2025-09-12T06:44:23Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v23.3.0",
+   "name": "v23.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v23.3.0",
+   "published_at": "2025-05-17T19:06:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v23.2.3",
+   "name": "v23.2.3",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v23.2.3",
+   "published_at": "2025-05-13T20:55:30Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v23.2.2",
+   "name": "v23.2.2",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v23.2.2",
+   "published_at": "2025-04-30T14:09:08Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v23.2.1",
+   "name": "v23.2.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v23.2.1",
+   "published_at": "2025-04-23T20:56:59Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v23.2.0",
+   "name": "v23.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v23.2.0",
+   "published_at": "2025-04-22T15:44:32Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v23.1.0",
+   "name": "v23.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v23.1.0",
+   "published_at": "2025-01-14T19:14:31Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v23.0.0",
+   "name": "v23.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v23.0.0",
+   "published_at": "2025-01-12T14:16:50Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v22.0.1",
+   "name": "v22.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v22.0.1",
+   "published_at": "2024-11-28T11:15:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v22.0.0",
+   "name": "v22.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v22.0.0",
+   "published_at": "2024-11-17T12:20:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v21.2.0",
+   "name": "v21.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v21.2.0",
+   "published_at": "2024-11-08T23:06:19Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v21.1.0",
+   "name": "v21.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v21.1.0",
+   "published_at": "2024-10-31T13:38:49Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v21.0.0",
+   "name": "v21.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v21.0.0",
+   "published_at": "2024-10-22T12:10:36Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v20.4.0",
+   "name": "v20.4.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v20.4.0",
+   "published_at": "2024-10-16T11:39:54Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v20.3.1",
+   "name": "v20.3.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v20.3.1",
+   "published_at": "2024-08-17T19:59:21Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v20.3.0",
+   "name": "v20.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v20.3.0",
+   "published_at": "2024-05-31T14:43:26Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v20.2.0",
+   "name": "v20.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v20.2.0",
+   "published_at": "2024-05-04T21:49:56Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v20.1.1",
+   "name": "v20.1.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v20.1.1",
+   "published_at": "2024-02-04T18:44:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v20.1.0",
+   "name": "v20.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v20.1.0",
+   "published_at": "2024-01-11T18:34:23Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v20.0.0",
+   "name": "v20.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v20.0.0",
+   "published_at": "2024-01-09T09:51:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.3.3",
+   "name": "v19.3.3",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.3.3",
+   "published_at": "2023-10-20T11:51:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.3.2",
+   "name": "v19.3.2",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.3.2",
+   "published_at": "2023-09-27T14:42:38Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.3.1",
+   "name": "v19.3.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.3.1",
+   "published_at": "2023-09-13T19:51:23Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.3.0",
+   "name": "v19.3.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.3.0",
+   "published_at": "2023-07-19T13:57:02Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.2.2",
+   "name": "v19.2.2",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.2.2",
+   "published_at": "2023-07-11T08:44:28Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.2.1",
+   "name": "v19.2.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.2.1",
+   "published_at": "2023-05-26T18:42:07Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.2.0",
+   "name": "v19.2.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.2.0",
+   "published_at": "2023-05-22T16:48:07Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.1.0",
+   "name": "v19.1.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.1.0",
+   "published_at": "2023-04-30T09:04:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.0.1",
+   "name": "v19.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.0.1",
+   "published_at": "2023-04-17T20:28:25Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v19.0.0",
+   "name": "v19.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v19.0.0",
+   "published_at": "2023-04-14T15:05:25Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v18.0.1",
+   "name": "v18.0.1",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v18.0.1",
+   "published_at": "2023-02-24T14:27:15Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "v18.0.0",
+   "name": "v18.0.0",
+   "html_url": "https://github.com/maplibre/maplibre-style-spec/releases/tag/v18.0.0",
+   "published_at": "2023-02-20T12:06:05Z",
+   "prerelease": false
+  }
+ ],
+ "repos/maplibre/maplibre-tile-spec": {
+  "stargazers_count": 565,
+  "forks_count": 79,
+  "open_issues_count": 55,
+  "html_url": "https://github.com/maplibre/maplibre-tile-spec"
+ },
+ "repos/maplibre/martin": {
+  "stargazers_count": 4079,
+  "forks_count": 418,
+  "open_issues_count": 44,
+  "html_url": "https://github.com/maplibre/martin"
+ },
+ "repos/maplibre/martin/releases?per_page=100": [
+  {
+   "tag_name": "python-cog-tiles-v0.1.4",
+   "name": "python-cog-tiles-v0.1.4",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/python-cog-tiles-v0.1.4",
+   "published_at": "2026-11-11T13:26:38Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.23.0",
+   "name": "mbtiles-v0.23.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.23.0",
+   "published_at": "2026-11-11T13:26:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-tilegen-v0.2.1",
+   "name": "martin-tilegen-v0.2.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-tilegen-v0.2.1",
+   "published_at": "2026-11-11T13:26:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.17.0",
+   "name": "martin-core-v0.17.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.17.0",
+   "published_at": "2026-11-11T13:26:44Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "cog-tiles-v0.3.1",
+   "name": "cog-tiles-v0.3.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/cog-tiles-v0.3.1",
+   "published_at": "2026-11-11T13:26:36Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v2.0.0-beta.7",
+   "name": "martin-v2.0.0-beta.7",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v2.0.0-beta.7",
+   "published_at": "2026-11-11T13:26:52Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "python-cog-tiles-v0.1.3",
+   "name": "python-cog-tiles-v0.1.3",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/python-cog-tiles-v0.1.3",
+   "published_at": "2026-11-05T11:14:01Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.22.0",
+   "name": "mbtiles-v0.22.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.22.0",
+   "published_at": "2026-11-05T11:14:14Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-tilegen-v0.2.0",
+   "name": "martin-tilegen-v0.2.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-tilegen-v0.2.0",
+   "published_at": "2026-11-05T11:14:16Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.16.0",
+   "name": "martin-core-v0.16.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.16.0",
+   "published_at": "2026-11-05T11:14:18Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "map-tile-toolkit-v0.4.1",
+   "name": "map-tile-toolkit-v0.4.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/map-tile-toolkit-v0.4.1",
+   "published_at": "2026-11-05T11:14:03Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v2.0.0-beta.6",
+   "name": "martin-v2.0.0-beta.6",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v2.0.0-beta.6",
+   "published_at": "2026-11-05T11:14:29Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "python-cog-tiles-v0.1.2",
+   "name": "python-cog-tiles-v0.1.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/python-cog-tiles-v0.1.2",
+   "published_at": "2026-10-30T01:23:52Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.21.2",
+   "name": "mbtiles-v0.21.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.21.2",
+   "published_at": "2026-10-30T01:24:06Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-tilegen-v0.1.2",
+   "name": "martin-tilegen-v0.1.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-tilegen-v0.1.2",
+   "published_at": "2026-10-30T01:24:07Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.15.0",
+   "name": "martin-core-v0.15.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.15.0",
+   "published_at": "2026-10-30T01:24:09Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-config-macros-v0.1.5",
+   "name": "martin-config-macros-v0.1.5",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-config-macros-v0.1.5",
+   "published_at": "2026-10-30T01:23:55Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "map-tile-toolkit-v0.4.0",
+   "name": "map-tile-toolkit-v0.4.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/map-tile-toolkit-v0.4.0",
+   "published_at": "2026-10-30T01:23:54Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v2.0.0-beta.5",
+   "name": "martin-v2.0.0-beta.5",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v2.0.0-beta.5",
+   "published_at": "2026-10-30T01:24:18Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "python-cog-tiles-v0.1.1",
+   "name": "python-cog-tiles-v0.1.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/python-cog-tiles-v0.1.1",
+   "published_at": "2026-10-22T21:14:06Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "python-cog-tiles-v0.1.0",
+   "name": "python-cog-tiles-v0.1.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/python-cog-tiles-v0.1.0",
+   "published_at": "2026-10-22T13:29:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.21.1",
+   "name": "mbtiles-v0.21.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.21.1",
+   "published_at": "2026-10-23T00:04:25Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-tilegen-v0.1.1",
+   "name": "martin-tilegen-v0.1.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-tilegen-v0.1.1",
+   "published_at": "2026-10-22T12:33:13Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.14.0",
+   "name": "martin-core-v0.14.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.14.0",
+   "published_at": "2026-10-22T13:29:46Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-config-macros-v0.1.4",
+   "name": "martin-config-macros-v0.1.4",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-config-macros-v0.1.4",
+   "published_at": "2026-10-23T00:04:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "map-tile-toolkit-v0.3.4",
+   "name": "map-tile-toolkit-v0.3.4",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/map-tile-toolkit-v0.3.4",
+   "published_at": "2026-10-23T00:04:13Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "cog-tiles-v0.2.0",
+   "name": "cog-tiles-v0.2.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/cog-tiles-v0.2.0",
+   "published_at": "2026-10-22T21:14:05Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "cog-tiles-v0.1.2",
+   "name": "cog-tiles-v0.1.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/cog-tiles-v0.1.2",
+   "published_at": "2026-10-22T13:29:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "cog-tiles-v0.1.1",
+   "name": "cog-tiles-v0.1.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/cog-tiles-v0.1.1",
+   "published_at": "2026-10-22T11:21:35Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v2.0.0-beta.4",
+   "name": "martin-v2.0.0-beta.4",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v2.0.0-beta.4",
+   "published_at": "2026-10-22T13:29:54Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "mbtiles-v0.21.0",
+   "name": "mbtiles-v0.21.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.21.0",
+   "published_at": "2026-10-09T13:11:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.13.0",
+   "name": "martin-core-v0.13.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.13.0",
+   "published_at": "2026-10-09T13:11:01Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v2.0.0-beta.3",
+   "name": "martin-v2.0.0-beta.3",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v2.0.0-beta.3",
+   "published_at": "2026-10-09T13:11:08Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "mbtiles-v0.20.2",
+   "name": "mbtiles-v0.20.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.20.2",
+   "published_at": "2026-10-01T17:32:14Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.12.2",
+   "name": "martin-core-v0.12.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.12.2",
+   "published_at": "2026-10-01T17:32:16Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-config-macros-v0.1.3",
+   "name": "martin-config-macros-v0.1.3",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-config-macros-v0.1.3",
+   "published_at": "2026-10-01T17:32:12Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v2.0.0-beta.2",
+   "name": "martin-v2.0.0-beta.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v2.0.0-beta.2",
+   "published_at": "2026-10-01T17:32:24Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "mbtiles-v0.20.1",
+   "name": "mbtiles-v0.20.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.20.1",
+   "published_at": "2026-09-30T19:59:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.12.1",
+   "name": "martin-core-v0.12.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.12.1",
+   "published_at": "2026-09-30T19:59:18Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v2.0.0-beta.1",
+   "name": "martin-v2.0.0-beta.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v2.0.0-beta.1",
+   "published_at": "2026-09-30T19:59:24Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "mbtiles-v0.20.0",
+   "name": "mbtiles-v0.20.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.20.0",
+   "published_at": "2026-09-29T21:18:43Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.12.0",
+   "name": "martin-core-v0.12.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.12.0",
+   "published_at": "2026-09-29T21:18:45Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-config-macros-v0.1.2",
+   "name": "martin-config-macros-v0.1.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-config-macros-v0.1.2",
+   "published_at": "2026-09-29T21:18:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v2.0.0-beta.0",
+   "name": "martin-v2.0.0-beta.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v2.0.0-beta.0",
+   "published_at": "2026-09-29T21:55:02Z",
+   "prerelease": true
+  },
+  {
+   "tag_name": "martin-v1.16.1",
+   "name": "martin-v1.16.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.16.1",
+   "published_at": "2026-09-09T15:20:58Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.19.3",
+   "name": "mbtiles-v0.19.3",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.19.3",
+   "published_at": "2026-09-07T19:57:23Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.16.0",
+   "name": "martin-v1.16.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.16.0",
+   "published_at": "2026-09-07T19:57:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.11.2",
+   "name": "martin-core-v0.11.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.11.2",
+   "published_at": "2026-09-07T19:58:01Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.19.2",
+   "name": "mbtiles-v0.19.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.19.2",
+   "published_at": "2026-09-02T09:55:26Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.15.0",
+   "name": "martin-v1.15.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.15.0",
+   "published_at": "2026-09-02T09:55:51Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.11.1",
+   "name": "martin-core-v0.11.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.11.1",
+   "published_at": "2026-09-02T09:55:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.19.1",
+   "name": "mbtiles-v0.19.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.19.1",
+   "published_at": "2026-08-18T14:05:49Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.14.0",
+   "name": "martin-v1.14.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.14.0",
+   "published_at": "2026-08-18T14:06:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.11.0",
+   "name": "martin-core-v0.11.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.11.0",
+   "published_at": "2026-08-18T14:06:05Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-config-macros-v0.1.1",
+   "name": "martin-config-macros-v0.1.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-config-macros-v0.1.1",
+   "published_at": "2026-09-02T09:56:05Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.19.0",
+   "name": "mbtiles-v0.19.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.19.0",
+   "published_at": "2026-07-25T10:30:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.13.0",
+   "name": "martin-v1.13.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.13.0",
+   "published_at": "2026-07-25T10:30:29Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.10.0",
+   "name": "martin-core-v0.10.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.10.0",
+   "published_at": "2026-07-25T10:30:42Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.18.1",
+   "name": "mbtiles-v0.18.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.18.1",
+   "published_at": "2026-07-07T22:33:04Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.12.0",
+   "name": "martin-v1.12.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.12.0",
+   "published_at": "2026-07-07T22:33:33Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.9.0",
+   "name": "martin-core-v0.9.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.9.0",
+   "published_at": "2026-07-07T22:33:22Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.18.0",
+   "name": "mbtiles-v0.18.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.18.0",
+   "published_at": "2026-06-17T09:27:32Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.11.0",
+   "name": "martin-v1.11.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.11.0",
+   "published_at": "2026-06-17T09:28:09Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.8.0",
+   "name": "martin-core-v0.8.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.8.0",
+   "published_at": "2026-06-17T09:27:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.17.6",
+   "name": "mbtiles-v0.17.6",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.17.6",
+   "published_at": "2026-05-20T22:37:16Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.10.1",
+   "name": "martin-v1.10.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.10.1",
+   "published_at": "2026-05-20T22:37:27Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.7.0",
+   "name": "martin-core-v0.7.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.7.0",
+   "published_at": "2026-05-20T22:37:40Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.17.5",
+   "name": "mbtiles-v0.17.5",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.17.5",
+   "published_at": "2026-05-19T12:29:03Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.10.0",
+   "name": "martin-v1.10.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.10.0",
+   "published_at": "2026-05-19T12:28:16Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.6.0",
+   "name": "martin-core-v0.6.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.6.0",
+   "published_at": "2026-05-19T12:28:39Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.9.1",
+   "name": "martin-v1.9.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.9.1",
+   "published_at": "2026-05-12T17:58:54Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.17.4",
+   "name": "mbtiles-v0.17.4",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.17.4",
+   "published_at": "2026-05-07T09:26:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.9.0",
+   "name": "martin-v1.9.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.9.0",
+   "published_at": "2026-05-07T09:27:14Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.5.4",
+   "name": "martin-core-v0.5.4",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.5.4",
+   "published_at": "2026-05-07T09:27:03Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.17.3",
+   "name": "mbtiles-v0.17.3",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.17.3",
+   "published_at": "2026-04-29T22:41:32Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.17.2",
+   "name": "mbtiles-v0.17.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.17.2",
+   "published_at": "2026-04-29T02:41:18Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.8.2",
+   "name": "martin-v1.8.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.8.2",
+   "published_at": "2026-04-29T22:41:52Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.8.1",
+   "name": "martin-v1.8.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.8.1",
+   "published_at": "2026-04-29T02:41:29Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.5.3",
+   "name": "martin-core-v0.5.3",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.5.3",
+   "published_at": "2026-04-29T22:42:07Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.5.2",
+   "name": "martin-core-v0.5.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.5.2",
+   "published_at": "2026-04-29T02:41:46Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.17.1",
+   "name": "mbtiles-v0.17.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.17.1",
+   "published_at": "2026-04-28T09:32:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.8.0",
+   "name": "martin-v1.8.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.8.0",
+   "published_at": "2026-04-28T09:35:17Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.5.1",
+   "name": "martin-core-v0.5.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.5.1",
+   "published_at": "2026-04-28T09:33:19Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.17.0",
+   "name": "mbtiles-v0.17.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.17.0",
+   "published_at": "2026-04-25T14:06:00Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.7.0",
+   "name": "martin-v1.7.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.7.0",
+   "published_at": "2026-04-25T14:06:27Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.5.0",
+   "name": "martin-core-v0.5.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.5.0",
+   "published_at": "2026-04-25T14:06:13Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.4.1",
+   "name": "martin-core-v0.4.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.4.1",
+   "published_at": "2026-04-28T09:33:02Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.16.0",
+   "name": "mbtiles-v0.16.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.16.0",
+   "published_at": "2026-04-19T22:31:33Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.6.0",
+   "name": "martin-v1.6.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.6.0",
+   "published_at": "2026-04-19T22:31:58Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.4.0",
+   "name": "martin-core-v0.4.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.4.0",
+   "published_at": "2026-04-19T22:31:48Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.15.4",
+   "name": "mbtiles-v0.15.4",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.15.4",
+   "published_at": "2026-04-09T06:43:50Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.5.0",
+   "name": "martin-v1.5.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.5.0",
+   "published_at": "2026-04-09T06:44:02Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.3.2",
+   "name": "martin-core-v0.3.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.3.2",
+   "published_at": "2026-04-09T06:44:11Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.15.3",
+   "name": "mbtiles-v0.15.3",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.15.3",
+   "published_at": "2026-03-15T11:20:51Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.4.0",
+   "name": "martin-v1.4.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.4.0",
+   "published_at": "2026-03-15T11:20:39Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.3.1",
+   "name": "martin-core-v0.3.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.3.1",
+   "published_at": "2026-03-15T11:21:09Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.15.2",
+   "name": "mbtiles-v0.15.2",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.15.2",
+   "published_at": "2026-02-11T22:14:41Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-v1.3.1",
+   "name": "martin-v1.3.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-v1.3.1",
+   "published_at": "2026-02-11T22:14:30Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "martin-core-v0.3.0",
+   "name": "martin-core-v0.3.0",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/martin-core-v0.3.0",
+   "published_at": "2026-02-11T22:14:56Z",
+   "prerelease": false
+  },
+  {
+   "tag_name": "mbtiles-v0.15.1",
+   "name": "mbtiles-v0.15.1",
+   "html_url": "https://github.com/maplibre/martin/releases/tag/mbtiles-v0.15.1",
+   "published_at": "2026-01-29T19:30:02Z",
+   "prerelease": false
+  }
+ ]
+}

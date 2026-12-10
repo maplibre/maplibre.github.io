@@ -1,0 +1,62 @@
+{
+ "/": {
+  "performance": 84,
+  "accessibility": 97,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1607,
+  "tbt": 0,
+  "cls": 0,
+  "jsKB": 1799
+ },
+ "/products/gl-js/": {
+  "performance": 94,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1391,
+  "tbt": 0,
+  "cls": 0,
+  "jsKB": 1710
+ },
+ "/developers/quickstart/": {
+  "performance": 92,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1653,
+  "tbt": 0,
+  "cls": 0,
+  "jsKB": 1818
+ },
+ "/design-guidelines/": {
+  "performance": 92,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1665,
+  "tbt": 0,
+  "cls": 0,
+  "jsKB": 675
+ },
+ "/about/news/": {
+  "performance": 96,
+  "accessibility": 96,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1350,
+  "tbt": 0,
+  "cls": 0,
+  "jsKB": 667
+ },
+ "/about/governance/": {
+  "performance": 97,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1232,
+  "tbt": 0,
+  "cls": 0,
+  "jsKB": 657
+ }
+}

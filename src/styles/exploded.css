@@ -1,0 +1,469 @@
+/* ================= 04 Exploded map ================= */
+
+.ml-xsec {
+  position: relative;
+  background: var(--ml-dark);
+  color: var(--ml-gray-50);
+}
+.ml-xsec[data-scroll-linked='true'] {
+  /* Long runway: each layer gets about a third of a screen of scrolling */
+  height: 520vh;
+}
+.ml-xsec__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  /* Breathing room between the header, the stage (incl. the live map) and the toolbar */
+  row-gap: clamp(16px, 3vh, 32px);
+  padding-top: calc(var(--ml-nav-height) + 20px);
+  padding-bottom: 20px;
+  overflow: hidden;
+}
+.ml-xsec__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.ml-xsec__head .ml-h2 {
+  margin-top: 8px;
+}
+.ml-xsec__stage {
+  position: relative;
+  min-height: 0;
+}
+.ml-xstack-canvas {
+  position: absolute !important;
+  inset: 0;
+  touch-action: pan-y;
+}
+.ml-xsec__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+/* Story panel (left): progress rail + the layer being added, in words */
+.ml-xsec__story {
+  position: absolute;
+  left: var(--ml-gutter);
+  top: 50%;
+  z-index: 2;
+  width: min(340px, 30%);
+  transform: translateY(-50%);
+  display: grid;
+  gap: 12px;
+}
+.ml-xsec__rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.ml-xsec__rail button {
+  display: block;
+  width: 100%;
+  height: 14px;
+  padding: 5px 0;
+  background: none;
+  cursor: pointer;
+}
+.ml-xsec__rail button::before {
+  content: '';
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  transition:
+    background-color 400ms var(--ml-ease-out),
+    transform 200ms var(--ml-ease-out);
+}
+.ml-xsec__rail button[data-arrived='true']::before {
+  background: var(--c);
+}
+.ml-xsec__rail button:hover::before,
+.ml-xsec__rail button[aria-pressed='true']::before {
+  transform: scaleY(1.8);
+}
+.ml-xsec__story-k {
+  font-family: var(--ml-font-mono);
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--layer-color);
+  transition: color 400ms;
+}
+.ml-xsec__story-t {
+  font-size: var(--ml-text-feature);
+  line-height: 1.1;
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-display);
+}
+.ml-xsec__story-b {
+  color: var(--ml-gray-300);
+  line-height: 1.55;
+}
+.ml-xsec__lead {
+  margin-top: 10px;
+  max-width: 56ch;
+  color: var(--ml-gray-400);
+}
+/* Story head: layer number and the + / × toggle for the details */
+.ml-xsec__story-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ml-xsec__story-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--ml-white);
+  background: color-mix(in srgb, var(--layer-color) 22%, rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--layer-color) 55%, transparent);
+  transition:
+    transform 300ms var(--ml-ease-out),
+    background-color var(--ml-duration-fast);
+}
+.ml-xsec__story-toggle:hover,
+.ml-xsec__story-toggle:focus-visible {
+  transform: rotate(90deg);
+}
+/* Expanded: the same panel grows into a scrollable column with the layer's details */
+.ml-xsec__story[data-open='true'] {
+  top: 0;
+  bottom: 0;
+  width: min(420px, 38%);
+  transform: none;
+  align-content: start;
+  padding: 20px 20px 24px;
+  margin-left: -20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--ml-radius-lg);
+  background: rgba(16, 20, 28, 0.82);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.ml-xsec__details {
+  display: grid;
+  gap: 16px;
+  margin-top: 4px;
+  animation: details-in 420ms var(--ml-ease-out);
+}
+@keyframes details-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+/*
+ * The stack stays centred in the free space to the right of the panel (closed or open), so the
+ * panel never covers the layers. The canvas carries an inline width: 100%, so it is sized by
+ * left + width rather than `right`.
+ */
+@media (min-width: 961px) {
+  .ml-xsec__stage .ml-xstack-canvas {
+    left: calc(min(340px, 30%) + var(--ml-gutter)) !important;
+    width: calc(100% - min(340px, 30%) - var(--ml-gutter)) !important;
+  }
+  .ml-xsec__stage:has(.ml-xsec__story[data-open='true']) .ml-xstack-canvas {
+    left: calc(min(420px, 38%) + var(--ml-gutter)) !important;
+    width: calc(100% - min(420px, 38%) - var(--ml-gutter)) !important;
+  }
+}
+/* The rail and story panel name each layer, so the floating 3D labels are not repeated */
+.ml-xstack-labels {
+  display: none;
+}
+
+/* Labels attached to the 3D planes */
+.ml-xstack-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ml-xstack-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  will-change: transform;
+  transition: opacity 200ms;
+}
+.ml-xstack-label button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-gray-50);
+  background: rgba(14, 18, 25, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px var(--ml-hairline-on-dark);
+  cursor: pointer;
+}
+.ml-xstack-label button[data-active='true'] {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.ml-xstack-label__num {
+  font-family: var(--ml-font-mono);
+}
+
+/* Live map reveal */
+.ml-xsec__live {
+  position: absolute;
+  inset: 0 var(--ml-gutter);
+  z-index: 3;
+  border-radius: var(--ml-radius-xl);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.985);
+  transition:
+    opacity 900ms var(--ml-ease-out),
+    transform 900ms var(--ml-ease-out),
+    visibility 0s linear 900ms;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.ml-xsec__live[data-visible='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 900ms var(--ml-ease-out),
+    transform 900ms var(--ml-ease-out),
+    visibility 0s;
+}
+.ml-xsec__live-map {
+  position: absolute;
+  inset: 0;
+}
+.ml-xsec__live-chip {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(14, 18, 25, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+}
+
+/* Layer details (inside the story panel) */
+.ml-xpanel__demo {
+  height: 220px;
+  flex: none;
+  border-radius: var(--ml-radius-md);
+}
+.ml-xpanel__caps {
+  display: grid;
+  gap: 6px;
+  font-size: var(--ml-text-small);
+  color: var(--ml-fg-secondary);
+}
+.ml-xpanel__caps li::before {
+  content: '— ';
+  color: var(--ml-fg-muted);
+}
+.ml-xpanel__links {
+  display: grid;
+  gap: 8px;
+}
+
+/* Toolbar */
+.ml-xsec__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+.ml-xsec__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.ml-xsec__toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  min-width: 36px;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-caption);
+  font-weight: var(--ml-weight-semibold);
+  color: rgba(255, 255, 255, 0.82);
+  transition:
+    background-color var(--ml-duration-fast),
+    color var(--ml-duration-fast);
+}
+.ml-xsec__toolbar button:hover:not(:disabled) {
+  background: var(--ml-hairline-on-dark);
+  color: var(--ml-white);
+}
+.ml-xsec__toolbar button[aria-pressed='true'] {
+  background: rgba(130, 180, 254, 0.18);
+  color: var(--ml-white);
+}
+.ml-xsec__toolbar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ml-xsec__sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  margin: 0 4px;
+}
+
+@media (max-width: 960px) {
+  .ml-xstack-label {
+    display: none;
+  }
+  .ml-xsec__sticky {
+    padding-top: calc(var(--ml-nav-height) + 12px);
+  }
+  .ml-xsec__head .ml-h2 {
+    font-size: 1.75rem;
+  }
+  .ml-xsec__lead {
+    display: none;
+  }
+  /* Story becomes a compact caption under the stack */
+  .ml-xsec__story {
+    top: auto;
+    bottom: 0;
+    left: var(--ml-gutter);
+    right: var(--ml-gutter);
+    width: auto;
+    transform: none;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: var(--ml-radius-lg);
+    background: rgba(14, 18, 25, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .ml-xsec__rail {
+    margin-bottom: 6px;
+  }
+  .ml-xsec__story-k {
+    display: none;
+  }
+  .ml-xsec__story-t {
+    font-size: var(--ml-text-h5);
+  }
+  .ml-xsec__story-b {
+    font-size: var(--ml-text-small);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  /* Expanded on phones: a bottom sheet */
+  .ml-xsec__story[data-open='true'] {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-height: 78%;
+    margin-left: 0;
+    border-radius: var(--ml-radius-lg) var(--ml-radius-lg) 0 0;
+    animation: sheet-in 420ms var(--ml-ease-out);
+  }
+  .ml-xsec__story[data-open='true'] .ml-xsec__story-k {
+    display: block;
+    font-size: var(--ml-text-h4);
+  }
+  .ml-xsec__story[data-open='true'] .ml-xsec__story-b {
+    display: block;
+    -webkit-line-clamp: unset;
+  }
+  .ml-xsec__toolbar button span {
+    display: none;
+  }
+  .ml-xsec__live {
+    inset: 0;
+    border-radius: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/* While the live map is showing, the 3D stack behind it fades out (it peeks past the map's edge) */
+.ml-xstack-canvas {
+  transition: opacity 600ms var(--ml-ease-out);
+}
+.ml-xsec__stage:has(.ml-xsec__live[data-visible='true']) .ml-xstack-canvas {
+  opacity: 0;
+}
+.ml-xsec__story-text {
+  display: grid;
+  gap: 10px;
+}
+/* Phones: a shorter scroll runway so the section doesn't sit as an empty dark screen */
+@media (max-width: 960px) {
+  .ml-xsec[data-scroll-linked='true'] {
+    height: 320vh;
+  }
+}
+
+/* "Layer 3 of 7" beside the big number, and a way past the long build */
+.ml-xsec__count {
+  margin-left: auto;
+  margin-right: 12px;
+  font-size: var(--ml-text-micro);
+  font-variant-numeric: tabular-nums;
+  color: var(--ml-gray-400);
+}
+.ml-xsec__skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-left: 16px;
+  padding: 0 14px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-medium);
+  color: var(--ml-blue-300);
+  background: rgba(149, 190, 250, 0.12);
+}
+.ml-xsec__skip:hover {
+  background: rgba(149, 190, 250, 0.2);
+}

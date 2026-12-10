@@ -1,5 +1,25 @@
-# Generated files by hugo
-/public/
-/dist/
-/.astro
+# Build output: dist/ is the site and .dist-* its build temp folders; out/ and .out-* are where older builds wrote it
+dist
+.dist-next
+.dist-old*
+out
+.out-next
+.out-old*
+# Generated files: rewritten by the importers, the screen tests, the coverage run and the GitHub fixture recorder;
+# fonts.css is the CSS next/font generated, kept byte for byte (tests read it as it is)
+.astro
+coverage
+src/content/generated
+src/styles/fonts.css
+docs/history/migration/baseline
+tests/fixtures/github
+tests/screens/report.json
+tests/screens/report.md
+tests/screens/latest
+package-lock.json
+# Static files and binary media, copied as they are
+public
+tests/screens/baseline
 node_modules
+# Upstream repo infrastructure (workflows, Dependabot, issue templates), kept in the upstream repo's own style
+.github

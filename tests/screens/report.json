@@ -1,0 +1,27 @@
+{
+  "templates": {
+    "screened": 1,
+    "total": 39
+  },
+  "islands": {
+    "covered": 12,
+    "total": 75
+  },
+  "results": [
+    {
+      "template": "src/views/about/Page.tsx",
+      "route": "/about/",
+      "width": 1440,
+      "problems": [
+        "screenshot differs from the baseline by 27.87 % (limit 2.5 %): tests/screens/latest/about@1440.jpg"
+      ],
+      "network": 0,
+      "interactions": [
+        "mega menu ✓",
+        "search ✓"
+      ],
+      "diff": 0.2786840277777778,
+      "known": []
+    }
+  ]
+}

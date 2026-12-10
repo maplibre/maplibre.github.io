@@ -1,0 +1,2272 @@
+/*
+ * The product pages (src/views/products/[slug]/Page.tsx). Sections:
+ *   Product pages  product bar (components/site/SectionNav), hero (components/product/ProductHero),
+ *                  highlights (Highlights), sticky story (StickyStory), bento, fact sheet, get started
+ *   Artwork        the pictures in the tiles (components/product/Art, Pictures), feature grid and
+ *                  tiles, the Martin demo (components/demos/MartinDemo), product tiles
+ *                  (components/product/ProductTileGrid), the desktop fit, the Maputnik picture
+ */
+/* ================= Product pages (Apple-style) ================= */
+
+.ml-product {
+  padding-top: var(--ml-nav-height);
+  background: var(--ml-dark);
+}
+
+/* ---------- Local product bar ---------- */
+.ml-pbar {
+  position: sticky;
+  top: var(--ml-nav-height);
+  z-index: 90;
+  height: var(--ml-bar-height);
+  background: var(--ml-section-bar-dark);
+  backdrop-filter: var(--ml-section-bar-blur);
+  -webkit-backdrop-filter: var(--ml-section-bar-blur);
+  border-bottom: 1px solid var(--ml-hairline-on-dark);
+  color: var(--ml-gray-50);
+}
+.ml-pbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+.ml-pbar__name {
+  font-size: var(--ml-text-h4);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+  line-height: 1.25;
+}
+.ml-pbar__links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: var(--ml-text-micro);
+}
+.ml-pbar__links a {
+  color: color-mix(in srgb, var(--ml-gray-50) 80%, transparent);
+  transition: color var(--ml-duration-fast);
+}
+.ml-pbar__links a:hover {
+  color: var(--ml-white);
+}
+
+/* ---------- Hero: visual scales up to fill the screen ---------- */
+.ml-phero {
+  --p: 0;
+  position: relative;
+  height: 210vh;
+  background: var(--ml-dark); /* flat brand dark, like every hero */
+  color: var(--ml-gray-50);
+}
+.ml-phero__sticky {
+  position: sticky;
+  top: calc(var(--ml-nav-height) + var(--ml-bar-height));
+  height: calc(100vh - var(--ml-nav-height) - var(--ml-bar-height));
+  height: calc(var(--ml-screen) - var(--ml-nav-height) - var(--ml-bar-height));
+  overflow: hidden;
+}
+.ml-phero__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 18px;
+  padding-top: clamp(32px, 7vh, 88px);
+  /* The copy stays put and fully visible for the whole pinned scroll (and when scrolling back);
+     only the visual grows, up under it */
+}
+/* A shade between the grown visual and the copy keeps the copy readable over it: as dark as the
+   hero down to the copy's bottom edge (--start is that edge plus 28px, the gap), then fading out
+   slowly through eased stops over --phero-fade below --start, so it ends without a visible band
+   across the visual (on a short window, where little of the visual shows below the copy, the
+   fade is shorter but still reaches the window's bottom edge) */
+.ml-phero__sticky::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  /* unmeasured (no --start yet): the darkest stop lands on the sticky's bottom edge, so the dark
+     shade covers all the copy whatever its height */
+  --phero-fade: min(260px, 30vh);
+  height: calc(var(--start, calc(100% + 28px)) + var(--phero-fade));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ml-dark) 88%, transparent) 0%,
+    color-mix(in srgb, var(--ml-dark) 82%, transparent) calc(100% - var(--phero-fade) - 28px),
+    color-mix(in srgb, var(--ml-dark) 60%, transparent) calc(100% - var(--phero-fade) * 0.77),
+    color-mix(in srgb, var(--ml-dark) 28%, transparent) calc(100% - var(--phero-fade) * 0.42),
+    color-mix(in srgb, var(--ml-dark) 8%, transparent) calc(100% - var(--phero-fade) * 0.17),
+    transparent
+  );
+  /* clear at the page top, then fully dark before the visual's top reaches the copy's bottom edge
+     (at p = 28px / --start, about 0.05): ProductHero sets --shade-full to half that. Until it has
+     measured the copy (--shade-rest unset) the shade is fully dark, since the visual's fallback
+     start may then sit under the copy */
+  opacity: max(var(--shade-rest, 1), min(1, calc(var(--p) / var(--shade-full, 0.02))));
+  pointer-events: none;
+}
+.ml-phero__eyebrow {
+  font-size: var(--ml-text-lead);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--accent-c, var(--ml-blue-300));
+}
+.ml-phero__title {
+  font-family: var(--ml-font-display);
+  font-size: var(--ml-text-hero);
+  line-height: 1;
+  letter-spacing: var(--ml-tracking-hero);
+  font-weight: var(--ml-weight-regular);
+  max-width: 13ch;
+  text-wrap: balance;
+  background: linear-gradient(180deg, var(--ml-white) 30%, var(--ml-gray-400));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ml-phero__tagline {
+  max-width: 46ch;
+  font-size: var(--ml-text-lead);
+  color: var(--ml-gray-400);
+}
+.ml-phero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.ml-phero .ml-btn {
+  --btn-bg: var(--ml-gray-50);
+  --btn-fg: var(--ml-navy-900);
+}
+.ml-phero .ml-btn--glass {
+  --btn-bg: rgba(255, 255, 255, 0.12);
+  --btn-fg: var(--ml-white);
+}
+.ml-phero__visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--ml-dark);
+  transform-origin: 50% 0;
+  transform: translateY(calc((1 - var(--p)) * var(--start, 60%))) scale(calc(0.6 + var(--p) * 0.4));
+  border-radius: calc((1 - var(--p)) * 44px);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  will-change: transform;
+}
+.ml-phero__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, calc(0.4 - var(--p) * 0.4)), transparent 40%);
+}
+@media (max-width: 760px) {
+  .ml-phero {
+    height: 170vh;
+  }
+  .ml-phero__visual {
+    transform: translateY(calc((1 - var(--p)) * var(--start, 60%))) scale(calc(0.8 + var(--p) * 0.2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-phero {
+    height: auto;
+  }
+  .ml-phero__sticky {
+    position: relative;
+    top: 0;
+    height: auto;
+    display: grid;
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+  .ml-phero__sticky::before {
+    display: none;
+  }
+  .ml-phero__visual {
+    position: relative;
+    height: 60vh;
+    margin: 0 var(--ml-gutter);
+    transform: none;
+    border-radius: var(--ml-radius-xl);
+  }
+}
+
+/* Visual containers */
+.ml-pmap,
+.ml-pmap__frame {
+  position: absolute;
+  inset: 0;
+}
+.ml-pdevices {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--accent-c) 30%, transparent), transparent 60%), #050608;
+}
+.ml-pphone {
+  position: relative;
+  width: min(300px, 58vw);
+  aspect-ratio: 9 / 19.5;
+  border-radius: 52px;
+  border: 12px solid #1c1c1e;
+  box-shadow:
+    0 0 0 2px #3a3a3c,
+    0 50px 100px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  background: var(--ml-dark);
+}
+.ml-pdevices--story .ml-pphone {
+  width: min(32vh, 70%);
+}
+.ml-pphone__screen {
+  position: absolute;
+  inset: 0;
+}
+.ml-pphone__island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 34%;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-black);
+  z-index: 3;
+}
+.ml-pstyle-hero {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+.ml-pstyle-hero > .ml-art-code {
+  align-self: center;
+  margin: 0 32px;
+  z-index: 2;
+}
+.ml-pstyle-hero > .ml-pmap {
+  position: relative;
+}
+@media (max-width: 760px) {
+  .ml-pstyle-hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .ml-pstyle-hero > .ml-art-code {
+    margin: 16px;
+  }
+}
+.ml-ptile-hero {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 50%, rgba(111, 224, 173, 0.18), transparent 60%), #040806;
+}
+.ml-ptile-hero .ml-art-tiles {
+  width: min(70vh, 80%);
+}
+.ml-pmartin-hero {
+  position: absolute;
+  inset: 0;
+}
+.ml-pmartin-hero > .ml-art-term {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: min(620px, 88%);
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Highlights carousel ---------- */
+.ml-phigh {
+  padding: clamp(80px, 12vw, 140px) 0 64px;
+  background: var(--ml-gray-50);
+  color: var(--ml-navy-900);
+}
+.ml-phigh__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+.ml-phigh__title {
+  font-family: var(--ml-font-display);
+  font-size: clamp(2rem, 4.4vw, 3.5rem);
+  font-weight: var(--ml-weight-regular);
+  letter-spacing: var(--ml-tracking-hero);
+}
+.ml-phigh__paddles {
+  display: flex;
+  gap: 12px;
+}
+.ml-phigh__paddles button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ml-hairline-on-light);
+  font-size: var(--ml-text-h3);
+  line-height: 1;
+  color: var(--ml-navy-900);
+  transition:
+    background-color var(--ml-duration-fast),
+    opacity var(--ml-duration-fast);
+}
+.ml-phigh__paddles button:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.14);
+}
+.ml-phigh__paddles button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ml-phigh__track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: max(var(--ml-gutter), calc((100vw - 1480px) / 2 + var(--ml-gutter)));
+  padding: 8px max(var(--ml-gutter), calc((100vw - 1480px) / 2 + var(--ml-gutter))) 24px;
+  scrollbar-width: none;
+}
+.ml-phigh__track::-webkit-scrollbar {
+  display: none;
+}
+.ml-phigh__card {
+  position: relative;
+  flex: 0 0 min(82vw, 920px);
+  /* the window less its heading, menus and dots (a short window still sees the whole card) */
+  height: clamp(300px, calc(var(--ml-screen) - 360px), 500px);
+  border-radius: var(--ml-radius-xl);
+  overflow: hidden;
+  scroll-snap-align: start;
+  isolation: isolate;
+  transition: transform 500ms var(--ml-ease-out);
+}
+.ml-phigh__card:hover {
+  transform: scale(1.008);
+}
+.ml-phigh__card--dark {
+  background:
+    radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent-c) 28%, transparent), transparent 55%), var(--ml-black);
+  color: var(--ml-gray-50);
+}
+.ml-phigh__card--light {
+  background: var(--ml-white);
+  color: var(--ml-navy-900);
+}
+.ml-phigh__card--accent {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent-c) 45%, #0b1d33), #0b1d33 75%);
+  color: var(--ml-white);
+}
+.ml-phigh__text {
+  position: relative;
+  z-index: 2;
+  padding: clamp(28px, 4vw, 48px);
+  max-width: 520px;
+}
+.ml-phigh__text h3 {
+  font-size: var(--ml-text-feature);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-display);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+.ml-phigh__text p {
+  font-size: var(--ml-text-body);
+  line-height: 1.45;
+  opacity: 0.8;
+}
+/* on the product-colour card the line is full white, so it keeps 4.5:1 on the lightest part */
+.ml-phigh__card--accent .ml-phigh__text p {
+  opacity: 1;
+}
+.ml-phigh__art {
+  position: absolute;
+  inset: 38% 0 0 0;
+  display: grid;
+  place-items: center;
+  padding: 0 32px 40px;
+}
+.ml-phigh__dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.ml-phigh__dots button {
+  /* The button itself is 24px (WCAG 2.5.8); the visible dot is drawn inside it */
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ml-radius-pill);
+}
+.ml-phigh__dots button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(0, 0, 0, 0.25);
+  transition:
+    width 400ms var(--ml-ease-out),
+    background-color 400ms;
+}
+.ml-phigh__dots button[aria-selected='true'] {
+  width: 44px;
+}
+.ml-phigh__dots button[aria-selected='true']::before {
+  width: 36px;
+  background: var(--ml-dark);
+}
+
+/* ---------- Sticky story ---------- */
+.ml-pstory {
+  padding: clamp(100px, 14vw, 160px) 0 clamp(60px, 10vw, 120px);
+  background: var(--ml-dark);
+  color: var(--ml-gray-50);
+}
+.ml-pstory__heading {
+  font-family: var(--ml-font-display);
+  max-width: 16ch;
+  margin: 0 auto clamp(48px, 8vw, 96px);
+  text-align: center;
+  font-size: clamp(2.25rem, 5.5vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: var(--ml-tracking-hero);
+  font-weight: var(--ml-weight-regular);
+}
+.ml-pstory__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+.ml-pstory__step {
+  min-height: 78vh;
+  min-height: 78svh;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  /* Dimmed, but never below WCAG contrast: text colours below are chosen to survive this opacity */
+  opacity: 0.7;
+  transition: opacity 600ms var(--ml-ease-out);
+}
+.ml-pstory__step[data-active='true'] {
+  opacity: 1;
+}
+.ml-pstory__kicker {
+  display: flex;
+  gap: 12px;
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--accent-c, var(--ml-blue-300));
+}
+.ml-pstory__kicker span {
+  font-family: var(--ml-font-mono);
+  color: #a8a8ad;
+}
+.ml-pstory__step h3 {
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: var(--ml-tracking-display);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-pstory__body {
+  font-size: var(--ml-text-lead);
+  line-height: 1.45;
+  /* Bright enough to stay ≥4.5:1 even under the dimmed step's 0.7 opacity */
+  color: #b9b9be;
+  max-width: 34ch;
+}
+.ml-pstory__visual {
+  position: sticky;
+  top: calc(var(--ml-nav-height) + var(--ml-bar-height) + 7vh);
+  height: 72vh;
+  height: 72svh;
+  align-self: start;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+}
+.ml-pstory__frame {
+  position: relative;
+  border-radius: var(--ml-radius-xl);
+  overflow: hidden;
+  background: var(--ml-dark);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.ml-pstory__progress {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.ml-pstory__progress span {
+  width: 40px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 500ms;
+}
+.ml-pstory__progress span[data-active='true'] {
+  background: var(--accent-c, var(--ml-blue-300));
+}
+@media (max-width: 960px) {
+  .ml-pstory__grid {
+    grid-template-columns: 1fr;
+  }
+  .ml-pstory__visual {
+    order: -1;
+    top: calc(var(--ml-nav-height) + var(--ml-bar-height) + 12px);
+    height: 46vh;
+    height: 46svh;
+    z-index: 2;
+  }
+  .ml-pstory__step {
+    min-height: 62vh;
+    min-height: 62svh;
+    align-content: start;
+    padding-top: 6vh;
+  }
+}
+
+/* ---------- Bento ----------
+   Six columns, three rows. On a desktop screen the heading and all three rows fit in one screen
+   height; below that (or on short screens) rows take their content's height. */
+.ml-pbento {
+  padding-block: clamp(48px, 6vh, 80px);
+}
+.ml-pbento__head {
+  max-width: none;
+  margin-bottom: clamp(24px, 3.5vh, 40px);
+}
+.ml-pbento__head .ml-lead {
+  max-width: 44ch;
+  font-size: var(--ml-text-body);
+  color: var(--ml-fg-secondary);
+}
+.ml-pbento__grid {
+  display: grid;
+  /* the tile grid: three columns by three rows, each card in its named area (src/content/tileGrid.ts);
+     rows are at least 280 px, and fit the window on desktop (below) */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: var(--areas);
+  grid-auto-rows: minmax(280px, auto);
+  gap: 16px;
+}
+.ml-pbento__card {
+  grid-area: var(--area);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: var(--ml-radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid transparent;
+}
+.ml-pbento__card[data-wide] {
+  flex-direction: row;
+}
+
+/* Tones: brand dark with a glow of the product colour; white; a soft tint of the product colour */
+
+.ml-pbento__text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 24px 26px 0;
+  max-width: 520px;
+}
+.ml-pbento__card[data-wide] .ml-pbento__text {
+  flex: 0 0 46%;
+  padding-bottom: 24px;
+}
+.ml-pbento__kicker {
+  font-size: var(--ml-text-caption);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--accent-c, var(--ml-blue-500));
+}
+/* every tile's headline at one size, the wide tiles' (h3) */
+.ml-pbento__text h3 {
+  font-size: var(--ml-text-h3);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.ml-pbento__body {
+  font-size: var(--ml-text-small);
+  line-height: 1.5;
+  opacity: 0.78;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ml-pbento__art {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px 20px 16px;
+  overflow: hidden;
+}
+/* Below the desktop fit, cards are taller and the artwork can be larger again */
+@media (max-width: 960px), (max-height: 699px) {
+  .ml-pbento__art > * {
+    zoom: 0.8;
+  }
+  .ml-pbento__art .ml-art-chips li {
+    padding: 6px 12px;
+    font-size: var(--ml-text-micro);
+  }
+}
+/* Graphic artwork scales to the card instead of being cut off by it; text artwork (chips, code,
+   terminal) stays at a readable size and is made compact instead. */
+.ml-pbento__art > * {
+  zoom: 0.6;
+  max-width: 100%;
+}
+.ml-pbento__art > :is(.ml-art-chips, .ml-art-chips-wrap, .ml-art-code, .ml-art-term) {
+  zoom: 1;
+}
+.ml-pbento__art .ml-art-chips {
+  gap: 6px;
+}
+.ml-pbento__art .ml-art-chips li {
+  padding: 4px 10px;
+  font-size: var(--ml-text-label);
+}
+.ml-pbento__art :is(.ml-art-code, .ml-art-term) {
+  width: 100%;
+  font-size: var(--ml-text-label);
+}
+.ml-pbento__card[data-wide] .ml-pbento__art > * {
+  zoom: 0.9;
+}
+/* Chips in every card: one quiet style per tone; only dark cards glow */
+
+@media (max-width: 960px) {
+  /* Tablets: two columns, one row per card; wide cards across both, no holes (see tabletSpans) */
+  .ml-pbento__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: none;
+  }
+  .ml-pbento__card {
+    grid-area: auto;
+    grid-column: span var(--tablet, 1);
+    min-height: 280px;
+  }
+}
+@media (max-width: 560px) {
+  .ml-pbento__grid {
+    grid-template-columns: 1fr;
+  }
+  .ml-pbento__card,
+  .ml-pbento__card[data-wide] {
+    grid-column: auto;
+    flex-direction: column;
+    min-height: 260px;
+  }
+  .ml-pbento__card[data-wide] .ml-pbento__text {
+    flex: none;
+    padding-bottom: 0;
+  }
+}
+
+/* ---------- Fact sheet ---------- */
+.ml-pspecs__title {
+  margin-bottom: clamp(20px, 4svh, 48px);
+}
+/* the facts, one column: no code here (install and quickstart code live in the sections above) */
+.ml-pspecs__cols {
+  display: grid;
+  max-width: 880px;
+}
+.ml-pspecs__list {
+  margin: 0;
+}
+.ml-pspecs__row {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+  gap: 12px 32px;
+  padding: clamp(12px, 2.4svh, 28px) 0;
+  border-top: 1px solid var(--ml-border);
+}
+/* Short windows: the rows sit closer, so even the longest fact sheet (GL JS) fits one screen */
+@media (max-height: 880px) and (min-width: 961px) {
+  .ml-pspecs__row {
+    padding-block: 7px;
+  }
+  .ml-pspecs__title {
+    margin-bottom: 12px;
+  }
+}
+.ml-pspecs__row dt {
+  font-size: var(--ml-text-h4);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+}
+.ml-pspecs__row dd {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  max-width: 820px;
+}
+.ml-pspecs__big {
+  font-size: var(--ml-text-h3);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+}
+.ml-pspecs__row .ml-tag {
+  justify-self: start;
+}
+.ml-pspecs__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+@media (max-width: 760px) {
+  .ml-pspecs__row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* ---------- Get started ---------- */
+.ml-pcta {
+  /* as before the migration, where .ml-section loaded later and won: the flat section background */
+  background: var(--ml-bg);
+}
+.ml-pcta__inner {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  text-align: center;
+  margin-bottom: 80px;
+}
+.ml-pcta .ml-btn {
+  --btn-bg: var(--ml-gray-50);
+  --btn-fg: var(--ml-navy-900);
+}
+.ml-pcta .ml-btn--glass {
+  --btn-bg: rgba(255, 255, 255, 0.12);
+  --btn-fg: var(--ml-white);
+}
+.ml-pothers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ml-pothers > li {
+  display: flex;
+}
+@media (max-width: 560px) {
+  .ml-pothers {
+    grid-template-columns: 1fr !important;
+  }
+  .ml-pother {
+    min-height: 0;
+  }
+}
+/* Every card the same height: dot, name, a one-line description, space, then the arrow at the foot */
+.ml-pother {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-height: 176px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.ml-pother:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+.ml-pother svg {
+  color: var(--ml-gray-400);
+}
+.ml-pother__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-gray-400);
+  transition: color var(--ml-duration-medium);
+}
+/* The label is folded away until hover or focus; the arrow moves along as it unfolds */
+.ml-pother__more-label {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    max-width var(--ml-duration-medium) var(--ml-ease-out),
+    opacity var(--ml-duration-medium);
+}
+.ml-pother:hover .ml-pother__more,
+.ml-pother:focus-visible .ml-pother__more {
+  color: var(--ml-gray-50);
+}
+.ml-pother:hover .ml-pother__more-label,
+.ml-pother:focus-visible .ml-pother__more-label {
+  max-width: 10em;
+  opacity: 1;
+}
+/* Touch screens have no hover: the label is always shown */
+@media (hover: none) {
+  .ml-pother__more-label {
+    max-width: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-pother__more-label {
+    transition: none;
+  }
+}
+.ml-pother__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-c);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-c) 25%, transparent);
+  margin-bottom: 8px;
+}
+.ml-pother__name {
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-body);
+  letter-spacing: var(--ml-tracking-snug);
+}
+.ml-pother__role {
+  font-size: var(--ml-text-small);
+  color: var(--ml-gray-400);
+}
+@media (max-width: 960px) {
+  .ml-pothers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ================= Artwork ================= */
+@keyframes layer-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+@keyframes meridian {
+  from {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(-1);
+  }
+}
+
+.ml-art-code {
+  width: min(460px, 100%);
+  border-radius: var(--ml-radius-md);
+  background: rgba(13, 17, 23, 0.92);
+  color: #e6edf3;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  text-align: left;
+}
+.ml-art-code__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: var(--ml-text-label);
+  color: #8b949e;
+}
+.ml-art-code__bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a3f47;
+}
+.ml-art-code__bar i:nth-child(1) {
+  background: var(--ml-window-close);
+}
+.ml-art-code__bar i:nth-child(2) {
+  background: var(--ml-window-minimise);
+}
+.ml-art-code__bar i:nth-child(3) {
+  background: var(--ml-window-zoom);
+}
+.ml-art-code__bar span {
+  margin-left: 8px;
+}
+.ml-art-code pre {
+  margin: 0;
+  padding: 16px 18px 20px;
+  font-size: var(--ml-text-caption);
+  line-height: 1.75;
+  overflow: hidden;
+}
+.ml-art-code code {
+  display: block;
+  white-space: pre;
+  opacity: 0;
+  animation: mitem-in 500ms var(--ml-ease-out) forwards;
+  animation-delay: calc(var(--i) * 90ms + 200ms);
+}
+
+.ml-art-devices {
+  position: relative;
+  width: min(360px, 92%);
+  height: 220px;
+}
+.ml-art-devices span {
+  position: absolute;
+  bottom: 0;
+  border: 6px solid #1c1c1e;
+  background:
+    linear-gradient(115deg, transparent 46%, color-mix(in srgb, var(--a) 70%, transparent) 47%, transparent 49%),
+    linear-gradient(20deg, transparent 60%, rgba(255, 184, 107, 0.7) 61%, transparent 63%),
+    radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--a) 30%, transparent), transparent 60%), #0e1622;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+.ml-art-devices__tablet {
+  left: 0;
+  width: 58%;
+  height: 78%;
+  border-radius: 18px;
+}
+.ml-art-devices__phone {
+  left: 46%;
+  width: 22%;
+  height: 92%;
+  border-radius: var(--ml-radius-lg);
+  z-index: 2;
+}
+.ml-art-devices__car {
+  right: 0;
+  width: 40%;
+  height: 34%;
+  border-radius: var(--ml-radius-md);
+}
+
+.ml-art-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 420px;
+}
+/* Chips with a logo, and chips coloured by kind (with their legend) */
+.ml-art-chips-wrap {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.ml-art-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: color-mix(in srgb, var(--a) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a) 40%, transparent);
+}
+.ml-art-chips__icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  background: currentColor;
+  mask: center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+}
+.ml-art-chips li[data-kind='plugin'] {
+  --a: var(--ml-amber-300);
+}
+.ml-art-chips li[data-kind='binding'] {
+  --a: var(--ml-blue-300);
+}
+.ml-art-chips__legend {
+  display: flex;
+  gap: 16px;
+  font-size: var(--ml-text-micro);
+  opacity: 0.75;
+}
+.ml-art-chips__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ml-art-chips__legend li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--a);
+}
+.ml-art-chips__legend li[data-kind='plugin'] {
+  --a: var(--ml-amber-300);
+}
+.ml-art-chips__legend li[data-kind='binding'] {
+  --a: var(--ml-blue-300);
+}
+.ml-art-chips li {
+  padding: 7px 13px;
+  border-radius: var(--ml-radius-pill);
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-caption);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-art-chips li {
+    animation: chip-glow 4s var(--ml-ease-in-out) infinite;
+    animation-delay: calc(var(--i) * 0.5s);
+  }
+}
+@keyframes chip-glow {
+  50% {
+    box-shadow:
+      inset 0 0 0 1px var(--a),
+      0 0 24px color-mix(in srgb, var(--a) 45%, transparent);
+  }
+}
+
+.ml-art-tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  gap: 6px;
+  width: min(280px, 80%);
+  aspect-ratio: 1;
+}
+.ml-art-tiles span {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--a) 12%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-art-tiles span {
+    animation: tile-on 3s var(--ml-ease-in-out) infinite;
+    animation-delay: calc(var(--d) * 1s);
+  }
+}
+@keyframes tile-on {
+  40%,
+  60% {
+    background: var(--a);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--a) 60%, transparent);
+  }
+}
+
+.ml-art-term {
+  width: min(520px, 100%);
+  border-radius: var(--ml-radius-md);
+  background: rgba(12, 12, 14, 0.94);
+  color: #e6edf3;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  text-align: left;
+}
+.ml-art-term__body {
+  padding: 16px 18px 20px;
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-caption);
+  line-height: 1.8;
+}
+.ml-art-term__l {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  animation: mitem-in 400ms var(--ml-ease-out) forwards;
+  animation-delay: calc(var(--i) * 380ms + 150ms);
+}
+.ml-art-term__l--cmd {
+  color: var(--ml-gray-50);
+}
+.ml-art-term__l--ok {
+  color: var(--ml-green-300);
+}
+.ml-art-term__l--dim {
+  color: #8b949e;
+}
+.ml-art-term__ps {
+  color: var(--ml-amber-300);
+}
+
+.ml-art-stat {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.ml-art-stat strong {
+  font-family: var(--ml-font-display); /* big figures are display type: Alata */
+  font-size: clamp(4rem, 10vw, 7.5rem);
+  line-height: 1;
+  font-weight: var(--ml-weight-regular);
+  letter-spacing: -0.04em;
+  /* The text is painted by its background (background-clip: text): give the last letter room,
+     or tight tracking crops it at the box's right edge */
+  padding: 0 0.1em;
+  background: linear-gradient(135deg, var(--accent-c, var(--ml-blue-300)), var(--ml-white) 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ml-phigh__card--light .ml-art-stat strong {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-c) 70%, #0b1d33), var(--ml-dark));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.ml-art-stat span {
+  font-size: var(--ml-text-small);
+  opacity: 0.7;
+}
+
+.ml-art-curve {
+  width: min(380px, 92%);
+  height: auto;
+}
+.ml-art-curve__path {
+  stroke-dasharray: 400;
+}
+/* Reduced motion shows the finished curve */
+@media (prefers-reduced-motion: no-preference) {
+  .ml-art-curve__path {
+    stroke-dashoffset: 400;
+    animation: draw 2.4s var(--ml-ease-out) forwards infinite alternate;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ml-art-cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 180px;
+}
+.ml-art-cols span {
+  width: 44px;
+  height: calc(var(--h) * 100%);
+  border-radius: var(--ml-radius-sm);
+  background: linear-gradient(180deg, var(--a), color-mix(in srgb, var(--a) 25%, transparent));
+  transform-origin: bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-art-cols span {
+    animation: col-breathe 3.6s var(--ml-ease-in-out) infinite;
+    animation-delay: calc(var(--i) * -0.5s);
+  }
+}
+@keyframes col-breathe {
+  50% {
+    transform: scaleY(0.7);
+  }
+}
+
+/* Tile spec story diagram */
+.ml-colsdiag {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 20px;
+  background: radial-gradient(circle at 50% 40%, rgba(111, 224, 173, 0.12), transparent 60%), #050807;
+}
+.ml-colsdiag__grid {
+  position: relative;
+  width: 316px;
+  height: 280px;
+}
+.ml-colsdiag__cell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--c);
+  transform-origin: top left;
+  transform: translate(calc(var(--ci) * 64px), calc(var(--ri) * 46px));
+  transition:
+    transform 800ms var(--ml-ease-out),
+    opacity 800ms var(--ml-ease-out);
+  transition-delay: calc((var(--ci) + var(--ri)) * 35ms);
+}
+[data-step='1'] .ml-colsdiag__cell {
+  transform: translate(calc(var(--ci) * 85px), calc(var(--ri) * 32px));
+}
+[data-step='2'] .ml-colsdiag__cell {
+  transform: translate(calc(var(--ci) * 85px), calc(var(--ri) * 32px * var(--k))) scaleY(var(--k));
+}
+[data-step='3'] .ml-colsdiag__cell {
+  transform: translate(calc(var(--ci) * 85px), calc(250px + var(--ri) * 2px)) scale(0.6, 0.15);
+  opacity: 0.2;
+}
+.ml-colsdiag__labels {
+  display: grid;
+  grid-template-columns: repeat(4, 85px);
+  width: 340px;
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-label);
+  opacity: 0;
+  transition: opacity 500ms;
+}
+[data-step='1'] .ml-colsdiag__labels,
+[data-step='2'] .ml-colsdiag__labels,
+[data-step='3'] .ml-colsdiag__labels {
+  opacity: 1;
+}
+.ml-colsdiag__gpu {
+  padding: 12px 18px;
+  border-radius: var(--ml-radius-md);
+  font-size: var(--ml-text-small);
+  color: var(--ml-green-300);
+  background: rgba(111, 224, 173, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(111, 224, 173, 0.4);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 600ms 300ms,
+    transform 600ms 300ms var(--ml-ease-out);
+}
+[data-step='3'] .ml-colsdiag__gpu {
+  opacity: 1;
+  transform: none;
+}
+.ml-colsdiag__cap {
+  max-width: 36ch;
+  text-align: center;
+  font-size: var(--ml-text-small);
+  color: var(--ml-gray-400);
+  min-height: 3em;
+}
+
+/* Martin story */
+.ml-martin-story {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 28px;
+  padding: 32px;
+  background: radial-gradient(circle at 50% 70%, rgba(255, 184, 107, 0.14), transparent 60%), #080604;
+}
+.ml-martin-story .ml-art-tiles {
+  width: min(220px, 50%);
+}
+.ml-martin-story__note {
+  font-size: var(--ml-text-micro);
+  color: var(--ml-gray-400);
+}
+
+/* Story devices float on the page: no framed box, just the product's colour bleeding in around them */
+.ml-pstory__frame:has(.ml-pdevices--story) {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.ml-pdevices--story {
+  background: radial-gradient(
+    closest-side at 50% 55%,
+    color-mix(in srgb, var(--accent-c) 34%, transparent),
+    color-mix(in srgb, var(--accent-c) 10%, transparent) 55%,
+    transparent 100%
+  );
+}
+
+/* The story's globe floats on the page like the Native devices: no framed box, the product's
+   colour glowing softly behind it; the frame comes back once the map fills it */
+.ml-pstory__frame:has(.ml-pmap[data-floating]) {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.ml-pmap[data-floating] {
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    color-mix(in srgb, var(--accent-c) 30%, transparent),
+    color-mix(in srgb, var(--accent-c) 9%, transparent) 60%,
+    transparent 100%
+  );
+}
+.ml-pmap[data-floating] .ml-map-frame {
+  background: transparent;
+  box-shadow: none;
+}
+/* the turning globe also drifts gently up and down (LiveMaps: StoryMap) */
+@media (prefers-reduced-motion: no-preference) {
+  .ml-pmap[data-floating] .ml-map-frame {
+    animation: pmap-float 7s ease-in-out infinite;
+  }
+}
+@keyframes pmap-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* The route step: guidance as Apple Maps shows it on an iPad: the manoeuvre card top left, the
+   arrival tray bottom left, the speed limit bottom right */
+.ml-pnav {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 16px;
+  pointer-events: none;
+  font-family: var(--ml-font-text);
+}
+.ml-pnav__top {
+  display: grid;
+  justify-items: start;
+  width: min(330px, 100%);
+}
+.ml-pnav__banner,
+.ml-pnav__footer {
+  width: min(330px, 100%);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.ml-pnav__banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: rgba(24, 27, 33, 0.96);
+  color: var(--ml-white);
+}
+.ml-pnav__banner > span {
+  display: grid;
+  gap: 2px;
+}
+.ml-pnav__banner strong {
+  font-size: 1.75rem;
+  font-weight: var(--ml-weight-semibold);
+  line-height: 1.05;
+}
+.ml-pnav__banner span span {
+  font-size: 1.0625rem;
+  font-weight: var(--ml-weight-semibold);
+  color: rgba(255, 255, 255, 0.86);
+}
+/* the manoeuvre after next, tucked under the banner */
+.ml-pnav__then {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -10px 0 0 14px;
+  padding: 16px 14px 7px;
+  border-radius: 0 0 14px 14px;
+  background: rgba(14, 16, 21, 0.94);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.875rem;
+  font-weight: var(--ml-weight-semibold);
+}
+/* the road the car is on, just above the tray, as navigation apps show it */
+.ml-pnav__road {
+  align-self: center;
+  margin-top: auto;
+  margin-bottom: 10px;
+  padding: 6px 14px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(24, 27, 33, 0.92);
+  color: var(--ml-white);
+  font-size: 0.875rem;
+  font-weight: var(--ml-weight-semibold);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.ml-pnav__low {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ml-pnav__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 12px 18px;
+  background: rgba(255, 255, 255, 0.97);
+  color: var(--ml-navy-900);
+}
+.ml-pnav__stats {
+  display: flex;
+  gap: 18px;
+}
+.ml-pnav__stats > span {
+  display: grid;
+  font-size: 0.75rem;
+  color: #5b6472;
+}
+.ml-pnav__stats strong {
+  font-size: 1.25rem;
+  font-weight: var(--ml-weight-semibold);
+  line-height: 1.15;
+  color: var(--ml-navy-900);
+}
+.ml-pnav__end {
+  padding: 8px 18px;
+  border-radius: var(--ml-radius-pill);
+  background: #d92d3a;
+  color: var(--ml-white);
+  font-size: 0.9375rem;
+  font-weight: var(--ml-weight-semibold);
+}
+/* a European speed-limit sign */
+.ml-pnav__limit {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 5px solid #d92d3a;
+  border-radius: 50%;
+  background: var(--ml-white);
+  color: var(--ml-navy-900);
+  font-size: 1rem;
+  font-weight: var(--ml-weight-semibold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+/* in a phone the cards span the screen and the banner sits below the camera island */
+.ml-pdevices .ml-pnav {
+  padding: 52px 10px 10px;
+}
+/* in a phone the cards span its width (the column must not stretch them tall) */
+.ml-pdevices .ml-pnav__top,
+.ml-pdevices .ml-pnav__banner,
+.ml-pdevices .ml-pnav__footer {
+  width: 100%;
+}
+.ml-pdevices .ml-pnav__banner {
+  padding: 12px 14px;
+}
+.ml-pdevices .ml-pnav__banner strong {
+  font-size: 1.375rem;
+}
+.ml-pdevices .ml-pnav__banner span span {
+  font-size: 0.9375rem;
+}
+.ml-pdevices .ml-pnav__stats {
+  gap: 12px;
+}
+.ml-pdevices .ml-pnav__limit {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-pnav__banner {
+    animation: pnav-in 500ms var(--ml-ease-out) both;
+  }
+  .ml-pnav__low {
+    animation: pnav-up 500ms var(--ml-ease-out) 120ms both;
+  }
+}
+@keyframes pnav-in {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@keyframes pnav-up {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* Logos (ArtLogos): greyscale, in colour on hover */
+/* One row at every width: each logo takes an equal share and scales down inside it */
+.ml-art-logos {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 4%, 32px);
+  width: 100%;
+  max-width: 560px;
+}
+.ml-art-logos li {
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  padding: 6px 0;
+}
+.ml-art-logos li > img {
+  grid-area: 1 / 1;
+}
+/* WebGPU: the official white logo at rest, its colour logo on hover */
+.ml-art-logos li[data-swap] img {
+  filter: none;
+}
+.ml-art-logos__hover {
+  opacity: 0 !important;
+}
+.ml-art-logos li[data-swap]:hover img:first-child {
+  opacity: 0;
+}
+.ml-art-logos li[data-swap]:hover .ml-art-logos__hover {
+  opacity: 1 !important;
+}
+.ml-art-logos img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: var(--h, 44px);
+  filter: grayscale(1) brightness(1.6) contrast(0.85);
+  opacity: 0.75;
+  transition:
+    filter var(--ml-duration-medium) var(--ml-ease-out),
+    opacity var(--ml-duration-medium) var(--ml-ease-out);
+}
+.ml-art-logos li:hover img {
+  filter: none;
+  opacity: 1;
+}
+/* The story maps are pictures, not controls: touches and the wheel go to the page, so scrolling
+   through the story never gets caught by a map (on phones especially) */
+.ml-pstory__visual .maplibregl-canvas-container,
+.ml-pstory__visual .maplibregl-canvas,
+.ml-pstory__visual .ml-map-frame__canvas {
+  pointer-events: none;
+  touch-action: pan-y;
+}
+
+.ml-pbento__cta {
+  justify-self: start;
+  margin-top: 8px;
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+.ml-pbento__cta:hover {
+  text-decoration-color: currentColor;
+}
+/* A live map in a card fills the art area at its own size */
+.ml-pbento__art > .ml-pmap {
+  zoom: 1 !important;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  border-radius: var(--ml-radius-md);
+  overflow: hidden;
+}
+
+/* ---------- Feature grid: one surface, one palette ----------
+   Every card is white with a hairline; the product colour appears only in the label and the
+   picture. The --p-* colours are what the pictures (Pictures.tsx) draw with. */
+.ml-pbento__card {
+  /* On white or paper: a white card, the accent deepened for text, a pale tint */
+  --p-acc: var(--accent-c, var(--ml-blue-500));
+  --p-ink: color-mix(in srgb, var(--p-acc) 45%, var(--ml-navy-900));
+  --p-soft: color-mix(in srgb, var(--p-acc) 16%, var(--ml-white));
+  --p-paper: var(--ml-white);
+  --p-road: var(--ml-white);
+  --p-line: rgba(17, 23, 37, 0.12);
+  --p-mute: var(--ml-gray-500);
+}
+/* In a dark section: a navy card, the accent bright, its tint deep */
+.ml-pbento__body {
+  -webkit-line-clamp: 2;
+  opacity: 1;
+}
+.ml-pbento__art > .ml-pic {
+  zoom: 1 !important;
+  width: 100%;
+  height: 100%;
+  max-height: 240px;
+}
+/* The tile grid on white: the product colour, no glow */
+.ml-pbento__card .ml-art-tiles {
+  --a: var(--p-acc) !important;
+}
+
+/* Room for the pictures: rows are at least 280 px (the grid no longer squeezes into one screen).
+   Narrow cards show the picture on top at a fixed height, then the text; wide cards put the text
+   beside a picture that fills the rest of the card. */
+.ml-pbento__card:not([data-wide]) .ml-pbento__art {
+  order: -1;
+  flex: none;
+  height: 150px;
+  padding: 18px 18px 0;
+}
+.ml-pbento__card:not([data-wide]) .ml-pbento__text {
+  padding: 18px 24px 22px;
+}
+.ml-pbento__card[data-wide] .ml-pbento__art {
+  padding: 22px 24px;
+}
+/* Tall cards and the large anchor: text at the top, the picture fills the extra height below it */
+.ml-pbento__card:is([data-rows='2'], [data-rows='3']):not([data-wide]) .ml-pbento__art {
+  order: 0;
+  flex: 1;
+  height: auto;
+  min-height: 150px;
+  padding: 8px 24px 24px;
+}
+.ml-pbento__card:is([data-rows='2'], [data-rows='3']):not([data-wide]) .ml-pbento__text {
+  padding: 24px 26px 0;
+}
+.ml-pbento__card[data-cols='2'][data-rows='2'] .ml-pbento__text h3 {
+  font-size: var(--ml-text-h3);
+}
+.ml-pbento__card[data-cols='2'][data-rows='2'] .ml-pbento__art > * {
+  zoom: 1;
+}
+.ml-pbento__card[data-cols='2'][data-rows='2'] .ml-pbento__art > .ml-pic {
+  max-height: 360px;
+}
+.ml-pbento__art > * {
+  max-height: 100%;
+}
+.ml-pbento__art > :is(.ml-art-code, .ml-art-term) {
+  align-self: center;
+  max-width: 100%;
+}
+.ml-pbento__card:not([data-wide]) .ml-pbento__art > :is(.ml-art-tiles, .ml-art-devices) {
+  zoom: 0.55;
+}
+@media (max-width: 560px) {
+  .ml-pbento__card[data-wide] .ml-pbento__art {
+    order: -1;
+    flex: none;
+    height: 170px;
+    padding: 18px 18px 0;
+  }
+}
+
+/* Code and terminals in the grid: light panels in the same palette as the pictures (no dark glow),
+   small enough to show every line */
+.ml-pbento__art :is(.ml-art-code, .ml-art-term) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.ml-pbento__art .ml-art-code__bar {
+  padding: 8px 12px;
+}
+.ml-pbento__art .ml-art-code__bar i {
+  width: 8px;
+  height: 8px;
+}
+.ml-pbento__art .ml-art-code pre,
+.ml-pbento__art .ml-art-term__body {
+  padding: 12px 14px 14px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.ml-pbento__art .ml-art-code code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ml-pbento__art .ml-art-term__l {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ml-pbento__art :is(.ml-tok-k, .ml-art-term__ps) {
+  font-weight: var(--ml-weight-semibold);
+}
+
+/* ---------- Martin: the live taxi-trips demo ---------- */
+.ml-mdemo {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  min-height: 560px;
+  border-radius: var(--ml-radius-lg);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+.ml-mdemo__panel {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  padding: 28px 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ml-mdemo__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: var(--ml-text-caption);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-gray-400);
+}
+.ml-mdemo__measures {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ml-mdemo__measure {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--ml-radius-md);
+  cursor: pointer;
+  transition: background-color var(--ml-duration-fast);
+}
+.ml-mdemo__measure:hover,
+.ml-mdemo__measure[data-on] {
+  background: rgba(255, 255, 255, 0.07);
+}
+.ml-mdemo__measure input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ml-mdemo__measure:has(input:focus-visible) {
+  outline: 2px solid var(--ml-blue-300);
+  outline-offset: 2px;
+}
+.ml-mdemo__mtitle {
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-gray-50);
+}
+.ml-mdemo__measure:not([data-on]) .ml-mdemo__mtitle {
+  color: var(--ml-gray-400);
+}
+.ml-mdemo__mdesc {
+  font-size: var(--ml-text-small);
+  color: var(--ml-gray-400);
+}
+.ml-mdemo__ramp {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 2px;
+}
+.ml-mdemo__dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ml-mdemo__dates input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--ml-radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ml-gray-50);
+  font: inherit;
+  font-size: var(--ml-text-small);
+  color-scheme: dark;
+}
+.ml-mdemo__hour {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 14px;
+}
+.ml-mdemo__hour .ml-mdemo__label {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.ml-mdemo__hour input {
+  width: 100%;
+  accent-color: var(--accent-c, var(--ml-amber-300));
+}
+.ml-mdemo__hour output {
+  min-width: 3.2em;
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-small);
+  color: var(--ml-gray-50);
+}
+.ml-mdemo__note {
+  font-size: var(--ml-text-small);
+  color: var(--ml-gray-400);
+}
+.ml-mdemo__note a {
+  color: var(--ml-gray-50);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+.ml-mdemo__map,
+.ml-mdemo__map .ml-live-map__frame {
+  height: 100%;
+  min-height: 560px;
+}
+@media (max-width: 960px) {
+  .ml-mdemo,
+  .ml-mdemo__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ml-mdemo__panel {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .ml-mdemo__map,
+  .ml-mdemo__map .ml-live-map__frame {
+    min-height: 420px;
+  }
+}
+
+/* ---------- Feature tiles ----------
+   One tile colour per grid, one side gradient in the product colour across the whole grid (see the
+   block at the end). A label in the product colour, a large headline, one line; the picture sits
+   below (or beside, on wide tiles). Hover outlines the tile in the product colour; nothing changes size. */
+.ml-pbento__card {
+  border-radius: var(--ml-radius-xl);
+  transition:
+    box-shadow 400ms var(--ml-ease-out),
+    transform 400ms var(--ml-ease-out);
+}
+.ml-pbento__card:hover {
+  transform: translateY(-2px);
+}
+.ml-pbento__card .ml-pbento__kicker {
+  font-size: var(--ml-text-caption);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: 0.01em;
+}
+.ml-pbento__card .ml-pbento__text {
+  gap: 10px;
+  padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.4vw, 32px) 0;
+}
+.ml-pbento__card .ml-pbento__text h3 {
+  font-size: var(--ml-text-feature);
+  letter-spacing: var(--ml-tracking-tight);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.ml-pbento__card[data-cols='2'][data-rows='2'] .ml-pbento__text h3,
+.ml-pbento__card[data-cols='3'] .ml-pbento__text h3 {
+  font-size: var(--ml-text-h3);
+}
+.ml-pbento__card .ml-pbento__body {
+  font-size: var(--ml-text-body);
+  -webkit-line-clamp: 2;
+}
+/* Small tiles: text first, like About, with the picture filling the space below */
+.ml-pbento__card[data-cols='1'][data-rows='1'] .ml-pbento__art {
+  order: 0;
+  flex: 1;
+  height: auto;
+  min-height: 120px;
+  padding: 12px 20px 20px;
+}
+.ml-pbento__card[data-cols='1'][data-rows='1'] .ml-pbento__text {
+  padding-bottom: 0;
+}
+
+@media (max-width: 960px) {
+  .ml-pbento__card .ml-pbento__text h3,
+  .ml-pbento__card[data-cols='2'][data-rows='2'] .ml-pbento__text h3 {
+    font-size: var(--ml-text-feature);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-pbento__card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Product tiles (components/product/ProductTileGrid, the Products overview cards) ----------
+   One base for every product tile: the two-tone shading of its product (tileThemes: black --tile-base,
+   --tile-glow from the --tile-at corner), light text, and one hover: the
+   tile grows a little, lifts on a soft shadow, and a light in the product colour follows the pointer. */
+.ml-ptile {
+  background:
+    radial-gradient(
+      130% 110% at var(--tile-at, 100% 100%),
+      color-mix(in srgb, var(--tile-glow) 34%, transparent),
+      transparent 64%
+    ),
+    var(--tile-base);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: var(--ml-gray-50);
+  transition:
+    transform 400ms var(--ml-ease-out),
+    box-shadow 400ms var(--ml-ease-out);
+}
+.ml-ptile:hover {
+  transform: scale(1.015);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+.ml-ptile[data-spotlight] {
+  --spot: var(--accent-c);
+}
+.ml-ptile[data-spotlight]::after {
+  z-index: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent-c) 22%, transparent),
+    transparent 70%
+  );
+}
+.ml-ptile[data-spotlight] > * {
+  position: relative;
+  z-index: 1;
+}
+.ml-ptile .ml-pbento__kicker {
+  color: var(--accent-c);
+}
+/* Pictures on a dark tile: drawn in the product colour on dark glass, so they sit in the tile's glow
+   (the white-card palette above made them pale panels on black). --p-on is dark: marks drawn on the
+   bright accent or on the light ink keep their contrast. */
+.ml-ptile {
+  --p-acc: var(--accent-c);
+  --p-ink: color-mix(in srgb, var(--accent-c) 62%, var(--ml-white));
+  --p-soft: color-mix(in srgb, var(--accent-c) 16%, rgba(255, 255, 255, 0.02));
+  --p-paper: color-mix(in srgb, var(--accent-c) 9%, var(--tile-base, var(--ml-dark)));
+  --p-road: color-mix(in srgb, var(--accent-c) 30%, rgba(255, 255, 255, 0.3));
+  --p-line: color-mix(in srgb, var(--accent-c) 34%, transparent);
+  --p-mute: rgba(255, 255, 255, 0.62);
+  --p-on: var(--tile-base, var(--ml-dark));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-ptile:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Product pages: the tile grid and the demo fit one window (desktop) ----------
+   Each is a full-screen section (base.css, SnapPage); here their contents are sized to the window
+   so nothing spills. Below the desktop width everything keeps its natural height. */
+@media (min-width: 961px) {
+  /* Tile grid: three rows share the window with the heading (the areas make the rows explicit, so
+     they are sized with grid-template-rows, not grid-auto-rows) */
+
+  .ml-product .ml-pbento__grid {
+    /* the section is .ml-fill-stack (base.css): three rows share the room left under the heading */
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  /* narrow tiles: the text first, the picture below it shrinks to the room left */
+  .ml-product .ml-pbento__card:not([data-wide]) .ml-pbento__art {
+    order: 1;
+    flex: 1;
+    height: auto;
+  }
+  .ml-product .ml-pbento__card {
+    min-height: 0;
+  }
+  /* one headline size for every tile, one line of copy, the picture takes what is left */
+  .ml-product .ml-pbento__card .ml-pbento__text {
+    gap: 6px;
+    padding: 22px 24px 0;
+  }
+  .ml-product .ml-pbento__card .ml-pbento__text h3,
+  .ml-product .ml-pbento__card[data-cols='2'][data-rows='2'] .ml-pbento__text h3,
+  .ml-product .ml-pbento__card[data-cols='3'] .ml-pbento__text h3 {
+    font-size: var(--ml-text-h3);
+  }
+  /* small square tiles: the copy on the left, the picture beside it gets the full height */
+  .ml-product .ml-pbento__card[data-cols='1'][data-rows='1']:not([data-wide]) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .ml-product .ml-pbento__card[data-cols='1'][data-rows='1']:not([data-wide]) .ml-pbento__text {
+    flex: 0 0 52%;
+    padding: 22px 8px 22px 24px;
+  }
+  .ml-product .ml-pbento__card[data-cols='1'][data-rows='1']:not([data-wide]) .ml-pbento__art {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+    height: auto;
+    padding: 14px 14px 14px 0;
+    display: grid;
+    align-items: center;
+  }
+  /* a short screen leaves a small tile room for its kicker and title only */
+  @media (max-height: 860px) {
+    .ml-product .ml-pbento__card[data-cols='1'][data-rows='1']:not([data-wide]) .ml-pbento__body {
+      display: none;
+    }
+  }
+  /* short copy: two lines at most, never cut off mid-sentence */
+  .ml-product .ml-pbento__card .ml-pbento__body {
+    -webkit-line-clamp: 2;
+  }
+  .ml-product .ml-pbento__card .ml-pbento__art,
+  .ml-product .ml-pbento__card[data-cols='1'][data-rows='1'] .ml-pbento__art {
+    min-height: 0;
+    padding: 8px 16px 12px;
+  }
+
+  /* Demo sections are .ml-fill-stack (base.css): the demo takes the room left under the heading */
+  /* Martin taxi demo */
+  .ml-product .ml-mdemo {
+    height: 100%;
+    min-height: 0;
+  }
+  .ml-product .ml-mdemo__panel {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .ml-product .ml-mdemo__map,
+  .ml-product .ml-mdemo__map .ml-live-map__frame {
+    min-height: 0;
+  }
+  /* Style editor and Native platforms */
+  .ml-product .ml-pdemo-sec .ml-editor {
+    height: 100%;
+  }
+  .ml-product .ml-pdemo-sec .ml-editor > * {
+    min-height: 0;
+  }
+}
+
+/* ---------- Maputnik picture (Pictures.tsx PicEditor): pick a layer, recolour it, the map follows ---------- */
+.ml-ped {
+  /* each layer's colour before and after the edit */
+  --ped-w0: color-mix(in srgb, var(--p-acc) 34%, var(--p-paper, var(--ml-white)));
+  --ped-w1: #5b9cff;
+  --ped-r0: var(--p-road, var(--ml-white));
+  --ped-r1: #ffd166;
+  --ped-b0: color-mix(in srgb, var(--p-acc) 55%, var(--p-paper, var(--ml-white)));
+  --ped-b1: #ff8fab;
+}
+.ml-ped__row {
+  fill-opacity: 0.35;
+  stroke-opacity: 0;
+}
+.ml-ped__chip--1,
+.ml-ped__water {
+  fill: var(--ped-w1);
+}
+.ml-ped__chip--2 {
+  fill: var(--ped-r1);
+}
+.ml-ped__roads {
+  stroke: var(--ped-r1);
+}
+.ml-ped__chip--3,
+.ml-ped__bldg {
+  fill: var(--ped-b1);
+}
+.ml-ped__swatch {
+  fill: var(--ped-b1);
+}
+.ml-ped__cursor {
+  transform: translate(104px, 140px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-ped__row,
+  .ml-ped__chip,
+  .ml-ped__water,
+  .ml-ped__roads,
+  .ml-ped__bldg,
+  .ml-ped__swatch,
+  .ml-ped__cursor {
+    animation: 9s var(--ml-ease-in-out) infinite;
+  }
+  .ml-ped__row--1 {
+    animation-name: ped-row-1;
+  }
+  .ml-ped__row--2 {
+    animation-name: ped-row-2;
+  }
+  .ml-ped__row--3 {
+    animation-name: ped-row-3;
+  }
+  .ml-ped__chip--1,
+  .ml-ped__water {
+    animation-name: ped-water;
+  }
+  .ml-ped__chip--2 {
+    animation-name: ped-road-chip;
+  }
+  .ml-ped__roads {
+    animation-name: ped-roads;
+  }
+  .ml-ped__chip--3,
+  .ml-ped__bldg {
+    animation-name: ped-bldg;
+  }
+  .ml-ped__swatch {
+    animation-name: ped-swatch;
+  }
+  .ml-ped__cursor {
+    animation-name: ped-cursor;
+  }
+}
+/* one third of the loop per layer: select it (row lights up), then its colour changes */
+@keyframes ped-row-1 {
+  0%,
+  2%,
+  31%,
+  100% {
+    fill-opacity: 0.35;
+    stroke-opacity: 0;
+  }
+  5%,
+  28% {
+    fill-opacity: 1;
+    stroke-opacity: 1;
+  }
+}
+@keyframes ped-row-2 {
+  0%,
+  35%,
+  64%,
+  100% {
+    fill-opacity: 0.35;
+    stroke-opacity: 0;
+  }
+  38%,
+  61% {
+    fill-opacity: 1;
+    stroke-opacity: 1;
+  }
+}
+@keyframes ped-row-3 {
+  0%,
+  68%,
+  95%,
+  100% {
+    fill-opacity: 0.35;
+    stroke-opacity: 0;
+  }
+  71%,
+  92% {
+    fill-opacity: 1;
+    stroke-opacity: 1;
+  }
+}
+@keyframes ped-water {
+  0%,
+  12% {
+    fill: var(--ped-w0);
+  }
+  18%,
+  94% {
+    fill: var(--ped-w1);
+  }
+  100% {
+    fill: var(--ped-w0);
+  }
+}
+@keyframes ped-road-chip {
+  0%,
+  45% {
+    fill: var(--ped-r0);
+  }
+  51%,
+  94% {
+    fill: var(--ped-r1);
+  }
+  100% {
+    fill: var(--ped-r0);
+  }
+}
+@keyframes ped-roads {
+  0%,
+  45% {
+    stroke: var(--ped-r0);
+  }
+  51%,
+  94% {
+    stroke: var(--ped-r1);
+  }
+  100% {
+    stroke: var(--ped-r0);
+  }
+}
+@keyframes ped-bldg {
+  0%,
+  78% {
+    fill: var(--ped-b0);
+  }
+  84%,
+  94% {
+    fill: var(--ped-b1);
+  }
+  100% {
+    fill: var(--ped-b0);
+  }
+}
+@keyframes ped-swatch {
+  0%,
+  4% {
+    fill: var(--ped-w0);
+  }
+  12%,
+  30% {
+    fill: var(--ped-w1);
+  }
+  36% {
+    fill: var(--ped-r0);
+  }
+  45%,
+  63% {
+    fill: var(--ped-r1);
+  }
+  69% {
+    fill: var(--ped-b0);
+  }
+  78%,
+  94% {
+    fill: var(--ped-b1);
+  }
+  100% {
+    fill: var(--ped-w0);
+  }
+}
+/* the pointer clicks a layer, then the swatch, for each layer in turn */
+@keyframes ped-cursor {
+  0% {
+    transform: translate(104px, 140px);
+  }
+  4%,
+  7% {
+    transform: translate(90px, 66px);
+  }
+  11%,
+  30% {
+    transform: translate(104px, 144px);
+  }
+  37%,
+  40% {
+    transform: translate(90px, 90px);
+  }
+  44%,
+  63% {
+    transform: translate(104px, 144px);
+  }
+  70%,
+  73% {
+    transform: translate(90px, 114px);
+  }
+  77%,
+  100% {
+    transform: translate(104px, 144px);
+  }
+}
+
+/* Phones: the decorative terminal in the bento cards stays at the 12 px text floor */
+@media (max-width: 760px) {
+  .ml-pbento__art .ml-art-term__body,
+  .ml-pbento__art .ml-art-code pre {
+    font-size: var(--ml-text-micro);
+  }
+}

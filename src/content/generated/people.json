@@ -1,0 +1,455 @@
+{
+ "board": [
+  {
+   "slug": "devesh-kumar",
+   "name": "Devesh Kumar",
+   "avatar": "/m/img/avatars/avatar_dev.png",
+   "position": ""
+  },
+  {
+   "slug": "sargun-vohra",
+   "name": "Sargun Vohra",
+   "avatar": "https://avatars.githubusercontent.com/u/1320357?v=4",
+   "position": ""
+  },
+  {
+   "slug": "yuri-astrakhan",
+   "name": "Yuri Astrakhan",
+   "avatar": "https://avatars.githubusercontent.com/u/1641515?v=4",
+   "position": ""
+  },
+  {
+   "slug": "minh-nguyen",
+   "name": "Minh Nguyễn",
+   "avatar": "/m/img/avatars/avatar_minh.jpg",
+   "position": ""
+  },
+  {
+   "slug": "stefan-karschti",
+   "name": "Stefan Karschti",
+   "avatar": "https://avatars.githubusercontent.com/u/4198736?v=4",
+   "position": ""
+  }
+ ],
+ "team": [
+  {
+   "slug": "bart-louwers",
+   "name": "Bart Louwers",
+   "avatar": "https://avatars.githubusercontent.com/u/649392?v=4",
+   "position": "MapLibre Native Maintainer"
+  },
+  {
+   "slug": "harel-mazor",
+   "name": "Harel Mazor",
+   "avatar": "https://avatars.githubusercontent.com/u/3269297?v=4",
+   "position": "MapLibre GL JS Maintainer"
+  },
+  {
+   "slug": "ramya-ragupathy",
+   "name": "Ramya Ragupathy",
+   "avatar": "https://avatars.githubusercontent.com/u/12103383?v=4",
+   "position": "Head of Product & Operations"
+  },
+  {
+   "slug": "birk-skyum",
+   "name": "Birk Skyum",
+   "avatar": "https://avatars.githubusercontent.com/u/74932975?v=4",
+   "position": "Graphics Engineer"
+  }
+ ],
+ "profiles": {
+  "bart-louwers": {
+   "name": "Bart Louwers",
+   "avatar": "https://avatars.githubusercontent.com/u/649392?v=4",
+   "position": "Maintainer Native",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/bart-louwers/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/louwers"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U047T7D0XTR"
+    }
+   ],
+   "html": "<p>The value that highly customizable vector tile based maps bring is undisputed. It is an awesome feeling, knowing that something so beautiful and versatile can be <a href=\"https://en.wikipedia.org/wiki/Free_software\" target=\"_blank\" rel=\"noopener\">free</a>. The question is: can a community of like-minded individuals not only sustain a project like that, but continue to innovate it? Hats off to the people that have answered this question affirmatively, and have demonstrated that it is true.</p>\n<p>So far my work as Maintainer Native has been challenging, yet rewarding. Map rendering is hard. Multi-platform native development is hard. There is a dizzying array of technologies, build tools and dependencies involved. There is a lot of potential to make the project more mature and easier to contribute to. I love helping to realize that potential. I am also a C++ geek, and I am looking forward to the <a href=\"https://github.com/maplibre/maplibre-native/blob/main/design-proposals/2022-10-27-rendering-modularization.md\" target=\"_blank\" rel=\"noopener\">redesign</a> of some of the internals, and to deepen my knowledge of the code base further, so I can be the most effective maintainer I can be.</p>\n<p>Maps serve a vast number of purposes. Something I am passionate about is democratizing urban design and urban mobility. In plain English that means giving people the tools to (re)shape their cities to be a pleasure to live in and to move through. Maps are an essential part of that.</p>\n<p>Feel free to reach out to me on Slack in case you have any feedback or suggestions, or if you want to contribute to MapLibre Native, but you are not sure where or how to start.</p>"
+  },
+  "birk-skyum": {
+   "name": "Birk Skyum",
+   "avatar": "https://avatars.githubusercontent.com/u/74932975?v=4",
+   "position": "Co-founder of MapLibre, currently serving as Graphics Engineer",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/birkskyum/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/birkskyum"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U02GUMY099R"
+    }
+   ],
+   "html": "<p>My name is Birk Skyum, and I’m a co-founder of MapLibre. It’s a privilege to work with so many passionate and talented contributors, and I’m grateful for the progress we’ve made together as a community. I’m truly honored to serve yet another term on the governing board and help keep our open stack, and our shared vision, moving forward.</p>\n<p>My approach is simple: focus on what brings the most long-term strategic value to MapLibre and its users. Here’s a snapshot of some things I’ve worked on this past year.</p>\n<h3 id=\"my-contributions-this-year\">My Contributions This Year</h3>\n<p><em>Feature development:</em></p>\n<ul>\n<li><strong>Globe support</strong> – Added projection expression syntax to the style spec for adaptive projection transitions (<a href=\"https://github.com/maplibre/maplibre-style-spec/pull/888\" target=\"_blank\" rel=\"noopener\">PR</a>)</li>\n<li><strong>Globe support</strong> – Enabled terrain features for globe mode in MapLibre GL JS (<a href=\"https://github.com/maplibre/maplibre-gl-js/pull/4977\" target=\"_blank\" rel=\"noopener\">PR</a>)</li>\n</ul>\n<p><em>Maintenance tasks:</em></p>\n<ul>\n<li><strong>GL JS Testing and Coverage</strong> – Modernized tests by moving from Jest to Vitest (<a href=\"https://github.com/maplibre/maplibre-gl-js/pull/4728\" target=\"_blank\" rel=\"noopener\">PR</a>). This is a stepping stone toward adopting <a href=\"https://rolldown.rs/\" target=\"_blank\" rel=\"noopener\">Rolldown</a>, which will make our GL JS toolchain much faster.</li>\n<li><strong>WIP – MapLibre Native Qt SDK</strong> – Adding Vulkan, Metal, and OpenGL 3+ support (<a href=\"https://github.com/maplibre/maplibre-native-qt/pull/216\" target=\"_blank\" rel=\"noopener\">PR</a>). This upgrade is key for expanding our reach among automotive OEMs and Qt developers.</li>\n</ul>\n<p><em>Community contributions:</em></p>\n<ul>\n<li><a href=\"https://makewithmaplibre.com/\" target=\"_blank\" rel=\"noopener\"><strong>Make with MapLibre</strong></a> – I started this showcase to highlight great projects and help boost MapLibre adoption.</li>\n<li><strong>Growing MapLibre in Python</strong> – I led the migration to MapLibre GL JS as the default for plotly.js v3 (<a href=\"https://plotly.com/blog/plotly-is-switching-to-maplibre/\" target=\"_blank\" rel=\"noopener\">writeup</a>). With plotly.py v6 (<a href=\"https://github.com/plotly/plotly.py/releases/tag/v6.0.0\" target=\"_blank\" rel=\"noopener\">released Jan 28</a>), MapLibre is now poised to become a go-to for Python mapping (plotly.py has <a href=\"https://pypistats.org/packages/plotly\" target=\"_blank\" rel=\"noopener\">500k-1m daily downloads</a>), which is bringing new people into our community.</li>\n<li><strong>Cross-Platform SDKs</strong> – Cross-platform SDKs continue to be a popular choice among mobile developers <a href=\"https://makeitnew.io/cross-platform-mobile-development-trends-you-need-to-know-in-2025-a00ff6cc34f3\" target=\"_blank\" rel=\"noopener\">trends</a>. This year, I’ve worked to support onboarding and facilitate maintenance for all four of our MapLibre Native cross-platform SDKs—React Native, Compose, Flutter, and Qt, so we can offer users a strong and unified experience.</li>\n<li><strong>TSC Meetings</strong> – I regularly attend our Native and GL JS meetings to stay in sync and always be available for feedback or support.</li>\n</ul>"
+  },
+  "brandon-liu": {
+   "name": "Brandon Liu",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<hr> <h2>Articles</h2>  <a href=\"/news/2025-02-03-maplibre-newsletter-january-2025/\">  <h3> MapLibre Newsletter January 2025 </h3> <p> As we step into 2025, we want to start with a heartfelt thank you to AWS for renewing their sponsorship for MapLibre. Their ongoing commitment since 2022 has played a vital role in the growth, and strengthening of our global community. In addition to AWS, we want to extend our… </p> <p> Feb 3, 2025 </p>  </a>"
+  },
+  "devesh-kumar": {
+   "name": "Devesh Kumar",
+   "avatar": "/m/img/avatars/avatar_dev.png",
+   "position": "Member of the Governing Board",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/dkumar7/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/deveshbhatta"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U0BV1PYCV32"
+    }
+   ],
+   "html": "<p>My fellow MapLibre family members,</p>\n<p>My name is Devesh, and I’m happy to be serving on the MapLibre Governing Board for the 2026 term.</p>\n<p>In 2014 I shipped my first map, a transit app for my city. I fought proprietary tiles, metered pricing, and an SDK I couldn’t open or fix, and when it finally rendered I realized I owned none of it. That night I stopped believing the software that draws our world should belong to a few companies who rent it back to us. That refusal is why I found MapLibre, and it is why I’m running.</p>\n<p>I’m head of engineering for the AWS Geospatial org at Amazon, lead Amazon Location Service, and own Amazon’s contributions to MapLibre, because this work lets me pour serious engineering into geospatial technology anyone can use.</p>\n<p>Through Amazon’s sponsorship, I’ve put engineers behind the code, from Metal rendering for iOS and Vulkan for Android to MapLibre Tile format generation and ingestion, along with the unglamorous fixes that keep the project stable for newcomers. Amazon runs MapLibre in production every day, from its delivery fleet to Amazon Location Service. I grew Amazon’s MapLibre fund to USD 500K and put engineers on the problems this community voted most important.</p>\n<p>I would also like to help with funding and new sponsorship. Beyond Amazon, I work with other industry leaders at Esri, HERE, Precisely, Stamen, SparkGeo, Grab and more. I would help renew existing sponsors, introduce new backers from partners I already know, and explore grants and proposals as added support. And I will spend my time with you, in the issues and on the calls, carrying what I hear into every decision.</p>\n<p>I’m convinced MapLibre can become the renderer the world reaches for first, on every screen. I will drive roadmap efforts to completion. The Plugin API will extend Native without forking, the graphics modernization and WebGPU work will strengthen both SDKs, and the MapLibre Tile Format, with its Rust codec and tooling, will set a new standard for map tiles. Roadmaps do not ship themselves, so I will pair engineers and partners with each until they land in real products.</p>\n<p>My disclosure, in fairness. I’m an Amazon employee and this MapLibre work is part of my job. Amazon is a MapLibre sponsor. Where Amazon’s interests and the community’s could diverge, I’ll step out of the decision.</p>\n<p>I’ve spent a decade betting on open mapping and backing it with code, dollars, and partnerships. With your vote, I’ll turn that conviction into a stronger, freer MapLibre for all of us.</p>\n<p>Thank you.\nDev</p>"
+  },
+  "frank-elsinga": {
+   "name": "Frank Elsinga",
+   "avatar": "https://avatars.githubusercontent.com/u/26258709?v=4",
+   "position": "Former Governing Board Member",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/frankelsinga/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/CommanderStorm"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U07SNL36BN3"
+    }
+   ],
+   "html": "<p>My name is Frank, and I work at the TU Munich, where I focus on geospatial and open-source projects.\nI am at the start of my career and have much to learn.\nWhile I’m early in my career, I bring fresh energy and a strong commitment to connecting MapLibre with two communities I know well: research and governments.\nI believe these connections can unlock new opportunities for funding, collaboration, and long-term sustainability.</p>\n<h2 id=\"my-contributions-this-year\">My Contributions This Year</h2>\n<p>I have been a maintainer of <code>maplibre/martin</code> starting at <code>v0.15.0</code>.</p>\n<p>Implemented Features</p>\n<ul>\n<li>Developed a <a href=\"https://github.com/maplibre/martin/releases/taag/v0.18.0\" target=\"_blank\" rel=\"noopener\">frontend interface</a> (<a href=\"https://nav.tum.de/tiles/\" target=\"_blank\" rel=\"noopener\">demo</a>) for easier exploration of tiles.</li>\n<li>Add <a href=\"https://github.com/maplibre/martin/releases/tag/v0.17.0\" target=\"_blank\" rel=\"noopener\">ETag Headers</a> for better caching</li>\n<li>Integrate <a href=\"https://github.com/maplibre/martin/releases/tag/v0.16.0\" target=\"_blank\" rel=\"noopener\">serving MapLibre styles</a>, simplifying deployments and laying the groundwork for deeper integrations</li>\n<li><a href=\"https://github.com/maplibre/martin/releases/taag/v0.15.0\" target=\"_blank\" rel=\"noopener\">SDF icons</a> enabling SVG-like rendering of scalable symbols</li>\n</ul>\n<p>Maintenance</p>\n<ul>\n<li>Reworked Martin’s CI, saving 30% of runtime and sped up contributor feedback cycles</li>\n<li>Reworked Martin’s documentation to make us more approachable for new contributors/users</li>\n<li>Answered/reviewed issues, discussions, PRs, … ⇒ regular maintainer things</li>\n<li>Reworked smaller parts of maplibre.org like news or about us to be better fitting</li>\n</ul>\n<p>Community engagement:</p>\n<ul>\n<li>Regularly attend TSC meetings to stay aligned with project direction</li>\n<li>I attended the following conferences this year so far:\n<ul>\n<li>FOSDEM to become a better OSS maintainer</li>\n<li>FOSSGIS to get a feel for the geo community</li>\n<li>FOSS4G Europe to advertise Martin and talk to other developers</li>\n</ul>\n</li>\n</ul>\n<h2 id=\"my-goals-as-a-board-member\">My goals as a board member</h2>\n<h3 id=\"rd--funding\">R&amp;D / Funding</h3>\n<ul>\n<li>Build a more solid foundation with academia\n<ul>\n<li>A clear offer statement (⇒ thesis, but also general papers) and</li>\n<li>in the research-outreach direction</li>\n</ul>\n</li>\n<li>Revisit governmental funding.\nThere are a few ongoing initiatives in Europe where participating might be interesting and where I think we should at least apply.\nThere are other initiatives on route to make governmental OSS contracting less painful, where we should likely contribute as well.</li>\n</ul>\n<h3 id=\"making-maplibre-a-stronger-community\">Making MapLibre a stronger community</h3>\n<ul>\n<li>\n<p>Improve relationships with our integrations.\nBoth in our official wording being less dismissive and in small gestures, I want to see some appreciation towards their maintainers.\nI would advocate for supporting maintainers to advertise their work at local (tool-specific) conferences or via special merch.</p>\n</li>\n<li>\n<p>At Open Source @ TUM, I introduced small, dual-purpose “Christmas” gifts for contributions past a semi-arbitrary bar with great effect. Sending a bit of merch and a handwritten card goes a long way.\nBeing an international community, we would need to be more diverse in the concrete messaging (Christmas, Hanukkah, …), but the idea should be transferable.</p>\n<details><summary>Mockup (click to expand)</summary>\n<img src=\"https://github.com/user-attachments/assets/bab69ba6-fcfc-448b-ae5a-f43a9499bda6\" alt=\"image\" loading=\"lazy\">\n</details>\n</li>\n<li>\n<p>Apply more of <a href=\"https://archive.fosdeam.org/2024/schedule/event/fosdem-2024-2776-building-an-open-source-community-one-friend-at-a-time/\" target=\"_blank\" rel=\"noopener\">“isovalents learnings” around building communities</a>.</p>\n</li>\n</ul>\n<h2 id=\"my-goals-unrelated-to-the-board\">My goals unrelated to the board</h2>\n<ul>\n<li>Rework the roadmap at <a href=\"/roadmap/\">https://maplibre.org/roadmap</a> to be clearer and more visually appealing\n<ul>\n<li>Explain what the roadmap is (how items get added, what being on the roadmap eans)</li>\n<li>Propose a less strict option for non-core projects like martin to have a roadmap, but communicate that this is volunteer-driven</li>\n</ul>\n</li>\n<li>Release <a href=\"https://github.com/maplibre/martin/discussions/1805\" target=\"_blank\" rel=\"noopener\">Martin v1.0</a></li>\n<li>Make <code>maplibre-native-rs</code> production-ready and usable in more than just Martin’s context</li>\n<li>Experiment with bringing cheaper MLT conversion into Martin</li>\n<li>Help in the MLT pushdown/onboarding effort in the tooling we rely on</li>\n<li>Help to present Maplibre at FOSDEM, FOSSGIS, IAA and other more local conferences not already covered by @nyurik to gain/keep mind share</li>\n</ul>\n<h3 id=\"a-little-more-about-me\">A little more about me</h3>\n<p>In my spare time, I contribute to open-source projects.\nMy journey in the community started with a local student club, <a href=\"https://tum.dev\" target=\"_blank\" rel=\"noopener\"><code>Open Source @ TUM e.V.</code></a>, I helped revive it from just one active alumnus into a hub with €5k/year in funding.</p>\n<p>As part of this club, I started a <a href=\"https://nav.tum.de/navigate?coming_from=5510.02.001&amp;q_from=Chemie&amp;from=chemie&amp;q_to=MW+2001+Rudolf-Diesel-H%C3%B6rsaal&amp;to=5510.02.001&amp;mode=pedestrian\" target=\"_blank\" rel=\"noopener\">Roomfinder</a> which gradually began to replace the three different legacy Roomfinders our university had accrued at this point.\nInitially built on Mapbox, this choice quickly outgrew our budget, leading to a migration to a self-hosted solution.\nOriginally, we migrated to TileServer GL and then used Martin after contributing SDF sprites support.</p>\n<p>Work wise, I am employed by the TU Munich as a student assistant to work on our Roomfinder.\nWe use MapLibre GL JS and Martin.</p>"
+  },
+  "haowen-you": {
+   "name": "Haowen You",
+   "avatar": "https://avatars.githubusercontent.com/u/3392907?v=4s",
+   "position": "Member of the Governing Board",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/hyou/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/hy9be"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U03NNTKD3N1"
+    }
+   ],
+   "html": "<p>First of all, I want to express my sincere gratitude for the trust you placed in me during the 2025 term. Your support has enabled me to serve this community, and it has been one of the most fulfilling experiences I have ever had (while the role did demand more time and energy than I initially anticipated :grin:).</p>\n<p>The past year has shown me the power and impact of our community when we all work together. We’ve achieved remarkable milestones that demonstrate MapLibre’s influence in the geospatial technology landscape. For example, we have witnessed significant growth in adoption, with Amazon’s last-mile logistics network being a notable addition to our user base. It’s humbling to know that every Amazon delivery driver navigating their routes to deliver packages in your neighborhood is now using an application powered by MapLibre. We were also fortunate to have welcomed Microsoft as our newest Gold tier sponsor, joining Amazon and Meta in their commitment to MapLibre’s future. Project-wise, our own tile spec MLT has shown its potential and is gaining traction to become the next standard for vector tiles. Our map serving project Martin has reached almost 3K stars organically. Strategic projects like Maputnik have also joined the MapLibre family, further enriching our ecosystem.</p>\n<p>These achievements are not possible without some key individuals’ hard work. At the same time, I view them as testaments to our community’s collective strength. They reinforce my belief in MapLibre’s potential and motivate me to continue to devote myself to supporting our community’s growth and success.</p>\n<p>On the governing board, I will continue my role as a bridge between MapLibre and major corporate adopters and sponsors. I will continue my commitment to connecting common interests, facilitating the exchange of ideas, and helping navigate diverging interests when they arise. I will drive for further growth in adoptions, contributions, and sponsorships to ensure MapLibre’s long-term sustainability and success.</p>\n<p>I’m honored to continue serving our community for another term. I believe together, we will build on our momentum and achieve even more in the coming year.</p>"
+  },
+  "harel-mazor": {
+   "name": "Harel Mazor",
+   "avatar": "https://avatars.githubusercontent.com/u/3269297?v=4",
+   "position": "Maintainer Web",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/harel-mazor-1298b139/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/HarelM"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/ULPGVUPL1"
+    },
+    {
+     "label": "X",
+     "href": "https://twitter.com/Harel_M"
+    }
+   ],
+   "html": "<p>I believe we have a true chance for greatness with MapLibre.\nAs an Open Source promoter I believe in transparency and giving back\nto the community what’s rightfully theirs. Moving this project forward to\nnew technologies and new markets will be my main focus, making sure we\nharness the power of the community by constantly updating our technology\nstack and encouraging the community to contribute to the codebase.</p>\n<p>In the day I work as a group leader in Dell Technologies and at night I’m\nworking on an open source hobby project called Israel Hiking Map\n(co-founder) which is a small navigation app that uses Capacitor and thus\nmaplibre-gl-js to allow outdoor activities in Israel (hiking, biking, 4wd\ndriving, running etc…).</p>\n<p>The contribution that started my journey in MapLibre was the addition of the\n“addProtocol” method which opened up a world of opportunities to extend\nmaplibre like never before.</p>\n<p>I’ve pushed forward the typescript migration along with the modernization of\nthe maplibre-gl-js stack, and helped with the 3D terrain and globe effort.</p>\n<p>I generally enjoy participating in open source projects from the development\nside of things, and you probably know me from the annoying code review\ncomments I leave when you open a PR 😊.</p>\n<p>Feel free to check out my\n<a href=\"https://www.linkedin.com/in/harel-mazor-1298b139/\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>\nprofile, and the Israel Hiking map\n<a href=\"https://israelhiking.osm.org.il/\" target=\"_blank\" rel=\"noopener\">website</a> and\n<a href=\"https://github.com/IsraelHikingMap/Site\" target=\"_blank\" rel=\"noopener\">source code</a>.</p>"
+  },
+  "ian-wagner": {
+   "name": "Ian Wagner",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<p>I’m Ian, a software engineer who is passionate about open-source software and open data. By day, I’m building Stadia Maps, and by night I’m usually studying another language or hacking on a side project.</p>\n  <hr> <h2>Articles</h2>  <a href=\"/news/2026-01-03-maplibre-newsletter-december-2025/\">  <h3> MapLibre Newsletter December 2025 </h3> <p> As we close out 2025, the MapLibre ecosystem continues to move forward across platforms, tooling, and the broader open-source mapping community. While December is traditionally a quieter month, there’s still plenty to share about performance improvements and new capabilities in MapLibre Native, GL JS, and other community-led initiatives. None of… </p> <p> Jan 3, 2026 </p>  </a><a href=\"/news/2025-07-02-maplibre-newsletter-june-2025/\">  <h3> MapLibre Newsletter June 2025 </h3> <p> Welcome to the June edition of the MapLibre newsletter! This month's roundup includes new feature updates in MapLibre Native and Web, along with milestones in projects like the SwiftUI DSL and Compose Playground. We’re also pleased to share that the  now supports GitHub Codespaces, making it easier to get… </p> <p> Jul 2, 2025 </p>  </a><a href=\"/news/2025-02-03-maplibre-newsletter-january-2025/\">  <h3> MapLibre Newsletter January 2025 </h3> <p> As we step into 2025, we want to start with a heartfelt thank you to AWS for renewing their sponsorship for MapLibre. Their ongoing commitment since 2022 has played a vital role in the growth, and strengthening of our global community. In addition to AWS, we want to extend our… </p> <p> Feb 3, 2025 </p>  </a><a href=\"/news/2024-09-30-maplibre-newsletter-september-2024/\">  <h3> MapLibre Newsletter September 2024 </h3> <p> We’re delighted to begin the September newsletter with a heartfelt THANK YOU to Microsoft for their unwavering support as a sponsor of MapLibre in 2024! In this month three versions were released: 4.7.0, 4.7.1 and 5.0.0-pre.1. The pre-release of version 5 is meant to get some feedback on the newly… </p> <p> Sep 30, 2024 </p>  </a><a href=\"/news/2023-02-08-maplibre-react-native-announcement/\">  <h3> MapLibre React Native Announcement </h3> <p> MapLibre has completed onboarding of , an SDK\nthat will make MapLibre Native more accessible to mobile developers. The project is a fork of , a community-maintained React Native library\nfor building maps with the Mapbox iOS and Android SDKs. The original project supported both Mapbox and MapLibre\nbackends for some time, but… </p> <p> Feb 8, 2023 </p>  </a>"
+  },
+  "joscha-eckert": {
+   "name": "Joscha Eckert",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<hr> <h2>Articles</h2>  <a href=\"/news/2026-05-02-maplibre-newsletter-april-2026/\">  <h3> MapLibre Newsletter April 2026 </h3> <p> Welcome to the April 2026 edition of the MapLibre Newsletter! This month, we have exciting updates across all our projects. Key milestones include overhauls for React Native and Flutter, the transition toward MapLibre GL JS v6, and foundational research into a native MLT 3D tile format.  improved the resilience… </p> <p> May 3, 2026 </p>  </a><a href=\"/news/2026-03-03-maplibre-newsletter-february-2026/\">  <h3> MapLibre Newsletter February 2026 </h3> <p> Welcome to the February 2026 edition of MapLibre Newsletter! It's been an active month with exciting updates, from shifting rendering backends to launching a collection of  to perform MapLibre related tasks. A special thanks to MapTiler for their continued support. We updated our  page this month, to make… </p> <p> Mar 3, 2026 </p>  </a><a href=\"/news/2026-01-03-maplibre-newsletter-december-2025/\">  <h3> MapLibre Newsletter December 2025 </h3> <p> As we close out 2025, the MapLibre ecosystem continues to move forward across platforms, tooling, and the broader open-source mapping community. While December is traditionally a quieter month, there’s still plenty to share about performance improvements and new capabilities in MapLibre Native, GL JS, and other community-led initiatives. None of… </p> <p> Jan 3, 2026 </p>  </a><a href=\"/news/2025-10-04-maplibre-newsletter-september-2025/\">  <h3> MapLibre Newsletter September 2025 </h3> <p> Welcome to the MapLibre Newsletter, September 2025 edition! This edition features advances in MapLibre Native, GL JS, Flutter, Martin, and more. Plus, we’ve given  a fresh redesign. Go check it out to see what’s in progress, what’s under consideration, and what’s been released.\nA big thanks to  for driving… </p> <p> Oct 4, 2025 </p>  </a><a href=\"/news/2025-03-03-maplibre-newsletter-february-2025/\">  <h3> MapLibre Newsletter February 2025 </h3> <p> We’re excited to share key updates across MapLibre Native, GL JS, Flutter, and the MapLibre Tile Specification (MLT), along with details on upcoming community meetings. A huge thank you to everyone who supports MapLibre through  and  platforms 🎉. Through these channels, we received $4,644.23 in 2023, and in… </p> <p> Mar 3, 2025 </p>  </a><a href=\"/news/2025-02-03-maplibre-newsletter-january-2025/\">  <h3> MapLibre Newsletter January 2025 </h3> <p> As we step into 2025, we want to start with a heartfelt thank you to AWS for renewing their sponsorship for MapLibre. Their ongoing commitment since 2022 has played a vital role in the growth, and strengthening of our global community. In addition to AWS, we want to extend our… </p> <p> Feb 3, 2025 </p>  </a><a href=\"/news/2025-01-05-maplibre-newsletter-december-2024/\">  <h3> MapLibre Newsletter December 2024 </h3> <p> Happy New Year, MapLibre Community! We are thrilled to share big updates for MapLibre Native (including Vulkan support), the official launch of MapLibre GL JS Version 5.0, new features in Martin Tile Server, and more. In January we will hold a MapLibre Eastern Call again to better connect with contributors… </p> <p> Jan 5, 2025 </p>  </a><a href=\"/news/2024-12-01-maplibre-newsletter-november-2024/\">  <h3> MapLibre Newsletter November 2024 </h3> <p> November month has seen a lot of updates from across different projects in Maplibre ecosystem. From multiple pre-releases for MapLibre GL JS and to groundbreaking updates in Maplibre Native, there's a lot to explore. In addition, a recent survey shed light on user feedback for flutter Maplibre GL. Don't forget… </p> <p> Dec 1, 2024 </p>  </a>"
+  },
+  "luke-seelenbinder": {
+   "name": "Luke Seelenbinder",
+   "avatar": "https://avatars.githubusercontent.com/u/157650?v=4",
+   "position": "Co-founder of MapLibre",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/lukeseelenbinder/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/lseelenbinder"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U01GBD8M138"
+    },
+    {
+     "label": "X",
+     "href": "https://twitter.com/lseelenbinder"
+    }
+   ],
+   "html": "<p>Hi, I’m Luke.</p>\n<p>I’ve been part of MapLibre since the beginning—helping with the initial communication, organizational setup, and a member of the governing board since inception. I hope to continue serving the community as a member of the board and active participant. This year continued that work, and I had the chance to speak several times about MapLibre, and see the completion of several of my goals from last year.</p>\n<p>This past year saw the conclusion of the majority of the Metal transition work, moves towards improving and overhauling the bounty system in favor of more in-house talent that can directly build the libraries, and some initial work towards unified code in Rust (thanks @nyurik!).</p>\n<p>For the upcoming year, I hope to see the following achieved:</p>\n<ul>\n<li>A strong organization with the new graphics engineer and new coordinator.</li>\n<li>MapLibre Tiles succeed in moving beyond the POC to a viable production project.</li>\n<li>Continued growth and success of the core projects and their communities.</li>\n<li>Continued support from our generous sponsors and community members.</li>\n</ul>\n<p>Personally, I’m also invested in seeing an adjacent navigation project, spearheaded by my company, be more closely integrated with the MapLibre ecosystem so there’s once again a production-ready, open source navigation SDK for all to use.</p>\n<p>Here’s to another year of building tools to help everyone build the best open source maps!</p>"
+  },
+  "manbhav-sugla": {
+   "name": "Manbhav Sugla",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<hr> <h2>Articles</h2>  <a href=\"/news/2026-08-15-gsoc-martin-duckdb/\">  <h3> GSoC'26: DuckDB Backend for Martin TileServer </h3> <p> Hi everyone, I have been working on DuckDB support for  as part of Google Summer of Code, under the mentorship of .\nMartin already serves vector tiles from PostGIS, from pre-generated archives such as PMTiles and MBTilles, can extract images from COG and convert geojson to vector tiles on the… </p> <p> Aug 15, 2026 </p>  </a>"
+  },
+  "maplibre-board": {
+   "name": "MapLibre Board",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<hr> <h2>Articles</h2>  <a href=\"/news/2024-11-12-team-updates/\">  <h3> Team update and our ongoing commitment to the community </h3> <p> We’d like to share a recent update regarding our  at MapLibre. One of our team members, who led our Marketing and Fundraising, has transitioned out of their role. We’re grateful for their efforts in fostering connections within our community and with our sponsors. We wish them well in their… </p> <p> Nov 12, 2024 </p>  </a><a href=\"/news/2022-10-07-oliver-coordinator/\">  <h3> Oliver Wipfli becomes MapLibre's first Coordinator </h3> <p> The MapLibre Governing Board selected  to work as Coordinator of the MapLibre Organization. Oliver did this very well until now in his free time, and we need immediate action. We allocated an initial budget cap of $33k for the immediate kick-off and Oliver will work as a freelancer and… </p> <p> Oct 7, 2022 </p>  </a>"
+  },
+  "marc-wilson": {
+   "name": "Marc Wilson",
+   "avatar": "https://avatars.githubusercontent.com/u/53413200?v=4",
+   "position": "LinkedIn · GitHub · Slack",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/mwilson-b727b6199/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/mwilsnd"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U03SSTHJDT5"
+    }
+   ],
+   "html": ""
+  },
+  "marti-pericay": {
+   "name": "Marti Pericay",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<hr> <h2>Articles</h2>  <a href=\"/news/2025-06-02-maplibre-newsletter-may-2025/\">  <h3> MapLibre Newsletter May 2025 </h3> <p> Welcome to the May edition of the MapLibre newsletter! This month's updates range from seamless Cloud Optimized GeoTIFF support in GL JS to fresh releases for Martin Tile Server and native SDKs, and the addition of a new team member. A special thanks to  for renewing their sponsorship for… </p> <p> Jun 2, 2025 </p>  </a>"
+  },
+  "max-ammann": {
+   "name": "Max Ammann",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<p>I’m Max, and I’m a software engineer and aspiring security researcher. I enjoy writing open-source software. I regularly contribute to various open-source projects. I’m also a passionate photographer.</p>\n  <hr> <h2>Articles</h2>  <a href=\"/news/2023-06-07-maplibre-rs-monthly/\">  <h3> maplibre-rs monthly (special issue) </h3> <p> It is finally time for a new maplibre-rs monthly! Or should I say yearly? The last update was 2022 and we already have 2023!\nThe development of maplibre-rs did not come to a total standstill, even though it may look like it did. Actually, we have great news about the project. </p> <p> Jun 7, 2023 </p>  </a><a href=\"/news/2022-12-18-maplibre-rs-monthly/\">  <h3> maplibre-rs monthly </h3> <p> is an upcoming and cross-platform vector map renderer written in Rust. If you want to get in touch with the developers, visit the  chat or join the MapLibre (#maplibre and #maplibre-rs) community within the OpenStreetMap Slack. You can get an invitation .Technically, this is not a \"monthly\" as I… </p> <p> Dec 18, 2022 </p>  </a><a href=\"/news/2022-09-24-maplibre-rs-monthly/\">  <h3> maplibre-rs monthly </h3> <p> is an upcoming and cross-platform vector map renderer written in Rust. If you want to get in touch with the developers, visit the  chat or join the MapLibre (#maplibre and #maplibre-rs) community within the OpenStreetMap Slack. You can get an invitation .It has been an exciting summer - FOSS4G… </p> <p> Sep 24, 2022 </p>  </a><a href=\"/news/2022-08-24-maplibre-rs-paper/\">  <h3> maplibre-rs paper published </h3> <p> is an experimental &amp; portable vector map renderer written in Rust. If you want to get in touch with the developers, visit the  chat or our Slack at .Together with researches from the University of Applied Sciences and Arts (HES-SO/HEIG-VD) in Switzerland, we published the first scientific paper about… </p> <p> Aug 24, 2022 </p>  </a><a href=\"/news/2022-06-26-maplibre-rs-monthly/\">  <h3> maplibre-rs monthly </h3> <p> is an upcoming and cross-platform vector map renderer written in Rust. If you want to get in touch with the developers visit the  chat or join the MapLibre (#maplibre and #maplibre-rs) community within the OpenStreetMap Slack. You can get an invite .This months we had quite a few first-time… </p> <p> Jun 26, 2022 </p>  </a><a href=\"/news/2022-05-23-maplibre-rs-monthly/\">  <h3> maplibre-rs monthly </h3> <p> is an upcoming and cross-platform vector map renderer written in Rust. If you want to get in touch with the developers visit the  chat or join the MapLibre (#maplibre and #maplibre-rs) community within the OpenStreetMap Slack. You can get an invite .If you haven't read the last news then… </p> <p> May 23, 2022 </p>  </a><a href=\"/news/2022-05-06-maplibre-rs-weekly/\">  <h3> maplibre-rs weekly </h3> <p> is an upcoming and cross-platform vector map renderer written in Rust. If you want to get in touch with the developers visit the  chat or our Slack at .About one month ago, the MapLibre organisation started to host the maplibre-rs project (formerly known as mapr). I was happy about… </p> <p> May 6, 2022 </p>  </a>"
+  },
+  "minh-nguyen": {
+   "name": "Minh Nguyễn",
+   "avatar": "/m/img/avatars/avatar_minh.jpg",
+   "position": "Member of the Governing Board",
+   "links": [
+    {
+     "label": "GitHub",
+     "href": "https://github.com/1ec5"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U1UT3J4DA"
+    }
+   ],
+   "html": "<p>I’m Minh Nguyễn, a self-employed developer from San José, California. I’m serving on the MapLibre Governing Board with the goal of helping us deepen our ties to the user community and sustain our impact as the environment for digital maps continues to evolve.</p>\n<h2 id=\"experience\">Experience</h2>\n<p>I’ve been contributing to OpenStreetMap as a volunteer since 2008. I served on the OpenStreetMap U.S. Board of Directors from 2019 to 2023, most of that time as president. Since then, I’ve been co-leading <a href=\"https://wiki.openstreetmap.org/wiki/OpenHistoricalMap\" target=\"_blank\" rel=\"noopener\">OpenHistoricalMap</a> and also facilitating OSM core software development (on contract with the OpenStreetMap Foundation and as a member of the Engineering Working Group). In both roles, I serve as a liaison to the community, consult with them to develop a strategic direction for the project, and create an environment that enables the team to execute on that vision. (In both projects, that vision includes MapLibre.)</p>\n<p>You may have seen my handle come up embarrassingly often when blaming MapLibre’s Git repositories. From 2015 to 2023, I was the tech lead for Mapbox’s iOS map and navigation SDK teams. My responsibilities included designing and building much of the functionality, cross-functional collaboration with engineers working on other platforms and other parts of the stack, and direct developer and customer engagement.</p>\n<p>Since then, I’ve been volunteering to develop <a href=\"https://americanamap.org/\" target=\"_blank\" rel=\"noopener\">OpenStreetMap Americana</a> as the OSMUS reference implementation for integrating MapLibre GL JS with OpenMapTiles and OpenStreetMap data. This led me back to MapLibre, where I have participated in design discussions, contributed new features (particularly related to font management), and created multiple plugins. My contributions will continue regardless of what happens in this election. I realize it can be awkward to be on either side of a maintainer as both a contributor and a board member. I have some experience managing this situation with OHM.</p>\n<h2 id=\"priorities\">Priorities</h2>\n<p>My first priority would be to ensure that the team is looked after, that they have a healthy work environment and the resources they need to serve the community. I’m confident that this will be a collaborative effort among all the board members.</p>\n<p>MapLibre has dual challenges of bringing forward mature codebases and breaking new ground. I would support efforts to take a hard look at where we could redirect resources from underused functionality to areas of more active development. Admittedly I still know more about the inner workings of Objective-C and JNI than about Rust or Vulcan. Consider this a guarantee that I will lean on our team for the subject matter expertise.</p>\n<p>I would support the project’s strides toward improving developer experience. Long-term, that is what will set MapLibre apart from the multitude of other mapping options. Developer experience generates the goodwill we need to attract contributors and make inroads in organizations.</p>\n<h2 id=\"disclosure\">Disclosure</h2>\n<p>My involvement in MapLibre would be on a volunteer basis. This engagement would fall outside the scope of my current contract with the OSMF.</p>\n<p>I hold a small number of heavily diluted options in Mapbox from back when I first joined the company. This gives me effectively no say in Mapbox affairs and has never prevented me from giving back to MapLibre where possible. Nevertheless, I would responsibly recuse myself from decisions that would pose a potential conflict of interest.</p>"
+  },
+  "oliver-wipfli": {
+   "name": "Oliver Wipfli",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<p>I like to fly hot-air balloons and I enjoy online maps, especially with real-time data. He/him.</p>\n  <hr> <h2>Articles</h2>  <a href=\"/news/2024-09-02-maplibre-newsletter-august-2024/\">  <h3> MapLibre Newsletter August 2024 </h3> <p> We are glad to open the August newsletter with a cordial THANK YOU to  for continuing to sponsor MapLibre in 2024! At the end of August, the MapLibre Governing Board election 2024 took place. The following people have been elected: Congratulations to the new and old Members of the… </p> <p> Sep 2, 2024 </p>  </a><a href=\"/news/2024-08-30-governing-board-election-2024/\">  <h3> Governing Board Election 2024 </h3> <p> The MapLibre Governing Board members serve for a one year term and at the end of August we hold the Board election with representatives of the community, the MapLibre Voting Members. Yesterday, on Thursday, Aug 29th, 2024, the election poll closed and the following people were elected to the Board:… </p> <p> Aug 30, 2024 </p>  </a><a href=\"/news/2024-07-31-maplibre-newsletter-july-2024/\">  <h3> MapLibre Newsletter July 2024 </h3> <p> continues to support MapLibre in 2024 - Thank You!The  election will take place on Thursday, August 29th, 2024. The Governing Board consists of 5 members which get elected by the MapLibre Voting Members. The primary role of the Board is to set the long-term strategy of MapLibre, overview MapLibre's… </p> <p> Jul 31, 2024 </p>  </a><a href=\"/news/2024-06-30-maplibre-newsletter-june-2024/\">  <h3> MapLibre Newsletter June 2024 </h3> <p> We would like to open the June newsletter by thanking  for their continued support as a member of the MapLibre Sponsorship Program! In June 2024, we were also happy to welcome  as a new Silver tier sponsor, see . Two minor versions were released:  and . Some… </p> <p> Jun 30, 2024 </p>  </a><a href=\"/news/2024-06-28-mapme-announcement/\">  <h3> Mapme joins the MapLibre Sponsorship Program </h3> <p> Mapme joins the MapLibre Sponsorship Program as a Silver Sponsor. The Silver tier  of USD 10,000 will be used for general maintenance of the MapLibre codebases and project coordination.  is the versatile tool for creating\ninteractive maps with no coding required. MapLibre is a core component of\nMapme's user-friendly platform, </p> <p> Jun 28, 2024 </p>  </a><a href=\"/news/2024-05-31-maplibre-newsletter-may-2024/\">  <h3> MapLibre Newsletter May 2024 </h3> <p> Mierune, our first-ever sponsor, has made a donation again to support MapLibre in 2024 for the third year in a row. Thank you so much ! In a monthly MapLibre meeting several months ago,  presented his research on a new vector tile format and how it might outperform conventional… </p> <p> May 31, 2024 </p>  </a><a href=\"/news/2024-04-30-maplibre-newsletter-april-2024/\">  <h3> MapLibre Newsletter April 2024 </h3> <p> At the end of March, we were happy to announce that Mappedin, a global leader in indoor mapping and spatial data management, joined the MapLibre Sponsorship Program. Let us give a warm welcome to our latest sponsor Mappedin! In addition to the usual monthly meetings for MapLibre GL JS and… </p> <p> Apr 30, 2024 </p>  </a><a href=\"/news/2024-03-25-maplibre-newsletter-march-2024/\">  <h3> MapLibre Newsletter March 2024 </h3> <p> In March 2024, we onboarded  into the MapLibre GitHub organization. MapLibre GL Inspect is a small plugin for MapLibre GL JS that allows you to inspect the contents of vector tiles including the attributes of vector tile features. Special thanks to  who maintained this plugin over the last… </p> <p> Mar 25, 2024 </p>  </a><a href=\"/news/2024-02-29-maplibre-newsletter-february-2024/\">  <h3> MapLibre Newsletter February 2024 </h3> <p> In February 2024, we were happy to  that Microsoft has joined the MapLibre Sponsorship Program. With Amazon, Meta, and Microsoft we now have three companies that have a seat in the MapLibre Advisory Council which meets with members of the MapLibre Governing Board on a quarterly basis. MapLibre's fiscal… </p> <p> Feb 29, 2024 </p>  </a><a href=\"/news/2024-02-20-msft-announcement/\">  <h3> Microsoft joins the MapLibre Sponsorship Program </h3> <p> Microsoft joins the MapLibre Sponsorship Program as a Silver Sponsor. The Silver tier  of USD 80,000 will be used to 20 percent for development of new features and to 80 percent for general maintenance of the MapLibre codebases and project coordination. From the very beginning Microsoft was instrumental in… </p> <p> Feb 20, 2024 </p>  </a><a href=\"/news/2024-01-30-maplibre-newsletter-january-2024/\">  <h3> MapLibre Newsletter January 2024 </h3> <p> A lot of great things happened this January: Maputnik, Metal, new releases of MapLibre Native Node bindings and Martin, and hopefully our last prerelease of MapLibre GL JS v4 all appeared this month. We have published a prerelease for MapLibre GL JS v4, see . Unless there should be some… </p> <p> Jan 30, 2024 </p>  </a><a href=\"/news/2023-12-30-maplibre-newsletter-december-2023/\">  <h3> MapLibre Newsletter December 2023 </h3> <p> MapLibre wishes you all the best for 2024! https://demotiles.maplibre.org 2023 was an interesting year for MapLibre. It was the first time that we had paid maintainers who took care of MapLibre GL JS and MapLibre Native. Harel Mazor and Bart Louwers are the main people who served in this role… </p> <p> Dec 30, 2023 </p>  </a><a href=\"/news/2023-11-30-maplibre-newsletter-november-2023/\">  <h3> MapLibre Newsletter November 2023 </h3> <p> Versions 3.5.2, 3.6.0, 3.6.1 were released, and we started going into the pre-release mode for MapLibre GL JS v4. The most significant breaking change in version 4 will be the replacement of outdated JavaScript callbacks with Promises in several public APIs. You can now start testing the version 4 pre-releases… </p> <p> Nov 30, 2023 </p>  </a><a href=\"/news/2023-11-08-meta-continues-to-support-maplibre/\">  <h3> Meta continues to support MapLibre </h3> <p> Meta continues to support MapLibre and increases its donation from the Silver to the Gold tier in its second year of sponsorship. The Gold tier donation of USD 150,000 will be used to 25 percent for development of new features and to 75 percent for general maintenance of the MapLibre… </p> <p> Nov 8, 2023 </p>  </a><a href=\"/news/2023-10-30-maplibre-newsletter-october-2023/\">  <h3> MapLibre Newsletter October 2023 </h3> <p> Just in time for this newsletter, MapLibre GL JS has gained over . Great that we got so far and thanks to everyone who contributed in the past and made this possible! In the last month, 5 releases of MapLibre GL JS were made. Below you find some highlights, for… </p> <p> Oct 30, 2023 </p>  </a><a href=\"/news/2023-09-18-maplibre-newsletter-september-2023/\">  <h3> MapLibre Newsletter September 2023 </h3> <p> It is already one year now that MapLibre has an elected Governing Board, and as the Board members serve a one-year-term, it was time for new Governing Board Elections. We held the Elections and all existing Board members have been re-elected. Read more . MapLibre was represented at two events… </p> <p> Sep 18, 2023 </p>  </a><a href=\"/news/2023-08-30-results-governing-board-election/\">  <h3> Results of the 2023 MapLibre Governing Board Election </h3> <p> The MapLibre Governing Board Elections are finished - all existing Board members have been reelected. Congratulations to the elected Board members and a big thank you to Jonah Adkins for running for the Board as the only newcomer! Prior to the Governing Board Elections, 50 new Voting Members were nominated… </p> <p> Aug 30, 2023 </p>  </a><a href=\"/news/2023-04-14-maplibre-newsletter-april-2023/\">  <h3> MapLibre Newsletter April 2023 </h3> <p> Komoot joined the MapLibre Sponsorship Program as a Silver Sponsor. Welcome komoot, we are glad to have you in the MapLibre community! Read the We released version 2.0.0 of the Android Navigation library. Big thanks to Robin Boldt and everyone who helped with this! Read the The Metal Project Team… </p> <p> Apr 14, 2023 </p>  </a><a href=\"/news/2023-04-06-komoot-becomes-a-maplibre-silver-sponsor/\">  <h3> Komoot becomes a MapLibre Silver Sponsor </h3> <p> We are happy to announce that komoot has joined the MapLibre Sponsorship Program and supports us as a Silver Sponsor! Komoot is an app that lets you find, plan, and share adventures with its easy route planner. Driven by a love for nature, and powered by the outdoor community’s recommendations, </p> <p> Apr 6, 2023 </p>  </a><a href=\"/news/2023-03-23-metal-project-team-started/\">  <h3> Metal Project Team Started  </h3> <p> The Metal project team has started working! The goal is to deliver a Metal beta release for MapLibre Native by the end of 2023. AWS and Meta are teaming up in this effort because they both recognize the importance of Metal as a modern graphics backend on Apple devices. The… </p> <p> Mar 24, 2023 </p>  </a><a href=\"/news/2023-03-20-maplibre-newsletter-march-2023/\">  <h3> MapLibre Newsletter March 2023 </h3> <p> We invite you to share feedback on what features and improvements in MapLibre GL JS and MapLibre Native would be helpful for you. Tell us what you need and vote for the things which are most important to you following these . The MapLibre Governing Board will take your feedback… </p> <p> Mar 20, 2023 </p>  </a><a href=\"/news/2023-03-13-second-call-for-bounties/\">  <h3> Second Call for Bounties </h3> <p> We are happy to invite you to a second round of voting on Bounty directions. Please let us know which features would be helpful for you and upvote existing suggestions. If you have an idea for a new feature or improvement in the MapLibre rendering engines then share it with… </p> <p> Mar 13, 2023 </p>  </a><a href=\"/news/2023-02-16-maplibre-newsletter-february-2023/\">  <h3> MapLibre Newsletter February 2023 </h3> <p> We have successfully registered the MapLibre trademark in the  and in the . Open Source Collective, our fiscal host, holds the MapLibre trademarks. MapLibre React Native has been published. Thanks Ian, Luke, and Jérôme for contributing this package. Read more . There is an ongoing discussion if a style… </p> <p> Feb 16, 2023 </p>  </a><a href=\"/news/2023-01-23-maplibre-user-group-japan/\">  <h3> MapLibre User Group Japan </h3> <p> If you speak Japanese and you are interested in map rendering, have a look at the newly created MapLibre User Group Japan. Yasunori Kirimoto and Kanahiro Iguchi who are both  are organizing the User Group. The plan is to create online meetups and bring people together who are interested… </p> <p> Jan 23, 2023 </p>  </a><a href=\"/news/2023-01-20-bounty-directions/\">  <h3> Bounty Directions </h3> <p> The MapLibre Bounty Program will support the following cross-project directions: Terrain3D, globe view, documentation, performance, Brahmic/Indic scripts, MapLibre Innovation Lab. We invited the broader community to give feedback and share ideas for cross-project directions in a . As of Jan 18th, 2023, the following directions got the most votes: The… </p> <p> Jan 20, 2023 </p>  </a><a href=\"/news/2023-01-16-announcement-harel/\">  <h3> Harel Mazor starts as Maintainer Web </h3> <p> We are happy to share that we were able to contract Harel Mazor, the long-time lead-maintainer of MapLibre GL JS, for the Maintainer Web role. Please give him a warm welcome! Harel started being involved in the development of GL JS by contributing the  function (Pull Request https://github.com/maplibre/maplibre-gl-js/pull/30) function… </p> <p> Jan 16, 2023 </p>  </a><a href=\"/news/2023-01-16-announcement-ovi/\">  <h3> Ovidiu Voda starts as Maintainer Native </h3> <p> With Ovidiu Voda starting today, we are proud to now have two people working as Maintainers on MapLibre Native. Please give Ovi a warm welcome! Ovi is going to work together with Bart Louwers on Native and he is looking forward to meeting everyone involved in the project. Feel free… </p> <p> Jan 16, 2023 </p>  </a><a href=\"/news/2023-01-12-grab-talk-khmer/\">  <h3> Grab Talk Khmer </h3> <p> Alan Wei Chen from  is giving a talk about how Grab renders text labels in the Khmer language using FreeType and HarfBuzz in the next MapLibre Eastern Call. Feel free to join the presentation! The next MapLibre Eastern Call is on Wednesday, Feb 8th, 2023 from 9 AM to… </p> <p> Jan 12, 2023 </p>  </a><a href=\"/news/2023-01-11-steering-committee-notes/\">  <h3> Steering Committee Notes January </h3> <p> We had our first monthly meeting of 2023. You find the meeting notes . Feel free to join our next monthly meeting on Wednesday, Feb 8th, 2023. The technical steering committee meetings are open to everyone! </p> <p> Jan 11, 2023 </p>  </a><a href=\"/news/2023-01-03-announcement-bart/\">  <h3> Bart Louwers starts as Maintainer Native </h3> <p> Today, Bart Louwers is starting to work with MapLibre in the Maintainer Native role. Let's give him a warm welcome! Bart is excited to meet the people involved in the project and learn more about the codebase and the community behind it. Feel free to reach out to Bart and… </p> <p> Jan 3, 2023 </p>  </a><a href=\"/news/2022-10-16-call-for-bounties/\">  <h3> Call for Bounties💰 </h3> <p> If you have ideas for new features which you would love to see from MapLibre, you can now share your idea\nand tell us that we should allocate Bounties for it. Bounties are pre-defined cash prizes for development tasks. Every donation from the MapLibre Sponsorship Program has a part which is… </p> <p> Dec 16, 2022 </p>  </a><a href=\"/news/2022-12-15-steering-committee-notes/\">  <h3> Steering Committee Notes December </h3> <p> Yesterday, we had a first MapLibre Eastern Call at 9 AM CET, the native technical steering committee meeting at 7 PM CET, and the web technical steering committee meeting at 8 PM CET. All notes are available at . It was great to see so many people from all over… </p> <p> Dec 15, 2022 </p>  </a><a href=\"/news/2022-10-28-metal-announcement/\">  <h3> Metal Announcement </h3> <p> MapLibre Native is planning for modularization and migration to Metal, Apple's graphics framework, for rendering on iOS mobile devices. A design proposal for the modularization of the map rendering architecture can be found at https://github.com/maplibre/maplibre-native/pull/547. This modularization will allow new rendering architectures to be implemented quickly and more easily, and… </p> <p> Oct 28, 2022 </p>  </a><a href=\"/news/2022-10-11-work-on-open-source/\">  <h3> Work on Open-Source </h3> <p> We thank all our sponsors for their generous financial support and assistance in building the MapLibre Organization. We were successful in securing initial funding and would now like to pay people from the community for coordination, maintenance, and development work. Go to , read more about the available roles, and… </p> <p> Oct 11, 2022 </p>  </a><a href=\"/news/2022-09-02-election/\">  <h3> Governing Board Election and Charter Approval </h3> <p> On Thursday, Aug 25th, 2022, the MapLibre Voting Members elected for the first time a Governing Board and they approved the MapLibre Charter. We thank all the candidates and Voting Members for participating in this process! The new Governing Board consists of the following people (in alphabetic order): The new… </p> <p> Sep 2, 2022 </p>  </a><a href=\"/news/2022-08-26-meta-announcement/\">  <h3> Meta becomes a MapLibre Sponsor </h3> <p> We are pleased to announce that Meta now is a sponsor of the MapLibre Organization. Thanks for your generous help and for all the trust you put in us! Meta has been involved in the MapLibre Organization since the very beginning, helped setting up the initial fork, and provided guidance… </p> <p> Aug 26, 2022 </p>  </a><a href=\"/news/2022-08-22-aws-announcement/\">  <h3> AWS becomes a MapLibre Platinum Sponsor </h3> <p> We are pleased to announce the Amazon Web Services (AWS) support for the MapLibre\nOrganization as a Platinum Sponsor. Thanks for your generous support and for all the trust you\nput in us! AWS is an active participant in the MapLibre Organization and community at large. We wanted\nto know why AWS decided… </p> <p> Aug 22, 2022 </p>  </a><a href=\"/news/2022-07-13-steering-committee-notes/\">  <h3> Steering Committee Notes May </h3> <p> Steering committee meeting notes available\n. </p> <p> Jul 13, 2022 </p>  </a><a href=\"/news/2022-06-10-mierune-announcement/\">  <h3> MIERUNE Inc. supports MapLibre with USD 10'000 </h3> <p> Recently,  from Japan decided to support MapLibre financially with a generous donation of USD 10'000, see https://opencollective.com/maplibre. This is the largest amount that MapLibre has received to date. Thank you MIERUNE Inc., we are very proud that you trust MapLibre and support us! To better understand MIERUNE's background and… </p> <p> Jun 10, 2022 </p>  </a><a href=\"/news/2022-06-08-steering-committee-notes/\">  <h3> Steering Committee Notes June </h3> <p> Steering committee meeting notes available\n. </p> <p> Jun 8, 2022 </p>  </a><a href=\"/news/2022-05-20-terrain3d/\">  <h3> Terrain3D </h3> <p> The Terrain3D  of Max Demmelbauer from  was merged into main. Thanks for all the hard work! You can now try out the 3D feature yourself with the pre-release version MapLibre GL JS . Here is a stand-alone Terrain3D example:… </p> <p> May 20, 2022 </p>  </a><a href=\"/news/2022-05-13-maplibre-rs-weekly/\">  <h3> maplibre-rs weekly </h3> <p> is an upcoming and cross-platform vector map renderer written in Rust. If you want to get in touch with the developers visit the  chat or join the MapLibre (#maplibre and #maplibre-rs) community within the OpenStreetMap Slack. You can get an invite .If you haven't read the initial news then… </p> <p> May 13, 2022 </p>  </a><a href=\"/news/2022-05-11-steering-committee-notes/\">  <h3> Steering Committee Notes May </h3> <p> Steering committee meeting notes available\n.\nTerrain3D can be merged now :) Thanks Max and everyone at Toursprung for their contributions! </p> <p> May 11, 2022 </p>  </a><a href=\"/news/2022-04-06-steering-committee-notes/\">  <h3> Steering Committee Notes April </h3> <p> Steering committee meeting notes available\n.\nTerrain 3D might be a matter of days or weeks only until we can merge and make\na pre-release. </p> <p> Apr 6, 2022 </p>  </a><a href=\"/news/2022-03-09-steering-committee-notes/\">  <h3> Steering Committee Notes March </h3> <p> Steering committee meeting notes available . </p> <p> Mar 9, 2022 </p>  </a><a href=\"/news/2022-02-09-steering-committee-notes/\">  <h3> Steering Committee Notes February </h3> <p> Steering committee meeting notes available\n. Terrain\n3D is coming soon. Thanks Max and everyone at \nfor contributing this\nnew feature! </p> <p> Feb 9, 2022 </p>  </a><a href=\"/news/2021-11-10-steering-committee-notes/\">  <h3> Steering Committee Notes November </h3> <p> Steering committee meeting notes available . </p> <p> Nov 10, 2021 </p>  </a><a href=\"/news/2021-10-13-steering-committee-notes/\">  <h3> Steering Committee Notes October </h3> <p> Steering committee meeting notes available . </p> <p> Oct 13, 2021 </p>  </a>"
+  },
+  "patrick-wolowicz": {
+   "name": "Patrick Wolowicz",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<hr> <h2>Articles</h2>  <a href=\"/news/2024-07-31-maplibre-newsletter-july-2024/\">  <h3> MapLibre Newsletter July 2024 </h3> <p> continues to support MapLibre in 2024 - Thank You!The  election will take place on Thursday, August 29th, 2024. The Governing Board consists of 5 members which get elected by the MapLibre Voting Members. The primary role of the Board is to set the long-term strategy of MapLibre, overview MapLibre's… </p> <p> Jul 31, 2024 </p>  </a>"
+  },
+  "petr-pridal": {
+   "name": "Petr Pridal",
+   "avatar": "https://avatars.githubusercontent.com/u/59284?v=4",
+   "position": "Co-founder of MapLibre",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/klokan/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/klokan"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/UQJSSE2PP"
+    },
+    {
+     "label": "X",
+     "href": "https://twitter.com/petrpridal"
+    }
+   ],
+   "html": "<p>My name is Petr Pridal, known as Klokan. I am co-founder of MapLibre, founder of OpenMapTiles, EPSG.io, author of GDAL2Tiles, architect of OldMapsOnline.org, contributor to open-source cartography on multiple fronts and projects, entrepreneur and CEO of MapTiler.com.</p>\n<p>I am keen to offer my services to the MapLibre project and community again - as self-nominee for the governing board in 2025, because I strongly believe in the viability of open-source components for developers.</p>\n<p>In the upcoming year, I want to help to push forward:</p>\n<ul>\n<li>\n<p><a href=\"https://labs.maptiler.com/showcase/globe/\" target=\"_blank\" rel=\"noopener\">MapLibre Globe visualization</a> as production ready functionality for everyone (huge thanks @windycom @kubapelc already!)\n<a href=\"https://labs.maptiler.com/showcase/globe/\" target=\"_blank\" rel=\"noopener\"><img src=\"https://github.com/user-attachments/assets/896961e5-a3fe-4a06-8e85-b3a981450c49\" alt=\"maplibre-globe\" loading=\"lazy\"></a></p>\n</li>\n<li>\n<p>Kick-off new <a href=\"https://en.wikipedia.org/wiki/WebGPU\" target=\"_blank\" rel=\"noopener\">WebGPU</a> renderer in TypeScript - to benefit from GPU accelerated processing of label collisions, data parsing &amp; handling, transformations, improved font rendering, well-structured web workers, and prepare the map library for the integration of accelerated AI inference in the future. Let’s gain more computational boost on modern hardware, which is closer to Vulkan and Metal instead of decades old OpenGL - while working on web-first code, but keep in sync with mobile and backend platforms</p>\n</li>\n<li>\n<p>Ensure amazing benefits of growing <a href=\"https://github.com/maplibre/maplibre-tile-spec\" target=\"_blank\" rel=\"noopener\">MLT - MapLibre Tile format</a> becomes reality in production, but does not slow down stable GL JS - with the biggest optimizations to be made in the new WebGPU renderer</p>\n</li>\n<li>\n<p>Support further <a href=\"https://labs.maptiler.com/sdk-benchmarks/\" target=\"_blank\" rel=\"noopener\">performance boosts</a> for MapLibre to build the fastest rendering map library out there</p>\n</li>\n</ul>\n<p>Please vote for me, so I can continue to contribute with improvement of processes and governance of the project - while helping to shape the future with strategical insights from industry and with my executive experience.</p>\n<p>I have a degree in Computer Science, I have been coding myself for years, I also have extensive practical experience in management as well as education in board governance from IMD in Switzerland.</p>\n<p>In the past, I was fighting on the board of MapLibre for:</p>\n<ul>\n<li>clear processes - hiring + documented roles &amp; responsibilities (see subpages at <a href=\"https://github.com/maplibre/maplibre/wiki\" target=\"_blank\" rel=\"noopener\">wiki</a>)</li>\n<li>measurable goals aligned to <a href=\"https://drive.google.com/file/d/1F5abpGx8VlVse4SHGwxgRRY1wQ29i-0_/view\" target=\"_blank\" rel=\"noopener\">the project strategy</a></li>\n<li>transparent accounting (have a look yourself at <a href=\"https://opencollective.com/maplibre#category-BUDGET\" target=\"_blank\" rel=\"noopener\">https://opencollective.com/maplibre#category-BUDGET</a>)</li>\n<li>clear <a href=\"https://maplibre.org/sponsors/Slide-Deck-MapLibre-Sponsorship-Program.pdf\" target=\"_blank\" rel=\"noopener\">sponsorship offer</a> leading to raising money, allowing employment of maintainers in this open-source project</li>\n<li>trademarks - I donated the MapLibre EU trademark to the organization</li>\n<li>focus on becoming “the best rendering library” out there with innovation and clear roadmap</li>\n</ul>\n<p>In previous years me and my team helped with setting up of this project, branding and identity of the project, we contributed in code on the initial version of Native, pushed initial announcements and assisted on many other fronts.</p>\n<p>Let’s bring the MapLibre project to the next level - together :-)</p>"
+  },
+  "ramya-ragupathy": {
+   "name": "Ramya Ragupathy",
+   "avatar": "https://avatars.githubusercontent.com/u/12103383?v=4",
+   "position": "Head of Product & Operations",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/ramyaragupathy/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/ramyaragupathy"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U4KS5B4FR"
+    }
+   ],
+   "html": ""
+  },
+  "robin-boldt": {
+   "name": "Robin Boldt",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<p>Hi, my name is Robin. I am the founder of <a href=\"https://kurviger.de/\" target=\"_blank\" rel=\"noopener\">Kurviger</a> a motorcycle route planning and navigation app. I am passionate about maps, motorcycling, and open source. At MapLibre I help with maintaining the <a href=\"https://github.com/maplibre/maplibre-navigation-android\" target=\"_blank\" rel=\"noopener\">Android navigation library</a>.</p>\n  <hr> <h2>Articles</h2>  <a href=\"/news/2024-12-01-maplibre-newsletter-november-2024/\">  <h3> MapLibre Newsletter November 2024 </h3> <p> November month has seen a lot of updates from across different projects in Maplibre ecosystem. From multiple pre-releases for MapLibre GL JS and to groundbreaking updates in Maplibre Native, there's a lot to explore. In addition, a recent survey shed light on user feedback for flutter Maplibre GL. Don't forget… </p> <p> Dec 1, 2024 </p>  </a><a href=\"/news/2024-04-30-maplibre-newsletter-april-2024/\">  <h3> MapLibre Newsletter April 2024 </h3> <p> At the end of March, we were happy to announce that Mappedin, a global leader in indoor mapping and spatial data management, joined the MapLibre Sponsorship Program. Let us give a warm welcome to our latest sponsor Mappedin! In addition to the usual monthly meetings for MapLibre GL JS and… </p> <p> Apr 30, 2024 </p>  </a><a href=\"/news/2023-03-27-android-navigation-version-2/\">  <h3> MapLibre Navigation Android V2.0.0 Released </h3> <p> We just released version 2.0.0 of . The update comes with the latest version of MapLibre Native (10.0.2) and includes a navigation UI by default. MapLibre Navigation Android is an open source navigation library which allows everyone to build a customized navigation experience on Android.\nYou can easily integrate a lot… </p> <p> Mar 27, 2023 </p>  </a>"
+  },
+  "sargun-vohra": {
+   "name": "Sargun Vohra",
+   "avatar": "https://avatars.githubusercontent.com/u/1320357?v=4",
+   "position": "Member of the Governing Board",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/sargunv/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/sargunv"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U07VACBTZBJ"
+    }
+   ],
+   "html": "<p>I’m Sargun Vohra and I’d happy to be serving on the governing board.</p>\n<p>First, the disclosures: my employer is <a href=\"https://github.com/headway\" target=\"_blank\" rel=\"noopener\">@headway</a> but Headway has nothing to do with my work on MapLibre; I contribute in my spare time. I have never been paid for work on MapLibre, though there is a small portion of a StreetComplete grant allocated to some work I’m doing.</p>\n<p>My involvement with MapLibre has largely been as a contributor and maintainer of hosted projects; I started in 2024 with <a href=\"https://github.com/maplibre/maplibre-compose\" target=\"_blank\" rel=\"noopener\">MapLibre Compose</a>, which was onboarded onto the organization in 2025, and then this year I built <a href=\"https://github.com/maplibre/maplibre-native-ffi\" target=\"_blank\" rel=\"noopener\">MapLibre Native FFI</a>, an experimental C API and suite of language bindings intended to make development of MapLibre Native SDKs and integrations easier. I’ve also started contributing to the native core, recently <a href=\"https://github.com/maplibre/maplibre-native/pull/4315\" target=\"_blank\" rel=\"noopener\">porting the core to OpenHarmony and HarmonyOS</a>, and I’m co-maintainer of <a href=\"https://github.com/maplibre/spatial-k/\" target=\"_blank\" rel=\"noopener\">Spatial-K</a> after it was onboarded to the org.</p>\n<p>My vision for MapLibre boils down to:</p>\n<ol>\n<li>Broaden MapLibre’s reach. We have popular SDKs today for Android, iOS, and the web; we should make it easy for developers on every device with a GPU to integrate a MapLibre map into their application.</li>\n<li>Strengthen the SDK ecosystem. We should invest in a shared foundation and an ecosystem of SDKs so that MapLibre is the easiest and best map to integrate into any app or UI framework.</li>\n<li>Expand where the MapLibre community lives. Today, issues, pull requests, and discussions happen on GitHub. We should establish a presence on a community-run software forge, because an open source community should not be inseparable from one commercial hosting provider.</li>\n</ol>"
+  },
+  "stefan-karschti": {
+   "name": "Stefan Karschti",
+   "avatar": "https://avatars.githubusercontent.com/u/4198736?v=4",
+   "position": "Member of the Governing Board",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/stefankarschti/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/stefankarschti"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U04VBDLADR6"
+    }
+   ],
+   "html": "<p>I am Stefan Karschti and I’m honored to be serving on the MapLibre Board.</p>\n<p>My background is technical, and worked in mapping for over a decade, starting at <strong>Skobbler</strong> where I co-architected core native components, the rendering engine, and an efficient vector tile format that powered rendering, routing, search, and guidance. I also have extensive experience in OSM map processing.\nAfter Skobbler’s acquisition by <strong>Telenav</strong>, I focused on automotive navigation and map making, bringing OSM-based maps to embedded in-car systems.\nCurrently I’m contracting for Grab, where I’ve supported the adoption of MapLibre and future adoption of MLT.</p>\n<p>In <strong>MapLibre Native</strong>, I have contributed:</p>\n<ul>\n<li><strong>Renderer rearchitecture</strong> and <strong>Metal backend</strong> – implementation work as part of the <strong>Amazon-sponsored team</strong>, enabling native Metal rendering on Apple devices and improving performance.</li>\n<li><strong>Font rendering</strong> – integrated Grab’s font rendering improvements and implemented font fallback (<code>font-faces</code>) support in styles.</li>\n<li>Various cross-platform fixes and code reviews.</li>\n</ul>\n<p><strong>Vision:</strong></p>\n<ul>\n<li>Modularity and maintainability through the Plugin API implementation: minimal Core + plugins architecture that would turn layer types, style parser, tile loaders (and more) into dynamically loadable plugins.</li>\n<li>Expand platform reach and strive to achieve GL JS to Native feature parity. Help drive Globe, terrain PoC implementations in Native as plugins.</li>\n<li>Improve performance and reduce resource consumption to support a wider range of devices, including lower-end mobile phones.</li>\n<li>Drive greater MapLibre adoption across industries and applications, including automotive and offline use cases.</li>\n</ul>\n<p><strong>Disclosure:</strong> Self-employed, contracting for Grab. MapLibre work has been volunteer-based except for Amazon- and Grab-sponsored contributions.</p>"
+  },
+  "stephanie-may": {
+   "name": "Stephanie May",
+   "avatar": "/m/img/avatars/avatar_stephanie.jpg",
+   "position": "Former Governing Board Member",
+   "links": [
+    {
+     "label": "Website",
+     "href": "https://mizmay.com/"
+    },
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/mizmay/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/mizmay"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/U501RP747"
+    }
+   ],
+   "html": "<p>My name is Stephanie May 👋. I’m a cartographer with a background building vector tile maps for tech companies. I’d be delighted to serve on the MapLibre board.</p>\n<p>My involvement with Maplibre, for instance in my previous role as Director of Geospatial at Stamen, has primarily been from the background or sidelines, both managerially and technically. For instance, in building the case for investing in Maplibre Native and Metal adoption while also initiating the efforts at Stamen to formalize cartographic workflows, rebuild the iconic Stamen map tiles as vector styles on top of OpenMapTiles and host them with Stadia, and open source tools like <a href=\"https://github.com/stamen/maperture\" target=\"_blank\" rel=\"noopener\">Maperture</a>, <a href=\"https://github.com/stamen/map-gl-style-build\" target=\"_blank\" rel=\"noopener\">Map GL Style Build</a>, <a href=\"https://github.com/stamen/figmasset\" target=\"_blank\" rel=\"noopener\">Figmasset</a>, <a href=\"https://github.com/stamen/map-asset-route-simulator\" target=\"_blank\" rel=\"noopener\">Route Simulator</a>, and many smaller scripts and utilities. 🗺️ 🤓</p>\n<p>I understand how to scale and build, scale and manage map tile and render asset pipelines alongside front end SDKs, APIs, mobile and web apps many times over. I have also given a tremendous amount of thought to maps as HCI (human computer interaction) and GIS as information systems design, and am currently seeking a PhD program where I can study these aspects more formally, with the goal of breaking free of some of the less imaginative tropes that have limited applications and utility in mapping spaces these past 30 years.</p>\n<p>My vision for the Maplibre community is to above all support the maintainers, developers and sustaining funders who have made this impossible dream a reality 👏😸. On the governing board, I will listen and ask a lot of questions, as this has been a passion project for so many, but it’s also easy for projects like this to become unwieldy.</p>\n<p>A couple of things I would advocate for:</p>\n<ul>\n<li>Reorganized tutorials and documentation (beyond the specs)</li>\n<li>More long-term strategic thinking and positioning to inform future development</li>\n</ul>"
+  },
+  "tyler-austin": {
+   "name": "Tyler Austin",
+   "avatar": "",
+   "position": "",
+   "links": [],
+   "html": "<hr> <h2>Articles</h2>  <a href=\"/news/2023-01-03-aws-maplibre-plugins/\">  <h3> Developing Plugins for MapLibre Interoperability </h3> <p> Considering that MapLibre is an open-source fork of the Mapbox rendering library, many of the Mapbox plugins can be used in conjunction with MapLibre without any issue in JavaScript. However, since MapLibre is a TypeScript library in the same spirit, if you wish to use some of the popular Mapbox… </p> <p> Jan 4, 2023 </p>  </a>"
+  },
+  "yuri-astrakhan": {
+   "name": "Yuri Astrakhan",
+   "avatar": "https://avatars.githubusercontent.com/u/1641515?v=4",
+   "position": "Co-founder of MapLibre and Member of the Governing Board",
+   "links": [
+    {
+     "label": "LinkedIn",
+     "href": "https://www.linkedin.com/in/yurik/"
+    },
+    {
+     "label": "GitHub",
+     "href": "https://github.com/nyurik"
+    },
+    {
+     "label": "Slack",
+     "href": "https://osmus.slack.com/team/UD83BMK5W"
+    },
+    {
+     "label": "X",
+     "href": "https://twitter.com/nyuriks"
+    }
+   ],
+   "html": "<p>Dear MapLibre community,</p>\n<p>As a passionate advocate for open-source mapping software, I’m committed to driving MapLibre’s mission forward.</p>\n\n<ul>\n<li>After the license change, I proposed community to get together under <code>MapLibre</code> name, co-founded our organization, set up OpenCollective and its finances, did the initial re-branding and CI automation of the code</li>\n<li>Promote MapLibre at 5+ conferences, conducting workshops and lectures</li>\n<li>Grew MapLibre’s Martin project to become the fastest tile server in the world, and gathering over 9 <strong>new</strong> contributors in the last release cycle alone.</li>\n<li>Continue to lead the new tile format efforts (MLT)</li>\n<li>Built Rust integration for MapLibre native</li>\n<li>Numerous engagements with the community at conferences</li>\n<li>Attend almost all zoom calls to keep up to date on all MapLibre developments and help coordinate all new developments</li>\n</ul>\n<h2 id=\"financial-disclosure\">Financial Disclosure</h2>\n<ul>\n<li>From the time of inception, MapLibre has always been my volunteer project, without any financial benefits</li>\n<li>I do not accept any financial compensation from MapLibre apart from the conference travel reimbursements</li>\n<li>I successfully advocated for MapLibre adaption at Rivian and Volkswagen Group Technologies, my current employer</li>\n</ul>\n<h2 id=\"a-little-more-about-me\">A little more about me</h2>\n<ul>\n<li>Volunteer Wikipedia core developer since 2005, implemented API and bot frameworks. Later worked for the foundation building Maps and data viz.</li>\n<li>Built Sophox OSM Sparql index and other OSM tools and libraries</li>\n<li>Contribute heavily to the Rust ecosystem, including the compiler/libraries</li>\n<li>Former principal engineer at Elastic (ElasticSearch), now working at Rivian (EV cars need good maps!)</li>\n</ul>"
+  }
+ }
+}

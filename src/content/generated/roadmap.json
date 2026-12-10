@@ -1,0 +1,880 @@
+{
+ "intro": "Pick a project to explore its roadmap. Each page breaks down initiatives by status so you can see what is underway, under consideration, or already released.",
+ "projects": [
+  {
+   "slug": "general",
+   "name": "General",
+   "summary": "Cross-project efforts and organizational initiatives.",
+   "counts": {
+    "In Progress": 0,
+    "Partially Funded": 0,
+    "Under Consideration": 0,
+    "Released": 2
+   },
+   "title": "General Roadmap",
+   "intro": "Organizational initiatives.",
+   "sections": [
+    {
+     "status": "Released",
+     "items": [
+      {
+       "slug": "project-website",
+       "title": "Project Website",
+       "image": "/m/_astro/image.C4fJihu0_PifXa.webp"
+      },
+      {
+       "slug": "community-governance",
+       "title": "Community & Governance",
+       "image": "/m/_astro/image.DgrssCWn_gmXQm.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "maplibre-native",
+   "name": "MapLibre Native",
+   "summary": "Roadmap for the native SDKs.",
+   "counts": {
+    "In Progress": 3,
+    "Partially Funded": 2,
+    "Under Consideration": 1,
+    "Released": 10
+   },
+   "title": "MapLibre Native Roadmap",
+   "intro": "Roadmap items for the native SDKs.",
+   "sections": [
+    {
+     "status": "In Progress",
+     "items": [
+      {
+       "slug": "low-memory-hardening",
+       "title": "Low-memory Hardening",
+       "image": "/m/_astro/image.Cok44Nc__ZOwhbl.webp"
+      },
+      {
+       "slug": "plugin-api",
+       "title": "Plugin API",
+       "image": "/m/_astro/image.DjcG9dVn_1p7aUQ.webp"
+      },
+      {
+       "slug": "polygon-corner-radius",
+       "title": "Rounded Edges",
+       "image": "/m/_astro/image.Bdj1kKil_28bPo4.webp"
+      }
+     ]
+    },
+    {
+     "status": "Partially Funded",
+     "items": [
+      {
+       "slug": "globe-view",
+       "title": "Globe View",
+       "image": "/m/_astro/image.TQIt6wFP_23U0AS.webp"
+      },
+      {
+       "slug": "terrain3d",
+       "title": "Terrain3D",
+       "image": "/m/_astro/image.D-0ivxV3_1OfTxb.webp"
+      }
+     ]
+    },
+    {
+     "status": "Under Consideration",
+     "items": [
+      {
+       "slug": "non-mercator-projection",
+       "title": "Non-Mercator Projection",
+       "image": "/m/_astro/image.DQvzlaIT_ZRCmNb.webp"
+      }
+     ]
+    },
+    {
+     "status": "Released",
+     "items": [
+      {
+       "slug": "webgpu",
+       "title": "WebGPU Renderer",
+       "image": "/m/_astro/webgpu-plus.C1IuIxTk_Z2t4vwK.webp"
+      },
+      {
+       "slug": "long-running-test",
+       "title": "Long Running Test",
+       "image": "/m/_astro/desert-bus.B1Zpqu2K_2mtXrq.webp"
+      },
+      {
+       "slug": "writing-systems",
+       "title": "Writing Systems",
+       "image": "/m/_astro/image.Ae2q9ZBv_1RRxzH.webp"
+      },
+      {
+       "slug": "lod",
+       "title": "LOD Controls",
+       "image": "/m/_astro/lod.SN6W-cyr_ncC86.webp"
+      },
+      {
+       "slug": "dynamic-texture-atlas",
+       "title": "Dynamic Texture Atlas",
+       "image": "/m/_astro/dynamic-texture-atlas.BH1fQ6q6_1ORLUg.webp"
+      },
+      {
+       "slug": "action-journal",
+       "title": "Action Journal",
+       "image": "/m/_astro/action-journal.BbTkUL0D_1mhtGw.webp"
+      },
+      {
+       "slug": "vulkan",
+       "title": "Vulkan",
+       "image": "/m/_astro/image.SwBWsISh_1QNvn.webp"
+      },
+      {
+       "slug": "metal",
+       "title": "Metal",
+       "image": "/m/_astro/image.pJwVrFY1_2jGiTT.webp"
+      },
+      {
+       "slug": "ios-android-release",
+       "title": "iOS and Android SDK Release",
+       "image": "/m/_astro/image.CuI0ySCD_1d7eX8.webp"
+      },
+      {
+       "slug": "mlt-integration",
+       "title": "MLT Integration",
+       "image": "/m/_astro/image.B8NpcP3p_ZndjKd.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "maplibre-gl-js",
+   "name": "MapLibre GL JS",
+   "summary": "Progress and ideas for the web SDK.",
+   "counts": {
+    "In Progress": 1,
+    "Partially Funded": 0,
+    "Under Consideration": 4,
+    "Released": 4
+   },
+   "title": "MapLibre GL JS Roadmap",
+   "intro": "Roadmap items for the web SDKs.",
+   "sections": [
+    {
+     "status": "In Progress",
+     "items": [
+      {
+       "slug": "graphics-modernization",
+       "title": "Graphics Modernization",
+       "image": "/m/_astro/graphics-modernization.uH-kN24Y_oE6Qw.webp"
+      }
+     ]
+    },
+    {
+     "status": "Under Consideration",
+     "items": [
+      {
+       "slug": "blending-modes",
+       "title": "Blending Modes",
+       "image": "/m/_astro/image.9_8dTmFA_EHSOd.webp"
+      },
+      {
+       "slug": "non-mercator-projection",
+       "title": "Non-Mercator Projection",
+       "image": "/m/_astro/image.DQvzlaIT_ZRCmNb.webp"
+      },
+      {
+       "slug": "svg-symbol-source",
+       "title": "SVG Symbol Source",
+       "image": "/m/_astro/image.DLHA13Dg_Z13Kbnw.webp"
+      },
+      {
+       "slug": "writing-systems",
+       "title": "Writing Systems",
+       "image": "/m/_astro/image.Ae2q9ZBv_1RRxzH.webp"
+      }
+     ]
+    },
+    {
+     "status": "Released",
+     "items": [
+      {
+       "slug": "globe-view",
+       "title": "Globe View",
+       "image": "/m/_astro/image.TQIt6wFP_23U0AS.webp"
+      },
+      {
+       "slug": "terrain3d",
+       "title": "Terrain3D",
+       "image": "/m/_astro/image.D-0ivxV3_1OfTxb.webp"
+      },
+      {
+       "slug": "typescript",
+       "title": "TypeScript",
+       "image": "/m/_astro/image.CfgJXYTN_Z1kyzMw.webp"
+      },
+      {
+       "slug": "js-docs",
+       "title": "JS Documentation Website",
+       "image": "/m/_astro/image.C10E09vc_mMRz5.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "maplibre-tile-format",
+   "name": "MapLibre Tile Format",
+   "summary": "Evolution of the MapLibre Tiles specification and tooling.",
+   "counts": {
+    "In Progress": 2,
+    "Partially Funded": 0,
+    "Under Consideration": 1,
+    "Released": 1
+   },
+   "title": "MapLibre Tile Format Roadmap",
+   "intro": "Work on the MapLibre Tiles specification and tooling.",
+   "sections": [
+    {
+     "status": "In Progress",
+     "items": [
+      {
+       "slug": "rust-codec",
+       "title": "Rust codec",
+       "image": "/m/_astro/image.Bv34mu1F_Z1cWyXm.svg"
+      },
+      {
+       "slug": "tooling",
+       "title": "Tooling & developer experience",
+       "image": "/m/_astro/image.g-9l-wT7_Z1cWyXm.svg"
+      }
+     ]
+    },
+    {
+     "status": "Under Consideration",
+     "items": [
+      {
+       "slug": "format-evolution",
+       "title": "MLT format evolution",
+       "image": "/m/_astro/image.T9nLdr7f_Z1cWyXm.svg"
+      }
+     ]
+    },
+    {
+     "status": "Released",
+     "items": [
+      {
+       "slug": "mlt-1-0",
+       "title": "MapLibre Tile 1.0",
+       "image": "/m/_astro/image.CY0v-s9Z_Z1cWyXm.svg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "martin-tile-server",
+   "name": "Martin Tile Server",
+   "summary": "Planned work for the Martin tile server.",
+   "counts": {
+    "In Progress": 6,
+    "Partially Funded": 0,
+    "Under Consideration": 6,
+    "Released": 9
+   },
+   "title": "Martin Tile Server Roadmap",
+   "intro": "Tile server roadmap items.",
+   "sections": [
+    {
+     "status": "In Progress",
+     "items": [
+      {
+       "slug": "data-cog",
+       "title": "COG Support",
+       "image": "/m/_astro/image.BYbc5XBm_Z1cWyXm.svg"
+      },
+      {
+       "slug": "data-duckdb",
+       "title": "DuckDB Support",
+       "image": "/m/_astro/image.CVn5wYc3_Z1cWyXm.svg"
+      },
+      {
+       "slug": "data-elevation",
+       "title": "Elevation & Contour Tiles",
+       "image": "/m/_astro/image.CILSdKlx_Z1cWyXm.svg"
+      },
+      {
+       "slug": "data-geoparquet",
+       "title": "GeoParquet Support",
+       "image": "/m/_astro/image.DtcG8o-i_Z1cWyXm.svg"
+      },
+      {
+       "slug": "observability",
+       "title": "Monitoring & Observability",
+       "image": "/m/_astro/image.D5ISGBVT_Z1cWyXm.svg"
+      },
+      {
+       "slug": "style-rendering",
+       "title": "Style Rendering",
+       "image": "/m/_astro/image.D2Q2W7Vt_Z1cWyXm.svg"
+      }
+     ]
+    },
+    {
+     "status": "Under Consideration",
+     "items": [
+      {
+       "slug": "brand-design",
+       "title": "Brand & Logo Refresh",
+       "image": "/m/_astro/image.CvoPJqb6_Z1cWyXm.svg"
+      },
+      {
+       "slug": "caching-headers",
+       "title": "HTTP Cache-Control Headers",
+       "image": "/m/_astro/image.i2mDrEM8_Z1cWyXm.svg"
+      },
+      {
+       "slug": "crs",
+       "title": "Alternate Coordinate Reference Systems",
+       "image": "/m/_astro/image.W83Q0HdQ_Z1cWyXm.svg"
+      },
+      {
+       "slug": "ogc-stac-compliance",
+       "title": "OGC API Tiles & STAC Compliance",
+       "image": "/m/_astro/image.DXjStHWm_Z1cWyXm.svg"
+      },
+      {
+       "slug": "style-editor",
+       "title": "Embedded Style Editor",
+       "image": "/m/_astro/image.WyXT3GOI_Z1cWyXm.svg"
+      },
+      {
+       "slug": "style-optimistation",
+       "title": "Advanced Style-Data Cooptimization",
+       "image": "/m/_astro/image.D0WWCM3y_Z1cWyXm.svg"
+      }
+     ]
+    },
+    {
+     "status": "Released",
+     "items": [
+      {
+       "slug": "data-geojson",
+       "title": "GeoJSON Support",
+       "image": "/m/_astro/image.mmmcYsnB_Z1cWyXm.svg"
+      },
+      {
+       "slug": "reloading",
+       "title": "Hot Reloading (Watch Mode)",
+       "image": "/m/_astro/image.c277dRVX_Z1cWyXm.svg"
+      },
+      {
+       "slug": "martin-core-library",
+       "title": "Martin Core Library",
+       "image": "/m/_astro/image.DdezfDbL_Z1cWyXm.svg"
+      },
+      {
+       "slug": "frontend",
+       "title": "Frontend UI",
+       "image": "/m/_astro/image.R-8QfTlB_nbF63.webp"
+      },
+      {
+       "slug": "style-serving",
+       "title": "Style Serving",
+       "image": "/m/_astro/image.B_rqrMLh_Z1cWyXm.svg"
+      },
+      {
+       "slug": "martin-cp",
+       "title": "martin-cp Bulk Tile Generation",
+       "image": "/m/_astro/image.BRhwRdWB_Z1cWyXm.svg"
+      },
+      {
+       "slug": "data-pmtiles",
+       "title": "PMTiles Support",
+       "image": "/m/_astro/image.DRo-VB8a_Z1cWyXm.svg"
+      },
+      {
+       "slug": "data-postgis",
+       "title": "PostgreSQL/PostGIS Integration",
+       "image": "/m/_astro/image.D20Si11a_Z1cWyXm.svg"
+      },
+      {
+       "slug": "data-mbtiles",
+       "title": "MBTiles Support",
+       "image": "/m/_astro/image.CRyhU1Kk_Z1cWyXm.svg"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "items": {
+  "general/project-website": {
+   "status": "Released",
+   "project": "general",
+   "slug": "project-website",
+   "title": "Project Website",
+   "image": "/m/_astro/image.C4fJihu0_PifXa.webp",
+   "released": "June 2021",
+   "html": "<p>Launch first version of <a href=\"/\">https://maplibre.org</a></p>\n<p>GitHub repository: <a href=\"https://github.com/maplibre/maplibre.github.io\" target=\"_blank\" rel=\"noopener\">https://github.com/maplibre/maplibre.github.io</a></p>"
+  },
+  "general/community-governance": {
+   "status": "Released",
+   "project": "general",
+   "slug": "community-governance",
+   "title": "Community & Governance",
+   "image": "/m/_astro/image.DgrssCWn_gmXQm.webp",
+   "released": "January 2021",
+   "html": "<p>Kick-off the community &amp; setup governance for the project</p>\n<p><a href=\"https://www.maptiler.com/news/2021/01/mapbox-gl-open-source-fork/\" target=\"_blank\" rel=\"noopener\">https://www.maptiler.com/news/2021/01/mapbox-gl-open-source-fork/</a></p>"
+  },
+  "maplibre-native/low-memory-hardening": {
+   "status": "In Progress",
+   "project": "maplibre-native",
+   "slug": "low-memory-hardening",
+   "title": "Low-memory Hardening",
+   "image": "/m/_astro/image.Cok44Nc__ZOwhbl.webp",
+   "released": "",
+   "html": "<p>We are working on hardening MapLibre Native under low-memory conditions (both RAM and GPU memory). You can think of:</p>\n<ul>\n<li>Malloc hardening: pre-allocate a large buffer of memory. Use this buffer when memory is requested. This way we can detect when we are almost running out of memory and take action before we actually run out.</li>\n<li>Fall back to a simpler style when running low on graphical memory.</li>\n</ul>  <h5>Get Involved</h5>   <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-native/plugin-api": {
+   "status": "In Progress",
+   "project": "maplibre-native",
+   "slug": "plugin-api",
+   "title": "Plugin API",
+   "image": "/m/_astro/image.DjcG9dVn_1p7aUQ.webp",
+   "released": "",
+   "html": "<p>We are experimenting with various ways to add plugins for extending MapLibre Native.</p>\n<p><a href=\"https://maplibre.org/maplibre-native/ios/latest/documentation/maplibre-native-for-ios/pluginlayers\" target=\"_blank\" rel=\"noopener\">Plugin Layers</a> allow custom rendering to intergrate with custom style layers (as of October 2025, only available for iOS).</p>\n<p>Meta developed a cross-platform plugin API that allows extending MapLibre Native with plugins written in C++. See the <a href=\"https://github.com/maplibre/maplibre-native/pull/3999\" target=\"_blank\" rel=\"noopener\">pull request</a> from Meta.</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-native/discussions/4321\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-native/polygon-corner-radius": {
+   "status": "In Progress",
+   "project": "maplibre-native",
+   "slug": "polygon-corner-radius",
+   "title": "Rounded Edges",
+   "image": "/m/_astro/image.Bdj1kKil_28bPo4.webp",
+   "released": "",
+   "html": "<p>In January 2026 we started working on allowing styling polygons with rounded edges as well as intersections of roads. The attatched QGIS screenshot gives an impression.</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-style-spec/issues/1047\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "maplibre-native/globe-view": {
+   "status": "Partially Funded",
+   "project": "maplibre-native",
+   "slug": "globe-view",
+   "title": "Globe View",
+   "image": "/m/_astro/image.TQIt6wFP_23U0AS.webp",
+   "released": "",
+   "html": "<p>Goals:</p>\n<ul>\n<li>Zoom out via Adaptive Composite Map Projection</li>\n<li>Ability to show and interact with Globe (or alternative view on earth) when map is zoomed out - while reusing and loading the same Mercator vector tile and raster data - client side reprojection of the data - using Adaptive Composite Map Projection - where deeply zoomed you are in Mercator - but from certain zoom level up there is transition to another projection.</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-native/issues/3161\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-native/terrain3d": {
+   "status": "Partially Funded",
+   "project": "maplibre-native",
+   "slug": "terrain3d",
+   "title": "Terrain3D",
+   "image": "/m/_astro/image.D-0ivxV3_1OfTxb.webp",
+   "released": "",
+   "html": "<p>Visualization of the elevation from DEM (RGBA tiles) including drawing the tracks, labels and points.</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-native/issues/252\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-native/non-mercator-projection": {
+   "status": "Under Consideration",
+   "project": "maplibre-native",
+   "slug": "non-mercator-projection",
+   "title": "Non-Mercator Projection",
+   "image": "/m/_astro/image.DQvzlaIT_ZRCmNb.webp",
+   "released": "",
+   "html": "<p>Goals:</p>\n<ul>\n<li>Initialize an entire view of the map in a non-Mercator projection</li>\n<li>Load and display vector tiles produced in custom coordinate systems</li>\n<li>Specify EPSG coordinate system and tile matrix set</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre/discussions/163\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-native/webgpu": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "webgpu",
+   "title": "WebGPU Renderer",
+   "image": "/m/_astro/webgpu-plus.C1IuIxTk_Z2t4vwK.webp",
+   "released": "October 2025",
+   "html": "<p>We already have dedicated backends for Vulkan, Metal, and OpenGL, but the advantage of adding a WebGPU backend to the list is portability. MapLibre Native can already run in the browser as WebAssembly by compiling the OpenGL backend to WebGL1/2, but that approach is heavy. A WebGPU backend promises significantly better performance, especially for modern browsers on both desktop and mobile.</p>\n<p>WebGPU also simplifies cross-platform development stacks such as Compose Multiplatform and Flutter by offering a single rendering backend that can be used across desktop, mobile, and web targets. The goal of this roadmap item is to add a WebGPU backend that can serve as a webgpu web target, which the three existing backends won’t be able to cover.</p>\n<p>If you are interested in contributing to this effort, please reach out on Slack (<code>#maplibre-native</code>) or open a discussion in the MapLibre Native repository.</p>\n<p>Our WebGPU backend is released with support for both <a href=\"https://wgpu.rs/\" target=\"_blank\" rel=\"noopener\">wgpu</a> and <a href=\"https://github.com/google/dawn/blob/main/README.md\" target=\"_blank\" rel=\"noopener\">Dawn</a>.</p>"
+  },
+  "maplibre-native/long-running-test": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "long-running-test",
+   "title": "Long Running Test",
+   "image": "/m/_astro/desert-bus.B1Zpqu2K_2mtXrq.webp",
+   "released": "August 2025",
+   "html": "<p>Some of our users run MapLibre Native for many hours, sometimes days on end. To ensure stability, we wanted to develop a long running test. We are distributing this test so that everyone can run it with hardware they have laying around.</p>\n<p>Implementation Android in <a href=\"https://github.com/maplibre/maplibre-native/pull/3512\" target=\"_blank\" rel=\"noopener\">#3512</a>. See the <a href=\"https://github.com/maplibre/maplibre-native/releases?q=android-testapp&amp;expanded=true\" target=\"_blank\" rel=\"noopener\">latest releases</a> on GitHub.</p>\n<p>A similar test for iOS will be available <a href=\"https://github.com/maplibre/maplibre-native/pull/3592\" target=\"_blank\" rel=\"noopener\">soon</a>.</p>\n<hr>\n<p>After a vote by the developers, this ‘long running test’ is was officially called Desert Bus, named after a game from the 90’s where you had to drive a bus from Arizona to Nevada (an exciting 8 hour playthrough can be found on <a href=\"https://www.youtube.com/watch?v=2LtiHla1dNg\" target=\"_blank\" rel=\"noopener\">YouTube</a>).</p>"
+  },
+  "maplibre-native/writing-systems": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "writing-systems",
+   "title": "Writing Systems",
+   "image": "/m/_astro/image.Ae2q9ZBv_1RRxzH.webp",
+   "released": "July 2025",
+   "html": "<h2 id=\"maplibre-native\">MapLibre Native</h2>\n<p>The <a href=\"https://maplibre.org/maplibre-style-spec/font-faces/\" target=\"_blank\" rel=\"noopener\"><code>font-faces</code></a> property landed in MapLibre iOS 6.18.0 and MapLibre Android 11.13.0.</p>"
+  },
+  "maplibre-native/lod": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "lod",
+   "title": "LOD Controls",
+   "image": "/m/_astro/lod.SN6W-cyr_ncC86.webp",
+   "released": "June 2025",
+   "html": "<p>Level-of-detail (LOD) controls allow control over what zoom level is rendered for tiles that are further away. This is especially important for navigation use cases where the camera pitch can cause many tiles to be visible.</p>\n<p>Implemented in <a href=\"https://github.com/maplibre/maplibre-native/pull/2958\" target=\"_blank\" rel=\"noopener\">#2958</a>.</p>"
+  },
+  "maplibre-native/dynamic-texture-atlas": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "dynamic-texture-atlas",
+   "title": "Dynamic Texture Atlas",
+   "image": "/m/_astro/dynamic-texture-atlas.BH1fQ6q6_1ORLUg.webp",
+   "released": "May 2025",
+   "html": "<p>Instead of storing glyphs and icons per tile, store them in a dynamic texture atlas shared between all tiles. This allows for lower memory usage.</p>\n<p>This was implemented in <a href=\"https://github.com/maplibre/maplibre-native/pull/3198\" target=\"_blank\" rel=\"noopener\">#3198</a>.</p>"
+  },
+  "maplibre-native/action-journal": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "action-journal",
+   "title": "Action Journal",
+   "image": "/m/_astro/action-journal.BbTkUL0D_1mhtGw.webp",
+   "released": "April 2025",
+   "html": "<p>The Action Journal provides persistent logging of top-level map events to aid in debugging and observability.</p>\n<h2 id=\"documentation\">Documentation</h2>\n<h3 id=\"ios\">iOS</h3>\n<ul>\n<li><a href=\"https://maplibre.org/maplibre-native/ios/latest/documentation/maplibre-native-for-ios/actionjournalexample/\" target=\"_blank\" rel=\"noopener\">Action Journal Example</a></li>\n</ul>\n<h3 id=\"android\">Android</h3>\n<ul>\n<li><a href=\"https://maplibre.org/maplibre-native/android/examples/observability/action-journal/\" target=\"_blank\" rel=\"noopener\">Action Journal Example</a></li>\n</ul>\n<h2 id=\"implementation\">Implementation</h2>\n<p>The Action Journal feature was implemented in <a href=\"https://github.com/maplibre/maplibre-native/pull/3409\" target=\"_blank\" rel=\"noopener\">#3409</a> by Adrian Cojocaru.</p>"
+  },
+  "maplibre-native/vulkan": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "vulkan",
+   "title": "Vulkan",
+   "image": "/m/_astro/image.SwBWsISh_1QNvn.webp",
+   "released": "December 2024",
+   "html": "<p><a href=\"https://www.vulkan.org/\" target=\"_blank\" rel=\"noopener\">Vulkan</a> is a next-generation graphics API developed by the Khronos Group. In December 2024, MapLibre Android with Vulkan support was released. It is available as a separate package from Maven Central as <a href=\"https://central.sonatype.com/artifact/org.maplibre.gl/android-sdk-vulkan\" target=\"_blank\" rel=\"noopener\"><code>org.maplibre.gl:android-sdk-vulkan</code></a>.</p>\n<h2 id=\"see-also\">See Also</h2>\n<ul>\n<li><a href=\"/news/2024-06-30-maplibre-newsletter-june-2024/#maplibre-native\">Newsletter of June 2024</a></li>\n<li><a href=\"https://github.com/maplibre/maplibre-native/pull/2564\" target=\"_blank\" rel=\"noopener\">Initial Vulkan Pull Request by Adrian Cojocaru</a></li>\n<li><a href=\"https://github.com/maplibre/maplibre-native/releases/tag/android-v11.7.0\" target=\"_blank\" rel=\"noopener\">MapLibre Android 11.7.0 changelog</a>.</li>\n<li><a href=\"/news/2024-12-12-maplibre-android-vulkan/\">MapLibre Android with Vulkan Support Released (Announcement)</a></li>\n</ul>"
+  },
+  "maplibre-native/metal": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "metal",
+   "title": "Metal",
+   "image": "/m/_astro/image.pJwVrFY1_2jGiTT.webp",
+   "released": "January 2024",
+   "html": "<p>Implement a Metal graphics backend to ensure iOS in future releases is fully supported, as Apple is deprecating OpenGL.</p>\n<p>First, the codebase shall be modularized to prepare the existing OpenGL architecture for a more modern graphics backend like Metal. Once the renderer is modularized, we will proceed with implementing the actual Metal rendering backend.</p>\n<p>Read the Design Proposals on GitHub:</p>\n<ul>\n<li><a href=\"https://github.com/maplibre/maplibre-native/blob/main/design-proposals/2022-10-27-rendering-modularization.md\" target=\"_blank\" rel=\"noopener\">2022-10-27-rendering-modularization.md</a></li>\n<li><a href=\"https://github.com/maplibre/maplibre-native/blob/main/design-proposals/2022-11-29-metal-port.md\" target=\"_blank\" rel=\"noopener\">2022-11-29-metal-port.md</a></li>\n</ul>\n<p>Refer to the <a href=\"https://github.com/orgs/maplibre/projects/8\" target=\"_blank\" rel=\"noopener\">MapLibre Native Metal Project Board</a> on GitHub for the most up-to-date status.</p>\n<h2 id=\"status-january-2024\">Status (January 2024)</h2>\n<p>MapLibre Native for iOS 6.0.0 was released with Metal support. See the <a href=\"/news/2024-01-19-metal-support-for-maplibre-native-ios-is-here/\">announcement</a>.</p>\n<h2 id=\"status-november-2023\">Status (November 2023)</h2>\n<p><a href=\"https://docs.google.com/document/d/e/2PACX-1vTo3kD9L3JufM_Cqu30vMnmjl33-1QsxuEm7tpk10Mm9GixU3vFyJtcLslX4haiAspza0lz76GStnDo/pub\" target=\"_blank\" rel=\"noopener\">MapLibre Native Metal Status Report November 2023</a></p>\n<h2 id=\"status-august-2023\">Status (August 2023)</h2>\n<p><a href=\"https://maplibre.org/pdfs/2023-09-metal-status.pdf\" target=\"_blank\" rel=\"noopener\">MapLibre Native Metal August 2023 Status Report (pdf)</a>.</p>\n<h2 id=\"status-september-2023\">Status (September 2023)</h2>\n<p>The rendering modularization effort is now mostly <a href=\"https://github.com/maplibre/maplibre-native/issues/1389\" target=\"_blank\" rel=\"noopener\">complete</a>. The new renderer can be enabled with a feature flag, the legacy renderer is still the default at this point. The new render will continue to receive stability and <a href=\"https://github.com/maplibre/maplibre-native/issues/1548\" target=\"_blank\" rel=\"noopener\">performance</a> upgrades and will be ‘field tested’ by various stakeholders before it will become the default.</p>\n<p>Now that the architectural changes have been completed, the focus of the team has shifted to implementing a Metal renderer. The new architecture seems to be paying off, because they have produced a working Metal renderer in lightning speed. The first adventurous <a href=\"https://github.com/maplibre/maplibre-native/issues/1609\" target=\"_blank\" rel=\"noopener\">alpha testers</a> of Metal support in MapLibre Native can get their hands on it sometime in September 2023.</p>\n<h2 id=\"status-august-2023-1\">Status (August 2023)</h2>\n<p><a href=\"https://maplibre.org/pdfs/2023-08-metal-status.pdf\" target=\"_blank\" rel=\"noopener\">MapLibre Native Metal August 2023 Status Report (pdf)</a>.</p>\n<h2 id=\"status-july-2023\">Status (July 2023)</h2>\n<p><a href=\"https://maplibre.org/pdfs/2023-07-metal-status.pdf\" target=\"_blank\" rel=\"noopener\">MapLibre Native Metal July 2023 Status Report (pdf)</a>.</p>\n<h2 id=\"status-may-2023\">Status (May 2023)</h2>\n<p>The Metal project is ongoing. Below are the updates:</p>\n<ul>\n<li>All team members are now onboarded</li>\n<li>Project Phase 1: Rendering Modularisation is underway with the goal of reaching a stable phase that will allow a pre-release, before going full steam on Metal implementation.</li>\n</ul>\n<h2 id=\"status-march-2023\">Status (March 2023)</h2>\n<p>The Metal project team has started working with the goal of delivering a Metal beta release by the end of 2023. AWS and Meta are supporting this initiative.</p>"
+  },
+  "maplibre-native/ios-android-release": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "ios-android-release",
+   "title": "iOS and Android SDK Release",
+   "image": "/m/_astro/image.CuI0ySCD_1d7eX8.webp",
+   "released": "June 2021",
+   "html": "<p>Public release of Android &amp; iOS open-source SDK</p>\n<p><a href=\"https://www.maptiler.com/news/2021/06/maplibre-gl-native-open-source-mobile-sdk-for-android-and-ios/\" target=\"_blank\" rel=\"noopener\">https://www.maptiler.com/news/2021/06/maplibre-gl-native-open-source-mobile-sdk-for-android-and-ios/</a></p>\n<p>GitHub: <a href=\"https://github.com/maplibre/maplibre-native\" target=\"_blank\" rel=\"noopener\">https://github.com/maplibre/maplibre-native</a></p>"
+  },
+  "maplibre-native/mlt-integration": {
+   "status": "Released",
+   "project": "maplibre-native",
+   "slug": "mlt-integration",
+   "title": "MLT Integration",
+   "image": "/m/_astro/image.B8NpcP3p_ZndjKd.webp",
+   "released": "",
+   "html": "<p>Add support for reading vector-tile sources in the <a href=\"https://github.com/maplibre/maplibre-tile-spec\" target=\"_blank\" rel=\"noopener\">MapLibre Tile Format</a> (MLT).</p>\n<p>As of October 2025, MLT integration is in an advanced stage. See <a href=\"https://github.com/maplibre/maplibre-native/pull/3246\" target=\"_blank\" rel=\"noopener\">#3246</a> for the current status.</p>"
+  },
+  "maplibre-gl-js/graphics-modernization": {
+   "status": "In Progress",
+   "project": "maplibre-gl-js",
+   "slug": "graphics-modernization",
+   "title": "Graphics Modernization",
+   "image": "/m/_astro/graphics-modernization.uH-kN24Y_oE6Qw.webp",
+   "released": "",
+   "html": "<p>MapLibre GL JS is getting a WebGPU rendering backend alongside the existing WebGL2 renderer. As part of this effort, the WebGL2 renderer is also being modernized to use features like Uniform Buffer Objects, immutable textures, and layout qualifiers that bring it closer to how WebGPU works.</p>\n<p>The approach follows MapLibre Native’s architecture, where each backend (OpenGL, Metal, WebGPU) implements the same rendering interface. The WebGL2 and WebGPU backends share all non-GPU code (style evaluation, tile loading, symbol placement, etc.), differing only in how they submit draw calls to the GPU.</p>\n<p>The work is split into four phases:</p>\n<ol>\n<li><strong>WebGL2 Texture and Shader Improvements</strong> - Adopt WebGL2-only features like immutable textures and layout qualifiers that align with WebGPU’s model.</li>\n<li><strong>Drawable Rendering Architecture</strong> - Restructure the renderer around Drawables with Uniform Buffer Objects, following MapLibre Native’s pattern.</li>\n<li><strong>WebGL2 Vertex and Rendering Improvements</strong> - Integer vertex attributes, additional GLSL ES 3.00 features, and instanced rendering.</li>\n<li><strong>WebGPU Backend</strong> - Add the WebGPU code path, port GLSL shaders to WGSL, and establish WebGPU render testing.</li>\n</ol>\n<p>Each phase is independently shippable. The WebGL2 improvements in phases 1-3 prepare the codebase so that adding WebGPU in phase 4 is a contained change rather than a rewrite.</p>\n<p>If you are interested in contributing, reach out on Slack (<code>#maplibre-gl-js</code>).</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-gl-js/issues/7640\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-gl-js/blending-modes": {
+   "status": "Under Consideration",
+   "project": "maplibre-gl-js",
+   "slug": "blending-modes",
+   "title": "Blending Modes",
+   "image": "/m/_astro/image.9_8dTmFA_EHSOd.webp",
+   "released": "",
+   "html": "<p>Goal:</p>\n<ul>\n<li>Enable per-layer or per-feature blending modes as multiply, add, overlay, lighten, darken, etc.</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre/discussions/170\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-gl-js/non-mercator-projection": {
+   "status": "Under Consideration",
+   "project": "maplibre-gl-js",
+   "slug": "non-mercator-projection",
+   "title": "Non-Mercator Projection",
+   "image": "/m/_astro/image.DQvzlaIT_ZRCmNb.webp",
+   "released": "",
+   "html": "<p>Goals:</p>\n<ul>\n<li>Initialize an entire view of the map in a non-Mercator projection</li>\n<li>Load and display vector tiles produced in custom coordinate systems</li>\n<li>Specify EPSG coordinate system and tile matrix set</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre/discussions/163\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-gl-js/svg-symbol-source": {
+   "status": "Under Consideration",
+   "project": "maplibre-gl-js",
+   "slug": "svg-symbol-source",
+   "title": "SVG Symbol Source",
+   "image": "/m/_astro/image.DLHA13Dg_Z13Kbnw.webp",
+   "released": "",
+   "html": "<p>Goal:</p>\n<ul>\n<li>Use SVG as a symbol source</li>\n</ul>\n<p>See also the <a href=\"https://maplibre.org/maplibre-style-spec/layers/#symbol\" target=\"_blank\" rel=\"noopener\">MapLibre Style Spec</a>.</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre/discussions/175\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-gl-js/writing-systems": {
+   "status": "Under Consideration",
+   "project": "maplibre-gl-js",
+   "slug": "writing-systems",
+   "title": "Writing Systems",
+   "image": "/m/_astro/image.Ae2q9ZBv_1RRxzH.webp",
+   "released": "",
+   "html": "<h2 id=\"maplibre-gl-js\">MapLibre GL JS</h2>\n\n<p>See <a href=\"https://github.com/wipfli/maplibre-gl-complex-text\" target=\"_blank\" rel=\"noopener\">maplibre-gl-complex-text</a> for a plugin-based approach for rendering complex texts.</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-gl-js/pull/4564\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-gl-js/globe-view": {
+   "status": "Released",
+   "project": "maplibre-gl-js",
+   "slug": "globe-view",
+   "title": "Globe View",
+   "image": "/m/_astro/image.TQIt6wFP_23U0AS.webp",
+   "released": "December 2024",
+   "html": "<p>Goals:</p>\n<ul>\n<li>Zoom out via Adaptive Composite Map Projection</li>\n<li>Ability to show and interact with Globe (or alternative view on earth) when map is zoomed out - while reusing and loading the same Mercator vector tile and raster data - client side reprojection of the data - using Adaptive Composite Map Projection - where deeply zoomed you are in Mercator - but from certain zoom level up there is transition to another projection.</li>\n</ul>\n<p>Discussion Thread: <a href=\"https://github.com/maplibre/maplibre/discussions/161\" target=\"_blank\" rel=\"noopener\">https://github.com/maplibre/maplibre/discussions/161</a></p>\n<p>Globe View is not yet available for MapLibre Native, see this issue: <a href=\"https://github.com/maplibre/maplibre-native/issues/3161\" target=\"_blank\" rel=\"noopener\">https://github.com/maplibre/maplibre-native/issues/3161</a></p>\n<p>Globe View or Globe Projection was released as part of <a href=\"https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.0.0\" target=\"_blank\" rel=\"noopener\">MapLibre GL JS 5.0.0</a> in January 2025.</p>"
+  },
+  "maplibre-gl-js/terrain3d": {
+   "status": "Released",
+   "project": "maplibre-gl-js",
+   "slug": "terrain3d",
+   "title": "Terrain3D",
+   "image": "/m/_astro/image.D-0ivxV3_1OfTxb.webp",
+   "released": "May 2022",
+   "html": "<p>Visualization of the elevation from DEM (RGBA tiles) including drawing the tracks, labels and points.</p>\n<p>Make a first release of Terrain3D in MapLibre GL JS.</p>\n<p>GitHub Pull Request: <a href=\"https://github.com/maplibre/maplibre-gl-js/pull/165\" target=\"_blank\" rel=\"noopener\">https://github.com/maplibre/maplibre-gl-js/pull/165</a></p>"
+  },
+  "maplibre-gl-js/typescript": {
+   "status": "Released",
+   "project": "maplibre-gl-js",
+   "slug": "typescript",
+   "title": "TypeScript",
+   "image": "/m/_astro/image.CfgJXYTN_Z1kyzMw.webp",
+   "released": "September 2021",
+   "html": "<p>Convert the entire library into TypeScript - add types &amp; improve tests while remaining compatible on the API level.</p>\n<p>GitHub Pull Request: <a href=\"https://github.com/maplibre/maplibre-gl-js/pull/209\" target=\"_blank\" rel=\"noopener\">https://github.com/maplibre/maplibre-gl-js/pull/209</a></p>"
+  },
+  "maplibre-gl-js/js-docs": {
+   "status": "Released",
+   "project": "maplibre-gl-js",
+   "slug": "js-docs",
+   "title": "JS Documentation Website",
+   "image": "/m/_astro/image.C10E09vc_mMRz5.webp",
+   "released": "April 2021",
+   "html": "<p>Publish examples and reference docs for GL JS: <a href=\"https://maplibre.org/maplibre-gl-js-docs/api/\" target=\"_blank\" rel=\"noopener\">https://maplibre.org/maplibre-gl-js-docs/api/</a></p>\n<p>GitHub repository: <a href=\"https://github.com/maplibre/maplibre-gl-js-docs\" target=\"_blank\" rel=\"noopener\">https://github.com/maplibre/maplibre-gl-js-docs</a></p>"
+  },
+  "maplibre-tile-format/rust-codec": {
+   "status": "In Progress",
+   "project": "maplibre-tile-format",
+   "slug": "rust-codec",
+   "title": "Rust codec",
+   "image": "/m/_astro/image.Bv34mu1F_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>The Rust implementation is our newest implementation for MLT, providing both encoder and decoder in a single workspace.\nComparing with the other implementations, we offer a memory safe, more performant, and easy-to-use codec for MLT.\nGiven the things we learned from the Java encoder, we made significant encoding size improvements too, next to the advancements in decoding performance.</p>\n<p>It is the foundation other languages consume via FFI bindings:</p>\n<ul>\n<li> C / C++ headers - generated via <a href=\"https://github.com/rust-diplomat/diplomat\" target=\"_blank\" rel=\"noopener\">Diplomat</a>, with a CMake demo and integration tests</li>\n<li> Java bindings - generated via Diplomat</li>\n<li> Kotlin bindings - generated via Diplomat</li>\n<li> Python bindings - <a href=\"https://github.com/maplibre/maplibre-tile-spec/tree/main/rust/mlt-py\" target=\"_blank\" rel=\"noopener\"><code>mlt-py</code></a> via PyO3</li>\n<li> WebAssembly bindings - <a href=\"https://github.com/maplibre/maplibre-tile-spec/tree/main/rust/mlt-wasm\" target=\"_blank\" rel=\"noopener\"><code>mlt-wasm</code></a></li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-tile-spec/pull/1328\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-tile-format/tooling": {
+   "status": "In Progress",
+   "project": "maplibre-tile-format",
+   "slug": "tooling",
+   "title": "Tooling & developer experience",
+   "image": "/m/_astro/image.g-9l-wT7_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Tools that make MLT easy to work with: convert, inspect, debug, and serve tiles during development.</p>\n<ul>\n<li> <a href=\"https://github.com/maplibre/maplibre-tile-spec/tree/main/rust/mlt\" target=\"_blank\" rel=\"noopener\"><code>mlt</code> CLI</a> - <code>convert</code>, <code>dump</code>, <code>ls</code>, plus a RataTUI-based interactive inspector</li>\n<li> <a href=\"https://maplibre.org/martin/using-guides/mlt/\" target=\"_blank\" rel=\"noopener\">Encoding server</a> - on-the-fly MVT -&gt; MLT conversion</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-tile-spec/tree/main/rust/mlt\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-tile-format/format-evolution": {
+   "status": "Under Consideration",
+   "project": "maplibre-tile-format",
+   "slug": "format-evolution",
+   "title": "MLT format evolution",
+   "image": "/m/_astro/image.T9nLdr7f_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>MLT 1.0 is stable and recommended for production.\nSeveral extensions are being designed and prototyped that may land as a future MLT release.</p>\n<p>Themes under exploration:</p>\n<ul>\n<li><strong>3D support</strong> - 3D coordinates and elevation for 2.5D and 3D basemaps</li>\n<li><strong>Nested types</strong> - Lists, maps, and nested properties to support modern source formats such as Overture (GeoParquet)</li>\n<li><strong>Smaller metadata</strong> - Reduce per-tile header overhead and share encoding metadata across columns</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/maplibre-tile-spec/discussions/1201\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a> <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "maplibre-tile-format/mlt-1-0": {
+   "status": "Released",
+   "project": "maplibre-tile-format",
+   "slug": "mlt-1-0",
+   "title": "MapLibre Tile 1.0",
+   "image": "/m/_astro/image.CY0v-s9Z_Z1cWyXm.svg",
+   "released": "January 2026",
+   "html": "<p>MLT 1.0 is a modern, MVT-compatible vector tile format.\nIt offers feature parity with <a href=\"https://github.com/mapbox/vector-tile-spec\" target=\"_blank\" rel=\"noopener\">Mapbox Vector Tile</a>, delivering up to 6× better compression on large tiles and faster decoding, while remaining a drop-in successor for existing tile pipelines.</p>\n<p>We <a href=\"/news/2026-01-23-mlt-release/\">announced MLT 1.0</a> in January 2026.\nSee the <a href=\"https://maplibre.org/maplibre-tile-spec/implementation-status/\" target=\"_blank\" rel=\"noopener\">implementation status</a> page for the current state of integrations.</p>  <h5>Get Involved</h5>   <a href=\"https://opencollective.com/maplibre\" target=\"_blank\" rel=\"noopener\">\nFunding\n</a>"
+  },
+  "martin-tile-server/data-cog": {
+   "status": "In Progress",
+   "project": "martin-tile-server",
+   "slug": "data-cog",
+   "title": "COG Support",
+   "image": "/m/_astro/image.BYbc5XBm_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Cloud optimised GeoTIFFs are</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/2054\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/data-duckdb": {
+   "status": "In Progress",
+   "project": "martin-tile-server",
+   "slug": "data-duckdb",
+   "title": "DuckDB Support",
+   "image": "/m/_astro/image.CVn5wYc3_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Native vector tile generation from DuckDB databases, including the spatial extension and DuckLake.</p>\n<p>Since DuckDB 1.4 ships <code>ST_AsMVT</code> and <code>ST_AsMVTGeom</code>, Martin can talk to DuckDB similarly to how it talks to PostGIS today — opening a path for Parquet, DuckLake, and GeoParquet stacks to serve tiles directly, without a PostgreSQL proxy in front.</p>\n<p>Key capabilities:</p>\n<ul>\n<li>Table, view, and function-based tile sources</li>\n<li>Automatic schema discovery and catalog generation</li>\n<li>File-backed and in-memory databases, including remote object storage</li>\n<li>Built on the new <code>martin-core</code> architecture</li>\n</ul>\n<p>Being implemented by <a href=\"https://github.com/manbhav234\" target=\"_blank\" rel=\"noopener\">@manbhav234</a> as a <a href=\"https://wiki.openstreetmap.org/wiki/Google_Summer_of_Code/2026/Project_ideas\" target=\"_blank\" rel=\"noopener\">Google Summer of Code 2026</a> project.</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/2264\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/data-elevation": {
+   "status": "In Progress",
+   "project": "martin-tile-server",
+   "slug": "data-elevation",
+   "title": "Elevation & Contour Tiles",
+   "image": "/m/_astro/image.CILSdKlx_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Server-side generation of vector tiles from elevation data (DEMs), starting with contour lines.</p>\n<p>Pre-computing contour lines on the server keeps the CPU budget on the client low - useful for MapLibre Native targets and shared/cacheable rendering - while letting Martin act as a forwarding layer in front of remote DEM sources.</p>\n<p>Scope under design:</p>\n<ul>\n<li>Decode DEM formats into a raw elevation buffer</li>\n<li>Generate isolines via the <a href=\"https://crates.io/crates/contour\" target=\"_blank\" rel=\"noopener\"><code>contour</code></a> crate with configurable intervals and major/minor attributes</li>\n<li>Emit MVT layers consumable by any MapLibre style</li>\n<li>Reusable upstream-forwarding service so other backends can share remote data plumbing</li>\n</ul>\n<p>Prototype work by <a href=\"https://github.com/anjx123\" target=\"_blank\" rel=\"noopener\">@anjx123</a>.</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/2061\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/data-geoparquet": {
+   "status": "In Progress",
+   "project": "martin-tile-server",
+   "slug": "data-geoparquet",
+   "title": "GeoParquet Support",
+   "image": "/m/_astro/image.DtcG8o-i_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>High-performance vector tile generation from cloud-native GeoParquet datasets.</p>\n<p>GeoParquet combines columnar storage efficiency with geospatial capabilities, enabling Martin to serve tiles from massive datasets in modern data lakes.\nLeverages Apache Arrow for zero-copy processing and supports partitioned datasets in cloud storage.</p>\n<p>Key features:</p>\n<ul>\n<li>Direct cloud storage access (S3, GCS, Azure)</li>\n<li>Columnar data processing with predicate pushdown</li>\n<li>Memory-efficient streaming for petabyte-scale data</li>\n</ul>\n<p>Ideal for Earth observation data, government geodata repositories, and analytics-driven geospatial workflows.</p>\n<p>Specification: <a href=\"https://geoparquet.org/\" target=\"_blank\" rel=\"noopener\">GeoParquet Format</a></p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/1693\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/observability": {
+   "status": "In Progress",
+   "project": "martin-tile-server",
+   "slug": "observability",
+   "title": "Monitoring & Observability",
+   "image": "/m/_astro/image.D5ISGBVT_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Comprehensive monitoring and observability stack for production Martin deployments.</p>\n<p>Provides real-time metrics, structured logging, and distributed tracing to ensure transparency and reliability in mission-critical environments.\nIntegrates well with standard observability tools and platforms.</p>\n<p>Core components:</p>\n<ul>\n<li> (released) <strong>Metrics</strong>: Prometheus-compatible metrics for requests, tiles, cache, and system resources</li>\n<li> (released) <strong>Logging</strong>: Structured JSON logs with configurable levels</li>\n<li> <strong>Tracing</strong>: OpenTelemetry support for request flow analysis</li>\n<li> <strong>Dashboards</strong>: Pre-built Grafana templates for ops and business metrics</li>\n</ul>\n<p>Key metrics tracked:</p>\n<ul>\n<li> (released) Request rate, latency, and error rates</li>\n<li> (released) Cache hit ratios and tile generation times</li>\n<li> Database connection pool and query performance</li>\n<li> Geographic usage patterns and popular datasets</li>\n</ul>"
+  },
+  "martin-tile-server/style-rendering": {
+   "status": "In Progress",
+   "project": "martin-tile-server",
+   "slug": "style-rendering",
+   "title": "Style Rendering",
+   "image": "/m/_astro/image.D2Q2W7Vt_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Server-side style rendering capabilities for generating raster tiles and static map images from MapLibre styles.</p>\n<p>Enable Martin to render MapLibre styles server-side, producing raster tiles and static images for legacy systems, reports, and offline applications.\nUses CPU-based rendering with optional GPU acceleration where available via <a href=\"/products/native/\">Maplibre-Native</a></p>\n<p>Core capabilities:</p>\n<ul>\n<li> (released) Raster tile generation from vector data using MapLibre styles</li>\n<li> (released) Static map API for custom image generation</li>\n<li> Batch rendering for large-scale map production</li>\n<li> (released) Multiple output formats (PNG, JPEG, WebP, PDF, SVG)</li>\n<li> (released) High DPI support for print and retina displays</li>\n</ul>\n<p>Technical approach:</p>\n<ul>\n<li> (released) Full MapLibre style specification support</li>\n<li> (released) Headless operation for cloud deployment</li>\n<li> Intelligent caching of rendered output</li>\n<li> (released) Parallel rendering for performance</li>\n</ul>\n<p>Documentation: <a href=\"https://maplibre.org/martin/sources-styles.html\" target=\"_blank\" rel=\"noopener\">Style Sources</a></p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/978\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/brand-design": {
+   "status": "Under Consideration",
+   "project": "martin-tile-server",
+   "slug": "brand-design",
+   "title": "Brand & Logo Refresh",
+   "image": "/m/_astro/image.CvoPJqb6_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>A consolidated visual identity for Martin - logo, favicon, social card, docs header - from someone with a professional design background.</p>\n<p>The current logo, contributed by <a href=\"https://github.com/maplibre/martin/pull/1959\" target=\"_blank\" rel=\"noopener\">@wayofthefuture in martin#1959</a>, is a great head start to build on.\nAs maintainers, we ship Rust and tiles - Brand design is not our home turf.</p>\n<p>As far as anyone can tell, “Martin” was not picked to mean anything in particular — but we think it should be. <a href=\"https://inkart.net/product/fine-art-drawing-of-a-purple-martin/\" target=\"_blank\" rel=\"noopener\">Purple martins</a> are genuinely cool birds, and adopting one as the namesake gives a new identity something real to grow from. The linked drawing is loose inspiration, not a brief.</p>\n<p>The maintainers consider this the <strong>highest-impact initiative a sponsor could currently underwrite</strong> on Martin’s roadmap:\na one-off, bounded spend whose impact compounds across every touchpoint - docs, frontend, slides, social, GitHub avatar - for years.</p>\n<p>If you are a designer who would like to help, or an organisation willing to sponsor the work, please reach out via <a href=\"https://github.com/maplibre/martin\" target=\"_blank\" rel=\"noopener\">maplibre/martin</a> or the MapLibre Slack.</p>"
+  },
+  "martin-tile-server/caching-headers": {
+   "status": "Under Consideration",
+   "project": "martin-tile-server",
+   "slug": "caching-headers",
+   "title": "HTTP Cache-Control Headers",
+   "image": "/m/_astro/image.i2mDrEM8_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Emit HTTP <code>Cache-Control</code> and <code>Expires</code> headers alongside the existing <code>ETag</code> so that CDNs, reverse proxies, and browsers can cache tiles for a configurable lifetime instead of revalidating every request.</p>\n<p>Tiles are among the most cacheable resources a map serves, yet without freshness headers every client is forced back to origin. Adding configurable <code>max-age</code> (ideally per source) would dramatically cut load for deployments that sit behind a CDN.</p>\n<p>Open questions to resolve before committing:</p>\n<ul>\n<li>Global default vs. per-source <code>max-age</code> configuration</li>\n<li>How this interacts with <a href=\"/roadmap/martin-tile-server/reloading/\">Hot Reloading</a> and cache invalidation when the underlying data changes (<a href=\"https://github.com/maplibre/martin/issues/1707\" target=\"_blank\" rel=\"noopener\">#1707</a>)</li>\n<li>Sensible defaults for dynamic PostGIS sources vs. immutable PMTiles/MBTiles archives</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/749\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/crs": {
+   "status": "Under Consideration",
+   "project": "martin-tile-server",
+   "slug": "crs",
+   "title": "Alternate Coordinate Reference Systems",
+   "image": "/m/_astro/image.W83Q0HdQ_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Serve tiles in coordinate reference systems beyond Web Mercator (EPSG:3857) — most commonly geographic coordinates (EPSG:4326), but also national and polar projections.</p>\n<p>Web Mercator is the default across the web mapping stack, but many organisations — cadastral, scientific, polar, and government users — need data delivered in a projection that preserves their measurements. Supporting alternate CRSs would let Martin serve these communities directly instead of forcing a reprojection step upstream.</p>\n<p>Scope to define before committing:</p>\n<ul>\n<li>Which CRSs to support first (EPSG:4326 is the most requested)</li>\n<li>How tile pyramids / tiling schemes are defined for non-Mercator projections (ties into <a href=\"/roadmap/martin-tile-server/ogc-stac-compliance/\">OGC API Tiles &amp; STAC</a> tile-matrix-sets)</li>\n<li>Whether reprojection happens on ingest, on the fly, or both</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/343\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/ogc-stac-compliance": {
+   "status": "Under Consideration",
+   "project": "martin-tile-server",
+   "slug": "ogc-stac-compliance",
+   "title": "OGC API Tiles & STAC Compliance",
+   "image": "/m/_astro/image.DXjStHWm_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Adopting the <a href=\"https://ogcapi.ogc.org/tiles/\" target=\"_blank\" rel=\"noopener\">OGC API - Tiles</a> standard and exposing Martin’s sources through <a href=\"https://stacspec.org/\" target=\"_blank\" rel=\"noopener\">STAC</a> catalogs would make Martin a first-class citizen in the OGC-standardised stack and the Earth-observation tooling that has standardised on STAC for catalog discovery.</p>\n<p>Martin today speaks TileJSON and XYZ - well-suited to the MapLibre, Mapbox-style, and OpenLayers world, but missing the open standards that government data portals and scientific data infrastructures expect to consume.</p>\n<p>This work is on the roadmap, but it is <strong>not actively prioritised</strong>.\nThe conformance surface is large, and current contributor attention is on other features.\nThis entry needs a <strong>champion</strong> before it will move forward:\nsomeone with a concrete deployment that requires OGC API Tiles or STAC, willing to drive the design, the implementation, and the long tail of conformance testing.\nWithout one, it stays parked here.</p>\n<p>If that’s you, please reach out via <a href=\"https://github.com/maplibre/martin\" target=\"_blank\" rel=\"noopener\">maplibre/martin</a> or the MapLibre Slack.</p>"
+  },
+  "martin-tile-server/style-editor": {
+   "status": "Under Consideration",
+   "project": "martin-tile-server",
+   "slug": "style-editor",
+   "title": "Embedded Style Editor",
+   "image": "/m/_astro/image.WyXT3GOI_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Author and preview MapLibre styles directly against a running Martin instance by embedding the <a href=\"https://maplibre.org/maputnik/\" target=\"_blank\" rel=\"noopener\">Maputnik</a> visual style editor.</p>\n<p>Martin already knows every source, sprite, and font it serves. Surfacing that catalog inside an embedded Maputnik would let users create and iterate on styles against live data without hand-editing JSON or wiring up a separate editor — closing the loop between the tiles Martin serves and the styles it <a href=\"/roadmap/martin-tile-server/style-serving/\">serves</a> back.</p>\n<p>Pieces this depends on:</p>\n<ul>\n<li>A fonts listing endpoint so the editor can offer available glyphs (<a href=\"https://github.com/maplibre/martin/issues/1610\" target=\"_blank\" rel=\"noopener\">#1610</a>)</li>\n<li>Save-back / persistence of edited styles into Martin’s catalog</li>\n<li>Building on the existing <a href=\"/roadmap/martin-tile-server/frontend/\">Frontend UI</a> as the host surface</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/852\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/style-optimistation": {
+   "status": "Under Consideration",
+   "project": "martin-tile-server",
+   "slug": "style-optimistation",
+   "title": "Advanced Style-Data Cooptimization",
+   "image": "/m/_astro/image.D0WWCM3y_Z1cWyXm.svg",
+   "released": "",
+   "html": "<p>Together with the <a href=\"https://www.bgd.ed.tum.de/\" target=\"_blank\" rel=\"noopener\">Technical University of Munich’s chair of Big Geospatial Data Management</a>, we are currently working on a thesis where the next generation of vector tile performance from tile servers could come from:</p>\n<ul>\n<li>At the minimum, the outcome of this initiative will be a documentation page detailing which aspects of vector tiles are not improving performance and why.</li>\n<li>At best, the outcome will be a new optimised mode for serving styles and the data in a co-optimised fashion.</li>\n</ul>\n<p>Here are the optimisations that are currently planned for evaluation:</p>\n<table>\n<thead>\n<tr>\n<th><strong>optimisation</strong></th>\n<th><strong>requirement</strong></th>\n<th><strong>description (technique)</strong></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>dead source elimination</td>\n<td>-</td>\n<td>remove impossible or hidden data-sources or style-layers (dead code elimination)</td>\n</tr>\n<tr>\n<td>expression order optimisation</td>\n<td>sampling</td>\n<td>optimise the order of reorderable-expressions (like <code>match</code>) (selectivity analysis)</td>\n</tr>\n<tr>\n<td>expression kind optimisation</td>\n<td>-</td>\n<td>rewrite expensive operators with more performant forms (operator selection)</td>\n</tr>\n<tr>\n<td>constant folding</td>\n<td>full scan</td>\n<td>replace constant style expressions or predicates with literal values (constant folding)</td>\n</tr>\n<tr>\n<td>filter reordering</td>\n<td>sampling</td>\n<td>optimise style filter order (like <code>any</code>, <code>all</code>, <code>match</code>, <code>case</code>) (selectivity analysis)</td>\n</tr>\n<tr>\n<td>metadata refinement</td>\n<td>full scan</td>\n<td>more accurate <code>{min,max}_zoom</code> metadata based on the data, filters, and impossible styling conditions (think: <code>opacity=0</code> after zooming out) (no exact match)</td>\n</tr>\n<tr>\n<td>tile shaving</td>\n<td>-</td>\n<td>only encodes the exact data that a style would actually look at (no exact match)</td>\n</tr>\n<tr>\n<td>transparent reencoding</td>\n<td>-</td>\n<td>reencode tiles into a different tile specification on the fly (storage format)</td>\n</tr>\n<tr>\n<td>compression optimisation</td>\n<td>-</td>\n<td>compress tiles more aggressively or with a different compression algorithm (no exact match)</td>\n</tr>\n<tr>\n<td>prewarming caches</td>\n<td>-</td>\n<td>make sure that sprites and fonts are in an in-memory cache (prefetching)</td>\n</tr>\n<tr>\n<td>minimum sprite-set mining</td>\n<td>- / full scan</td>\n<td>some styles may permit to statically know which sprites will be used. For others, one might need to do a full table scan to gather this statistic. (no exact match)</td>\n</tr>\n<tr>\n<td>data layout optimisation</td>\n<td>-</td>\n<td>for dynamic databases, reorganise tile data for access pattern (storage layout)</td>\n</tr>\n<tr>\n<td>overlap reduction</td>\n<td>-</td>\n<td>for some layers like roads or pois at the higher zoom levels overlap is common. If one knows the style redundant data can be removed (storage layout)</td>\n</tr>\n<tr>\n<td>static generation</td>\n<td>static source</td>\n<td>extract semantics and generate a new, optimal <a href=\"https://github.com/onthegomap/planetiler/tree/main/planetiler-custommap\" target=\"_blank\" rel=\"noopener\">static instruction set for constructing the tile database</a></td>\n</tr>\n</tbody>\n</table>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/1757\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/data-geojson": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "data-geojson",
+   "title": "GeoJSON Support",
+   "image": "/m/_astro/image.mmmcYsnB_Z1cWyXm.svg",
+   "released": "July 2026",
+   "html": "<p>Dynamic vector tile generation from GeoJSON files and APIs.</p>\n<p>This feature is designed as a stepping stone towards supporting other vector tile formats like <a href=\"/roadmap/martin-tile-server/data-geoparquet/\">GeoParquet</a>.</p>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/2054\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/reloading": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "reloading",
+   "title": "Hot Reloading (Watch Mode)",
+   "image": "/m/_astro/image.c277dRVX_Z1cWyXm.svg",
+   "released": "June 2026",
+   "html": "<p>Pick up new and changed data sources without restarting Martin.</p>\n<p>When a new MBTiles file lands in a watched directory, a PostGIS table is published, or a remote PMTiles archive is replaced, Martin should refresh its catalog and any affected caches in place - keeping the server live while the data underneath evolves.\nThe old <code>WATCH_MODE</code> was removed because it relied on a global lock per request; the replacement is a decentralised reloader per source type, coordinated through a <code>TileSourceManager</code> that serialises catalog updates.</p>\n<p>Per-source status:</p>\n<ul>\n<li> (released) <strong>MBTiles</strong> - directories watched via OS file events; added/removed files appear in the catalog automatically</li>\n<li> (released) <strong>PMTiles</strong> - file additions and removals are picked up the same way</li>\n<li> (released) <strong>COG</strong> - Cloud Optimised GeoTIFF sources reuse the same reloader pattern</li>\n<li> <strong>PostgreSQL/PostGIS</strong> - discovery decoupled from init and source fingerprints landed; underlying trait refactor and the <code>PostgresReloader</code> itself are still open</li>\n</ul>  <h5>Get Involved</h5>  <a href=\"https://github.com/maplibre/martin/issues/288\" target=\"_blank\" rel=\"noopener\">\nTechnical Discussion\n</a>"
+  },
+  "martin-tile-server/martin-core-library": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "martin-core-library",
+   "title": "Martin Core Library",
+   "image": "/m/_astro/image.DdezfDbL_Z1cWyXm.svg",
+   "released": "September 2025",
+   "html": "<p>Previously, our code was usable as a library.\nTo publish a v1.0 release of martin, we had to decouple the release cycle of our internal code (now <code>martin-core</code>) and the public tile server <code>martin</code>.\n<code>martin-core</code> is a modular Rust library enabling Martins functionality to be embedded in other rust applications.\nThis empowers future embedding tile serving in web applications, building custom GIS tools, and rapid prototyping of geospatial services.</p>\n<p>Key features:</p>\n<ul>\n<li>Embeddable tile serving</li>\n<li>Plugin system for custom sources</li>\n<li>Full async/await support</li>\n</ul>\n<p>Documentation: <a href=\"https://docs.rs/martin-core\" target=\"_blank\" rel=\"noopener\">Martin Core Library Guide</a></p>"
+  },
+  "martin-tile-server/frontend": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "frontend",
+   "title": "Frontend UI",
+   "image": "/m/_astro/image.R-8QfTlB_nbF63.webp",
+   "released": "August 2025",
+   "html": "<p>Our Frontend is a modern, React-based tool providing visual configuration tools, server monitoring, and interactive tile preview capabilities.\nIt is designed to make Martin accessible to users who prefer graphical interfaces over command-line tools.</p>\n<h3 id=\"features\">Features:</h3>\n<ul>\n<li> see basic metrics</li>\n<li> inspect tiles</li>\n<li> view styles with mapunik as an add-on</li>\n<li> view sprites</li>\n<li> view fonts</li>\n</ul>\n<h4 id=\"dark-mode\">Dark mode</h4>\n<table>\n<thead>\n<tr>\n<th><img src=\"https://github.com/user-attachments/assets/6aee1f98-d098-45da-a76e-2d97c30635c0\" alt=\"\" loading=\"lazy\"></th>\n<th><img src=\"https://github.com/user-attachments/assets/f32c1597-3b89-48eb-8488-e2220380ad42\" alt=\"\" loading=\"lazy\"></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><img src=\"https://github.com/user-attachments/assets/2911f874-f8f8-4252-9d44-377e07b357be\" alt=\"\" loading=\"lazy\"></td>\n<td><img src=\"https://github.com/user-attachments/assets/b4214069-8022-4d9a-b04c-ea02b924d0b3\" alt=\"\" loading=\"lazy\"></td>\n</tr>\n<tr>\n<td><img src=\"https://github.com/user-attachments/assets/9534c952-0241-492e-bee6-cf2ec49f6e24\" alt=\"\" loading=\"lazy\"></td>\n<td><img src=\"https://github.com/user-attachments/assets/cc231e62-9061-4eda-9e37-1c992bcd2171\" alt=\"\" loading=\"lazy\"></td>\n</tr>\n</tbody>\n</table>\n<h4 id=\"light-mode\">Light mode</h4>\n<table>\n<thead>\n<tr>\n<th><img src=\"https://github.com/user-attachments/assets/6aee1f98-d098-45da-a76e-2d97c30635c0\" alt=\"\" loading=\"lazy\"></th>\n<th><img src=\"https://github.com/user-attachments/assets/5a1ad7ad-ec10-49ae-a3df-0d17825fa991\" alt=\"\" loading=\"lazy\"></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><img src=\"https://github.com/user-attachments/assets/c579d420-e1dd-43c1-8ddb-8a268ef7ac72\" alt=\"\" loading=\"lazy\"></td>\n<td><img src=\"https://github.com/user-attachments/assets/17a1e5d3-4f23-4e0c-94e9-360a2b68c851\" alt=\"\" loading=\"lazy\"></td>\n</tr>\n<tr>\n<td><img src=\"https://github.com/user-attachments/assets/efbd6733-f9f9-48b1-9095-d14a44ff987c\" alt=\"\" loading=\"lazy\"></td>\n<td><img src=\"https://github.com/user-attachments/assets/60b6fc69-e102-4fb6-8f7c-f17083b7fac7\" alt=\"\" loading=\"lazy\"></td>\n</tr>\n</tbody>\n</table>\n<p>GitHub Issues: <a href=\"https://github.com/maplibre/martin/issues/1120\" target=\"_blank\" rel=\"noopener\">#156</a></p>"
+  },
+  "martin-tile-server/style-serving": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "style-serving",
+   "title": "Style Serving",
+   "image": "/m/_astro/image.B_rqrMLh_Z1cWyXm.svg",
+   "released": "April 2025",
+   "html": "<p>Martin should be the only service that one needs to run a maplibre map.\nAs such, we currently, support</p>\n<ul>\n<li>Tiles</li>\n<li>Fonts</li>\n<li>Sprites</li>\n</ul>\n<p>Another important part is serving of styles, while technically simple, this enables a variety of new functionality.</p>\n<p>GitHub Issues: <a href=\"https://github.com/maplibre/martin/issues/1607\" target=\"_blank\" rel=\"noopener\">#1607</a>\nSpecification: <a href=\"https://maplibre.org/maplibre-style-spec/\" target=\"_blank\" rel=\"noopener\">MapLibre Style Spec</a></p>"
+  },
+  "martin-tile-server/martin-cp": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "martin-cp",
+   "title": "martin-cp Bulk Tile Generation",
+   "image": "/m/_astro/image.BRhwRdWB_Z1cWyXm.svg",
+   "released": "November 2023",
+   "html": "<p><code>martin-cp</code> is a standalone CLI for bulk-copying tiles from any Martin-supported source into an MBTiles or PMTiles archive - similar in spirit to <code>tilelive-copy</code> and <code>tippecanoe</code>, but reusing Martin’s own source configuration and CLI.</p>\n<p>It runs without starting the tile server, ships as a single binary with no external dependencies, and is intended for seeding caches, producing offline extracts, and generating static tile archives for CDN distribution.</p>\n<p>Capabilities:</p>\n<ul>\n<li>Copy tiles from any configured Martin source (PostGIS, MBTiles, PMTiles, ..) into MBTiles or PMTiles</li>\n<li>Bounding box, zoom range, and minimum-zoom filtering</li>\n<li>Default bounds inferred from configured sources for sparse source sets</li>\n<li>Human-readable progress and time estimates</li>\n</ul>\n<p>Documentation: <a href=\"https://maplibre.org/martin/martin-cp.html\" target=\"_blank\" rel=\"noopener\">martin-cp Guide</a></p>"
+  },
+  "martin-tile-server/data-pmtiles": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "data-pmtiles",
+   "title": "PMTiles Support",
+   "image": "/m/_astro/image.DRo-VB8a_Z1cWyXm.svg",
+   "released": "February 2023",
+   "html": "<p>Cloud-native PMTiles support for efficient tile serving from object storage.</p>\n<p>PMTiles enables serverless tile serving directly from cloud storage (S3, GCS, Azure) using HTTP range requests.\nOptimized for CDN distribution with minimal infrastructure requirements.</p>\n<p>Features:</p>\n<ul>\n<li>Direct serving from cloud storage</li>\n<li>Local and remote file support</li>\n<li>CDN-friendly caching headers</li>\n</ul>\n<p>Specification: <a href=\"https://github.com/protomaps/PMTiles\" target=\"_blank\" rel=\"noopener\">PMTiles Format</a></p>"
+  },
+  "martin-tile-server/data-postgis": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "data-postgis",
+   "title": "PostgreSQL/PostGIS Integration",
+   "image": "/m/_astro/image.D20Si11a_Z1cWyXm.svg",
+   "released": "January 2023",
+   "html": "<p>Direct vector tile generation from PostgreSQL/PostGIS databases.</p>\n<p>Martin serves tiles directly from Postgres tables, views, and functions without preprocessing.\nFeatures automatic schema discovery, connection pooling, and optimized spatial queries.</p>\n<p>Key capabilities:</p>\n<ul>\n<li>Table and function-based tile sources</li>\n<li>Custom SQL queries for complex tiles</li>\n<li>Automatic spatial indexing</li>\n<li>Dynamic zoom level configuration</li>\n</ul>\n<p>Documentation: <a href=\"https://maplibre.org/martin/pg-connections.html\" target=\"_blank\" rel=\"noopener\">Postgres Sources Guide</a></p>"
+  },
+  "martin-tile-server/data-mbtiles": {
+   "status": "Released",
+   "project": "martin-tile-server",
+   "slug": "data-mbtiles",
+   "title": "MBTiles Support",
+   "image": "/m/_astro/image.CRyhU1Kk_Z1cWyXm.svg",
+   "released": "December 2022",
+   "html": "<p>Native support for serving tiles from MBTiles archives.</p>\n<p>Martin serves both vector and raster tiles directly from MBTiles files with automatic metadata extraction and TileJSON generation.</p>\n<p>Features:</p>\n<ul>\n<li>Vector and raster tile formats (PNG, JPEG, WebP)</li>\n<li>Automatic format detection</li>\n</ul>\n<p>GitHub Issues: <a href=\"https://github.com/maplibre/martin/issues/494\" target=\"_blank\" rel=\"noopener\">#494</a></p>\n<p>Documentation: <a href=\"https://maplibre.org/martin/sources-files.html\" target=\"_blank\" rel=\"noopener\">MBTiles Sources Guide</a></p>"
+  }
+ }
+}

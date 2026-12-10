@@ -1,0 +1,2965 @@
+/*
+ * The home page sections (src/views/Page.tsx). Numbered: 01 Hero (components/sections/Hero), 03 Gallery
+ * (components/demos/gallery), 05 Platforms (components/sections/Platforms, device frames included),
+ * 06 Community, 07 Sponsorship, 08 Final CTA; 04 is the Exploded map, in exploded.css, and 02 has no
+ * rules of its own. The numbers are labels, not the page order. Then, unnumbered:
+ * Proof strip (ProofStats), Trusted by (TrustedBy), Ecosystem story (EcosystemStory), Sponsors page
+ * (components/ui/Reasons), Switching from a commercial SDK (Switch), Also in the ecosystem
+ * (EcosystemMore). Unqualified names are in components/sections/.
+ */
+/* ================= 01 Hero ================= */
+
+.ml-hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  /* never taller than the window (a phone held sideways is about 390 px tall) */
+  min-height: min(620px, 100svh);
+  background: var(--ml-dark);
+  color: var(--ml-gray-50);
+  overflow: hidden;
+  /* how far the copy sits above the hero's bottom edge (.ml-hero__content) */
+  --hero-copy-bottom: clamp(128px, 18vh, 190px);
+}
+.ml-hero__map {
+  position: absolute;
+  inset: 0;
+  /* Starfield behind the transparent space around the globe */
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(1px 1px at 28% 72%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 12%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 63% 38%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 76% 9%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 64%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 94% 26%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 7% 88%, rgba(255, 255, 255, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 52% 92%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(ellipse at 72% 52%, rgba(40, 93, 170, 0.28), transparent 50%), #03050a;
+  background-size:
+    340px 340px,
+    420px 420px,
+    520px 520px,
+    380px 380px,
+    460px 460px,
+    600px 600px,
+    300px 300px,
+    500px 500px,
+    440px 440px,
+    100% 100%,
+    100% 100%;
+}
+
+.ml-hero__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 12, 17, 0.75) 0%, rgba(10, 12, 17, 0.25) 12%, rgba(10, 12, 17, 0) 26%),
+    linear-gradient(0deg, rgba(10, 12, 17, 0.9) 0%, rgba(10, 12, 17, 0.35) 30%, rgba(10, 12, 17, 0) 55%),
+    linear-gradient(90deg, rgba(10, 12, 17, 0.6) 0%, rgba(10, 12, 17, 0.25) 45%, rgba(10, 12, 17, 0) 70%),
+    radial-gradient(ellipse at 0% 100%, rgba(10, 12, 17, 0.7), transparent 60%);
+  z-index: 1;
+}
+.ml-hero[data-daylight] .ml-hero__vignette {
+  background:
+    linear-gradient(180deg, rgba(10, 12, 17, 0.55) 0%, rgba(10, 12, 17, 0) 14%),
+    linear-gradient(0deg, rgba(10, 12, 17, 0.75) 0%, rgba(10, 12, 17, 0.2) 22%, rgba(10, 12, 17, 0) 40%),
+    linear-gradient(90deg, rgba(10, 12, 17, 0.62) 0%, rgba(10, 12, 17, 0.28) 38%, rgba(10, 12, 17, 0) 58%),
+    radial-gradient(ellipse at 0% 100%, rgba(10, 12, 17, 0.65), transparent 55%);
+}
+.ml-hero__content {
+  position: absolute;
+  inset: auto 0 var(--hero-copy-bottom) 0;
+  z-index: 3;
+  pointer-events: none;
+}
+/* The copy lets drags through to the map; only its buttons take the pointer (.ml-hero__ctas) */
+.ml-hero__copy {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.ml-hero__eyebrow {
+  color: color-mix(in srgb, var(--ml-gray-50) 72%, transparent);
+  font-weight: var(--ml-weight-medium);
+  margin-bottom: 18px;
+}
+.ml-hero__live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-hero__live-dot {
+    animation: live 2s infinite;
+  }
+}
+@keyframes live {
+  70% {
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+.ml-hero__title {
+  font-family: var(--ml-font-display);
+  font-size: var(--ml-text-hero);
+  line-height: 0.98;
+  font-weight: var(--ml-weight-regular);
+  letter-spacing: var(--ml-tracking-hero);
+  max-width: 11ch;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.35);
+}
+.ml-hero__sub {
+  margin-top: 20px;
+  font-size: var(--ml-text-lead);
+  color: color-mix(in srgb, var(--ml-gray-50) 78%, transparent);
+  max-width: 36ch;
+}
+.ml-hero__ctas {
+  margin-top: 32px;
+  pointer-events: auto;
+}
+.ml-hero .ml-btn {
+  --btn-bg: var(--ml-gray-50);
+  --btn-fg: var(--ml-navy-900);
+}
+.ml-hero .ml-btn--glass {
+  --btn-bg: rgba(255, 255, 255, 0.12);
+  --btn-fg: var(--ml-white);
+}
+.ml-hero__dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+.ml-hero__dock > * {
+  pointer-events: auto;
+}
+.ml-hero__tour {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(20, 23, 31, 0.55);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 0 0 1px var(--ml-hairline-on-dark);
+}
+.ml-hero__tour-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--ml-white);
+  background: var(--ml-hairline-on-dark);
+}
+.ml-hero__tour-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.ml-hero__stops {
+  display: flex;
+  gap: 2px;
+}
+.ml-hero__stop {
+  display: grid;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--ml-radius-pill);
+  text-align: left;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-hero__stop[aria-current='step'],
+.ml-hero__stop:hover {
+  color: var(--ml-white);
+}
+.ml-hero__stop-bar {
+  position: relative;
+  display: block;
+  height: 2px;
+  min-width: 64px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.ml-hero__stop-bar > span {
+  position: absolute;
+  inset: 0;
+  background: var(--ml-white);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.ml-hero__stop[aria-current='step'] .ml-hero__stop-bar > span {
+  transform: scaleX(1);
+}
+.ml-hero__stop-bar > span[data-run='true'] {
+  animation: tour-progress linear forwards;
+}
+@keyframes tour-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.ml-hero__place {
+  font-size: var(--ml-text-small);
+  color: rgba(255, 255, 255, 0.65);
+  text-align: right;
+  margin-right: 56px;
+}
+.ml-hero__place span {
+  color: var(--ml-white);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-hero .maplibregl-ctrl-bottom-right {
+  bottom: 84px;
+}
+@media (max-width: 760px) {
+  .ml-hero {
+    --hero-copy-bottom: 120px;
+  }
+  .ml-hero__stop-label {
+    display: none;
+  }
+  .ml-hero__stop {
+    padding: 10px 6px;
+  }
+  .ml-hero__stop-bar {
+    min-width: 32px;
+  }
+  .ml-hero__place {
+    display: none;
+  }
+  .ml-hero .maplibregl-ctrl-bottom-right {
+    display: none;
+  }
+}
+
+/* ================= 03 Gallery ================= */
+
+.ml-gallery-sec {
+  background: var(--ml-bg);
+}
+.ml-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+/* The stage is a flip card (Apple-style): live map on the front, code on the back */
+.ml-gallery__main {
+  min-width: 0;
+}
+.ml-gallery__stage {
+  position: relative;
+  perspective: 2200px;
+}
+.ml-gallery__flip {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 850ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ml-gallery__flip[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+.ml-gallery__face {
+  grid-area: 1 / 1;
+  position: relative;
+  border-radius: var(--ml-radius-xl);
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 40px 120px rgba(0, 0, 0, 0.5);
+}
+.ml-gallery__face--back {
+  /* Matches the map's height (and scrolls) instead of stretching the card */
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  background: radial-gradient(ellipse at 100% 0%, rgba(130, 180, 254, 0.14), transparent 55%), var(--ml-dark);
+  /* data-theme="dark" (Gallery.tsx) sets the dark-theme tokens; take its text colour too */
+  color: var(--ml-fg);
+}
+.ml-gallery__backhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.ml-gallery__backk {
+  font-size: var(--ml-text-h4);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+.ml-gallery__code {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ml-gallery__code pre {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+/* </> on the map, map icon on the code side — same round glass button */
+.ml-gallery__flipbtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ml-white);
+  background: var(--ml-surface-glass-overlay);
+  backdrop-filter: var(--ml-glass-blur);
+  -webkit-backdrop-filter: var(--ml-glass-blur);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  transition:
+    background-color var(--ml-duration-fast),
+    transform var(--ml-duration-fast) var(--ml-ease-out);
+}
+.ml-gallery__flipbtn:hover,
+.ml-gallery__flipbtn:focus-visible {
+  /* hover: the overlay glass, denser */
+  background: color-mix(in srgb, var(--ml-dark) 88%, transparent);
+  transform: scale(1.06);
+}
+.ml-gallery__flipbtn--back {
+  position: static;
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-gallery__flip {
+    transition: none;
+  }
+}
+.ml-gallery__map {
+  height: min(72vh, 720px);
+  min-height: 420px;
+}
+.ml-gallery__overlay {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 3;
+}
+.ml-gallery__overlay > * {
+  pointer-events: auto;
+}
+/* The open credits line (the satellite demo opens it, as the imagery's licence asks) stays clear of the options */
+.ml-gallery__map .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  max-width: calc(100% - 280px);
+}
+.ml-gallery__options {
+  /* Overlay glass (Surfaces): the visitor changes the map style under it, so it never changes tone */
+  background: var(--ml-surface-glass-overlay);
+  backdrop-filter: var(--ml-glass-blur);
+  -webkit-backdrop-filter: var(--ml-glass-blur);
+}
+.ml-gallery__options button {
+  color: rgba(255, 255, 255, 0.75);
+}
+.ml-gallery__options button[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--ml-white);
+}
+.ml-gallery__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--ml-radius-pill);
+  background: var(--ml-surface-glass-overlay);
+  backdrop-filter: var(--ml-glass-blur);
+  -webkit-backdrop-filter: var(--ml-glass-blur);
+  font-size: var(--ml-text-micro);
+  color: #e5e5ea;
+}
+.ml-gallery__side {
+  display: grid;
+  gap: 20px;
+}
+.ml-gallery__tabs {
+  display: grid;
+  gap: 2px;
+  /* Rows hug their content: in a full-screen section the list is stretched to the window's height,
+     and the default (normal = stretch) would spread the spare height under every row */
+  align-content: start;
+}
+/* Each capability is an accordion row: the open one shows its description and the code toggle */
+.ml-gallery__item {
+  border-radius: var(--ml-radius-md);
+  transition: background-color var(--ml-duration-fast);
+}
+.ml-gallery__item[data-active] > .ml-gallery__tab,
+.ml-gallery__item[data-active] > .ml-gallery__acc {
+  background: var(--ml-tint);
+}
+.ml-gallery__item[data-active] > .ml-gallery__acc {
+  border-radius: 0 0 var(--ml-radius-md) var(--ml-radius-md);
+}
+.ml-gallery__item[data-active]:has(> .ml-gallery__acc[data-open]) > .ml-gallery__tab {
+  border-radius: var(--ml-radius-md) var(--ml-radius-md) 0 0;
+}
+.ml-gallery__tab {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--ml-radius-md);
+  text-align: left;
+  color: var(--ml-fg-muted);
+  transition: color var(--ml-duration-fast);
+}
+.ml-gallery__tab:hover,
+.ml-gallery__item[data-active] .ml-gallery__tab {
+  color: var(--ml-fg);
+}
+.ml-gallery__tab-num {
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-micro); /* a full role colour, not faded: 4.5:1 on Paper and on black */
+}
+.ml-gallery__tab-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-ui);
+  /* Titles are short labels: always one line */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ml-gallery__chev {
+  align-self: center;
+  opacity: 0.5;
+  transition:
+    transform var(--ml-duration-fast),
+    opacity var(--ml-duration-fast);
+}
+.ml-gallery__tab[aria-expanded='true'] .ml-gallery__chev {
+  transform: rotate(180deg);
+  opacity: 0.9;
+}
+.ml-gallery__acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ml-gallery__acc[data-open] {
+  grid-template-rows: 1fr;
+}
+.ml-gallery__acc-inner {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 14px 0 48px;
+  transition: padding 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ml-gallery__acc[data-open] .ml-gallery__acc-inner {
+  padding-bottom: 16px;
+}
+.ml-gallery__blurb {
+  max-width: 62ch;
+  font-size: var(--ml-text-small);
+  line-height: 1.5;
+  color: var(--ml-fg-secondary);
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+/* The narrow-screen copy of the open item's details (the list is a chip row there) */
+.ml-gallery__panel--narrow {
+  display: none;
+}
+.ml-gallery__more {
+  display: inline-flex;
+  margin-top: 16px;
+  padding: 0 4px;
+  font-size: var(--ml-text-small);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-gallery__acc,
+  .ml-gallery__acc-inner {
+    transition: none;
+  }
+}
+@media (max-width: 1100px) {
+  .ml-gallery__acc {
+    display: none;
+  }
+  .ml-gallery__chev {
+    display: none;
+  }
+  .ml-gallery__panel--narrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 16px;
+    padding: 0 4px;
+  }
+}
+@media (max-width: 560px) {
+  .ml-gallery__panel--narrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+@media (max-width: 1100px) {
+  .ml-gallery {
+    grid-template-columns: 1fr;
+  }
+  .ml-gallery__tabs {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 6px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .ml-gallery__item {
+    flex: none;
+    scroll-snap-align: start;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .ml-gallery__map {
+    height: 62vh;
+    min-height: 360px;
+  }
+  .ml-gallery__overlay {
+    right: 16px;
+  }
+}
+
+/* ================= 05 Platforms ================= */
+
+.ml-plat {
+  display: grid;
+  gap: 40px;
+  --stage-h: clamp(440px, calc(var(--ml-screen) - 190px), 820px);
+}
+.ml-plat__tabs {
+  justify-self: start;
+}
+.ml-plat__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(32px, 5vw, 72px);
+}
+.ml-plat__device {
+  position: relative;
+  justify-self: center;
+  --chrome: 0px;
+  --sh: min(calc(100cqh - var(--chrome)), calc(100cqw / var(--ar)), calc(var(--ml-container) / var(--ar)));
+  transition: width var(--ml-duration-slow) var(--ml-ease-out);
+}
+.ml-plat__screen {
+  position: relative;
+  overflow: hidden;
+  background: #0e1219;
+}
+/* The car's location: a white-ringed blue disc with a heading arrow, lying flat on the map */
+.ml-plat__puck {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ml-blue-500);
+  box-shadow:
+    0 0 0 4px var(--ml-white),
+    0 0 0 12px rgba(47, 111, 224, 0.22),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.ml-plat__puck::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: translate(-50%, -62%);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 13px solid var(--ml-white);
+}
+.ml-plat__map {
+  position: absolute;
+  inset: 0;
+}
+.ml-plat__device--laptop {
+  max-width: 760px;
+}
+.ml-plat__device--laptop .ml-plat__screen {
+  aspect-ratio: 16 / 10;
+  border: 12px solid #1c1c1e;
+  border-bottom-width: 18px;
+  border-radius: 18px 18px 6px 6px;
+  box-shadow: 0 0 0 1px #3a3a3c;
+}
+.ml-plat__base {
+  height: 16px;
+  margin: 0 -7%;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(#d1d1d6, var(--ml-gray-400));
+  box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.35);
+}
+/* ---- Device frames: iPhone, Android (Pixel-style) and tablet look distinct ---- */
+
+/* iPhone: titanium band, thin even bezel, Dynamic Island, home indicator */
+.ml-plat__device--iphone .ml-plat__screen {
+  aspect-ratio: 9 / 19.5;
+  border: 10px solid #0b0b0d;
+  border-radius: 52px;
+  box-shadow:
+    0 0 0 2px #8e8a85,
+    0 0 0 3.5px #4a4744,
+    0 0 0 4px #c9c5bf,
+    0 50px 90px -24px rgba(0, 0, 0, 0.45);
+}
+.ml-plat__island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 4;
+  width: 33%;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-black);
+}
+
+/* Android: flatter matte frame, slightly squarer corners, centred punch-hole camera */
+.ml-plat__device--android .ml-plat__screen {
+  aspect-ratio: 9 / 20;
+  border: 9px solid #202124;
+  border-radius: 38px;
+  box-shadow:
+    0 0 0 2px #3c4043,
+    0 0 0 3px #5f6368,
+    0 50px 90px -24px rgba(0, 0, 0, 0.45);
+}
+.ml-plat__punch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #2a2f3a, var(--ml-black) 60%);
+}
+
+/* Tablet (landscape): even bezel all round, front camera on the long edge */
+.ml-plat__device--tablet .ml-plat__screen {
+  aspect-ratio: 4 / 3;
+  border: 16px solid #0b0b0d;
+  border-radius: 34px;
+  box-shadow:
+    0 0 0 2px #a7a39d,
+    0 0 0 3px #5b5854,
+    0 50px 90px -30px rgba(0, 0, 0, 0.45);
+}
+.ml-plat__tcam {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #1f2430;
+  box-shadow: inset 0 0 0 1px #2d3442;
+}
+
+/* Hardware buttons on the frame edges */
+.ml-plat__buttons i {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6e6a65, #b8b4ae);
+}
+.ml-plat__device--iphone .ml-plat__buttons i:nth-child(1) {
+  left: -4px;
+  top: 17%;
+  height: 4%;
+}
+.ml-plat__device--iphone .ml-plat__buttons i:nth-child(2) {
+  left: -4px;
+  top: 24%;
+  height: 8%;
+}
+.ml-plat__device--iphone .ml-plat__buttons i:nth-child(3) {
+  right: -4px;
+  top: 26%;
+  height: 11%;
+}
+.ml-plat__device--android .ml-plat__buttons i {
+  right: -4px;
+  background: linear-gradient(90deg, #5f6368, #3c4043);
+}
+.ml-plat__device--android .ml-plat__buttons i:nth-child(1) {
+  top: 20%;
+  height: 7%;
+}
+.ml-plat__device--android .ml-plat__buttons i:nth-child(2) {
+  top: 30%;
+  height: 13%;
+}
+.ml-plat__device--android .ml-plat__buttons i:nth-child(3) {
+  display: none;
+}
+
+/* Status bars */
+.ml-plat__status {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #111;
+  font-weight: var(--ml-weight-semibold);
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+}
+.ml-plat__status--ios {
+  height: 46px;
+  padding: 2px 9% 0 11%;
+  font-size: var(--ml-text-caption);
+}
+.ml-plat__status--android {
+  height: 38px;
+  padding: 0 7%;
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-medium);
+}
+.ml-plat__status--tablet {
+  height: 26px;
+  padding: 0 3%;
+  font-size: var(--ml-text-label);
+}
+.ml-plat__sicons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ml-plat__signal {
+  width: 15px;
+  height: 10px;
+  background: linear-gradient(
+    90deg,
+    currentColor 0 3px,
+    transparent 3px 4px,
+    currentColor 4px 7px,
+    transparent 7px 8px,
+    currentColor 8px 11px,
+    transparent 11px 12px,
+    currentColor 12px 15px
+  );
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.ml-plat__wifi {
+  width: 13px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(50% 100%, 0 25%, 15% 8%, 50% 0, 85% 8%, 100% 25%);
+}
+.ml-plat__battery {
+  width: 22px;
+  height: 10px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  background: linear-gradient(90deg, currentColor 72%, transparent 72%) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat;
+}
+.ml-plat__battery--android {
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  background: linear-gradient(0deg, currentColor 72%, transparent 72%) 1.5px 1.5px / calc(100% - 3px) calc(100% - 3px) no-repeat;
+}
+
+/* Home indicator (iOS / iPadOS) and gesture bar (Android) */
+.ml-plat__homebar {
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.78);
+  pointer-events: none;
+}
+.ml-plat__navbar {
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.ml-plat__homebar {
+  bottom: 8px;
+  width: 36%;
+  height: 5px;
+}
+.ml-plat__homebar--tablet {
+  bottom: 6px;
+  width: 22%;
+  height: 4px;
+}
+.ml-plat__navbar {
+  bottom: 10px;
+  width: 28%;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.55);
+}
+/* Keep map controls clear of the rounded corners and bars */
+.ml-plat__device--iphone .maplibregl-ctrl-bottom-right,
+.ml-plat__device--android .maplibregl-ctrl-bottom-right {
+  bottom: 18px;
+  right: 10px;
+}
+.ml-plat__device--tablet .maplibregl-ctrl-bottom-right {
+  bottom: 12px;
+}
+
+/* Android tablet (Flutter): portrait, slim even bezel, punch-hole camera, gesture bar */
+.ml-plat__device--atablet {
+  --ar: 0.625;
+  --ml-container: 420px;
+  max-width: none;
+}
+.ml-plat__device--atablet .ml-plat__screen {
+  aspect-ratio: 10 / 16;
+  border: 12px solid #1f2023;
+  border-radius: 26px;
+  box-shadow:
+    0 0 0 1.5px #5b5d63,
+    0 40px 80px -28px rgba(0, 0, 0, 0.45);
+}
+.ml-plat__punch--tablet {
+  top: 10px;
+  left: 50%;
+}
+
+/* Embedded: a car centre console — landscape touchscreen on a mount, set into the dashboard */
+.ml-plat__device--dashboard .ml-plat__screen {
+  aspect-ratio: 16 / 9;
+  border: 10px solid #0d0d0f;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 1px #3a3a3e,
+    0 30px 60px -24px rgba(0, 0, 0, 0.55);
+}
+.ml-car {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  color: var(--ml-white);
+  font-size: var(--ml-text-micro);
+}
+.ml-car__panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 26%;
+  display: grid;
+  align-content: space-evenly;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: linear-gradient(90deg, rgba(10, 12, 16, 0.92), rgba(10, 12, 16, 0.78));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.ml-car__gear {
+  display: flex;
+  gap: 10px;
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-gray-400);
+}
+.ml-car__gear b {
+  color: var(--ml-white);
+}
+.ml-car__speed {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+}
+.ml-car__speed strong {
+  font-size: clamp(1.75rem, 4.2cqw, 3rem);
+  font-weight: var(--ml-weight-regular);
+  letter-spacing: var(--ml-tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+.ml-car__speed span {
+  margin-top: 4px;
+  color: var(--ml-gray-400);
+}
+.ml-car__range {
+  position: relative;
+  width: 80%;
+  height: 6px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+}
+.ml-car__range i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: #34c759;
+}
+.ml-car__range span {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--ml-gray-400);
+}
+.ml-car__turn {
+  position: absolute;
+  top: 12px;
+  left: calc(26% + 12px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: var(--ml-radius-md);
+  background: rgba(18, 22, 30, 0.88);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.ml-car__arrow {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #6fb1ff;
+}
+.ml-car__turn strong {
+  display: block;
+  font-size: var(--ml-text-small);
+}
+.ml-car__turn small {
+  color: var(--ml-gray-400);
+}
+.ml-car__status {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  gap: 12px;
+  padding: 4px 10px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(18, 22, 30, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+.ml-car__dock {
+  position: absolute;
+  left: 26%;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: rgba(10, 12, 16, 0.9);
+  color: #d1d1d6;
+}
+.ml-car__temp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ml-text-small);
+  font-variant-numeric: tabular-nums;
+}
+.ml-car__temp em {
+  font-style: normal;
+  color: var(--ml-gray-400);
+}
+/* More of the in-car screen: speed limit, car-from-above, media, arrival card */
+.ml-car__drive {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ml-car__limit {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3.5px solid var(--ml-danger);
+  border-radius: 50%;
+  background: var(--ml-white);
+  color: #111;
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-micro);
+}
+.ml-car__top {
+  width: 58%;
+  max-width: 120px;
+}
+.ml-car__media {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 92%;
+  padding: 6px 8px;
+  border-radius: var(--ml-radius-sm);
+  background: rgba(255, 255, 255, 0.07);
+}
+.ml-car__cover {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--ml-radius-xs);
+  background: linear-gradient(135deg, #ff9f0a, var(--ml-danger));
+}
+.ml-car__track {
+  display: grid;
+  min-width: 0;
+}
+.ml-car__track b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ml-car__track small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ml-gray-400);
+}
+.ml-car__eta {
+  position: absolute;
+  left: calc(26% + 12px);
+  bottom: 56px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--ml-radius-md);
+  background: rgba(18, 22, 30, 0.88);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+.ml-car__eta strong {
+  font-size: var(--ml-text-small);
+}
+.ml-car__eta span {
+  color: var(--ml-gray-400);
+}
+.ml-car__eta i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ml-gray-400);
+  align-self: center;
+}
+.ml-car__lte {
+  color: var(--ml-gray-400);
+  font-weight: var(--ml-weight-semibold);
+}
+
+/* Keep the map's attribution and controls clear of the dock */
+.ml-plat__device--dashboard .maplibregl-ctrl-bottom-right,
+.ml-plat__device--dashboard .maplibregl-ctrl-bottom-left {
+  bottom: 44px;
+}
+.ml-plat__device--dashboard .maplibregl-ctrl-bottom-left {
+  left: 26%;
+}
+.ml-plat__info {
+  display: grid;
+  gap: 18px;
+}
+.ml-plat__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 960px) {
+  .ml-plat__body {
+    grid-template-columns: 1fr;
+  }
+  .ml-plat__tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .ml-plat__tabs button {
+    flex: none;
+  }
+}
+
+/*
+ * Stable stage: the section fills the screen, and the device frame is sized to fit a fixed-height
+ * stage (by height, width and the frame's own max size), so switching Web / iOS / Android / … only
+ * swaps the frame — the tabs, the text column and the rest of the page never move.
+ */
+.ml-plat__body {
+  align-items: stretch;
+}
+.ml-plat__stage {
+  height: var(--stage-h);
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.ml-plat__device {
+  width: calc(var(--sh) * var(--ar));
+  max-width: none;
+}
+.ml-plat__device--laptop {
+  --ar: 1.6;
+  --ml-container: 760px;
+  --chrome: 16px; /* the base under the screen */
+  max-width: none;
+}
+.ml-plat__device--iphone {
+  --ar: 0.4615;
+  --ml-container: 296px;
+  max-width: none;
+}
+.ml-plat__device--android {
+  --ar: 0.45;
+  --ml-container: 300px;
+  max-width: none;
+}
+.ml-plat__device--tablet {
+  --ar: 1.3333;
+  --ml-container: 720px;
+  max-width: none;
+}
+.ml-plat__device--dashboard {
+  --ar: 1.7778;
+  --ml-container: 820px;
+  max-width: none;
+}
+/* The text column keeps the stage's height; long code scrolls inside its block */
+.ml-plat__info {
+  height: var(--stage-h);
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  align-content: stretch;
+  min-height: 0;
+}
+.ml-plat__info > :nth-child(4) {
+  min-height: 0;
+  overflow: auto;
+}
+@media (max-width: 960px) {
+  #platforms {
+    min-height: 0;
+  }
+  .ml-plat {
+    --stage-h: clamp(380px, 62svh, 560px);
+  }
+  .ml-plat__info {
+    height: 620px;
+  }
+}
+
+/* ================= 06 Community ================= */
+
+/* Contribute page: project picker, live GitHub figures (components/ui/StatStrip), contributor wall */
+.ml-repo-people__pick {
+  margin-bottom: 28px;
+}
+.ml-community-stats {
+  margin-bottom: 56px;
+}
+
+.ml-community__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  margin-bottom: 96px;
+}
+.ml-community__grid h3 {
+  margin-bottom: 24px;
+}
+.ml-faces {
+  display: grid;
+  gap: 20px;
+}
+.ml-faces__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 8px;
+}
+.ml-faces__grid img,
+.ml-faces__ph {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ml-gray-100);
+  transition: transform var(--ml-duration-fast) var(--ml-ease-out);
+}
+.ml-faces__grid a:hover img {
+  transform: scale(1.12);
+}
+.ml-list-row--stack {
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'title meta' 'body body';
+  gap: 6px 16px;
+}
+.ml-list-row--stack .ml-list-row__title {
+  grid-area: title;
+}
+.ml-list-row--stack .ml-muted {
+  grid-area: body;
+}
+.ml-list-row--stack .ml-list-row__meta {
+  grid-area: meta;
+}
+.ml-news-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.ml-news-strip a {
+  --kc: var(--ml-blue-500);
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  justify-items: start;
+  height: 100%;
+  padding-bottom: 18px;
+  border-radius: var(--ml-radius-lg);
+  overflow: hidden;
+  background: var(--ml-bg-subtle, var(--ml-gray-50));
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+  transition:
+    transform var(--ml-duration-fast),
+    box-shadow var(--ml-duration-fast);
+}
+.ml-news-strip a > :not(.ml-news-strip__cover) {
+  margin-inline: 18px;
+}
+.ml-news-strip a:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 0 0 1px var(--ml-border),
+    0 14px 30px var(--ml-hairline-on-light);
+}
+.ml-news-strip a[data-kind='announcement'] {
+  --kc: var(--ml-danger);
+}
+.ml-news-strip a[data-kind='governance'] {
+  --kc: #c27c0e;
+}
+.ml-news-strip a[data-kind='project'] {
+  --kc: #1a9e74;
+}
+.ml-news-strip a[data-kind='community'] {
+  --kc: #8e4ec6;
+}
+/* The cover: only a light tint of the category colour and its name */
+.ml-news-strip__cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  padding: 12px 14px;
+  color: var(--kc);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--kc) 9%, var(--ml-white)),
+    color-mix(in srgb, var(--kc) 17%, var(--ml-white))
+  );
+}
+.ml-news-strip__badge {
+  position: relative;
+  padding: 3px 10px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-label);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-caps);
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--kc) 75%, #111);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.ml-news-strip a time {
+  margin-top: auto;
+}
+.ml-news-strip__title {
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-snug);
+  line-height: 1.3;
+}
+.ml-news-strip a:hover .ml-news-strip__title {
+  color: var(--ml-accent);
+}
+@media (max-width: 960px) {
+  .ml-community__grid {
+    grid-template-columns: 1fr;
+  }
+  .ml-news-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ml-news-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= 07 Sponsorship ================= */
+
+.ml-sponsor {
+  background: var(--ml-bg);
+}
+.ml-sponsor__glow {
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(130, 180, 254, 0.18), transparent 60%);
+  pointer-events: none;
+}
+.ml-sponsor .ml-btn--accent {
+  --btn-bg: var(--ml-gray-50);
+  --btn-fg: var(--ml-navy-900);
+}
+.ml-sponsor .ml-btn--accent svg {
+  color: var(--ml-sponsor);
+}
+.ml-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  margin-bottom: 80px;
+}
+.ml-pillar {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding-top: 24px;
+  border-top: 1px solid var(--ml-border);
+}
+.ml-pillar__num {
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-micro);
+  color: var(--ml-accent);
+}
+/* Open table: row dividers only, no box around it */
+.ml-tiers {
+  border-bottom: 1px solid var(--ml-border);
+}
+.ml-tiers__ctas {
+  margin-top: clamp(16px, 3svh, 28px);
+}
+.ml-tiers__row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 16px;
+  padding: clamp(10px, 1.9svh, 20px) 28px;
+  border-top: 1px solid var(--ml-border);
+  align-items: baseline;
+}
+.ml-tiers__row--head {
+  border-top: 0;
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg-muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+.ml-tiers__name {
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-tiers__fee {
+  font-size: var(--ml-text-h4);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 960px) {
+  .ml-pillars {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .ml-tiers__row {
+    grid-template-columns: 1fr 1fr;
+    padding: 16px 20px;
+  }
+  .ml-tiers__row--head {
+    display: none;
+  }
+  .ml-tiers__row > span:nth-child(3)::before {
+    content: 'Dev Fund ';
+    color: var(--ml-fg-muted);
+  }
+  .ml-tiers__row > span:nth-child(4)::before {
+    content: 'Council ';
+    color: var(--ml-fg-muted);
+  }
+}
+
+/* ================= 08 Final CTA ================= */
+
+.ml-final {
+  position: relative;
+  height: 92vh;
+  height: 92svh;
+  min-height: min(600px, 100svh);
+  background: var(--ml-dark);
+  color: var(--ml-gray-50);
+  overflow: hidden;
+}
+.ml-final__map {
+  position: absolute;
+  inset: 0;
+  background: var(--ml-dark);
+}
+.ml-final__fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--ml-dark) 0%, rgba(10, 12, 17, 0) 25%),
+    radial-gradient(ellipse 46% 34% at center, rgba(10, 12, 17, 0.78) 0%, rgba(10, 12, 17, 0.4) 60%, rgba(10, 12, 17, 0.65) 100%);
+  z-index: 1;
+}
+.ml-final__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 32px;
+  pointer-events: none;
+}
+.ml-final__content .ml-btn-row {
+  pointer-events: auto;
+  justify-content: center;
+}
+.ml-final__title {
+  font-family: var(--ml-font-display);
+  font-size: var(--ml-text-display);
+  line-height: var(--ml-leading-display);
+  letter-spacing: var(--ml-tracking-display);
+  font-weight: var(--ml-weight-regular);
+  max-width: 14ch;
+  text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.5);
+}
+.ml-final .ml-btn {
+  --btn-bg: var(--ml-gray-50);
+  --btn-fg: var(--ml-navy-900);
+}
+.ml-final .ml-btn--glass {
+  --btn-bg: rgba(255, 255, 255, 0.12);
+  --btn-fg: var(--ml-white);
+}
+
+/* ================= Proof strip ================= */
+
+/* "By the numbers" — sits under the Built-with logos, on the same paper background */
+.ml-proof {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+/* ================= Trusted by (logo marquee) ================= */
+
+.ml-trusted {
+  padding: var(--ml-space-section) 0;
+  background: var(--ml-gray-50);
+  color: var(--ml-navy-900);
+  overflow: hidden;
+}
+.ml-trusted__rows {
+  display: grid;
+  gap: clamp(10px, 2svh, 18px);
+  /* Fade the logos in and out at the edges */
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.ml-trusted__row {
+  overflow: hidden;
+}
+.ml-trusted__track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: marquee var(--dur, 60s) linear infinite;
+}
+.ml-trusted__row[data-reverse] .ml-trusted__track {
+  animation-direction: reverse;
+}
+.ml-trusted__rows:hover .ml-trusted__track,
+.ml-trusted__rows:focus-within .ml-trusted__track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
+}
+.ml-trusted__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: clamp(56px, 7.5svh, 84px);
+  padding: 0 28px 0 22px;
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-white);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+  white-space: nowrap;
+  color: var(--ml-gray-500);
+  transition:
+    color 300ms var(--ml-ease-out),
+    box-shadow 300ms var(--ml-ease-out),
+    transform 300ms var(--ml-ease-out);
+}
+.ml-trusted__logo img {
+  width: clamp(28px, 4.5svh, 40px);
+  height: clamp(28px, 4.5svh, 40px);
+  border-radius: var(--ml-radius-sm);
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.55;
+  transition:
+    filter 300ms var(--ml-ease-out),
+    opacity 300ms var(--ml-ease-out);
+}
+.ml-trusted__logo span {
+  font-size: var(--ml-text-h4);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+}
+.ml-trusted__logo:hover,
+.ml-trusted__logo:focus-visible {
+  color: var(--ml-navy-900);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 12px 30px var(--ml-hairline-on-light);
+}
+.ml-trusted__logo:hover img,
+.ml-trusted__logo:focus-visible img {
+  filter: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-trusted__rows {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .ml-trusted__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    padding: 0 var(--ml-gutter);
+  }
+  .ml-trusted__track li[aria-hidden] {
+    display: none;
+  }
+}
+
+/* Ecosystem motion: cross-fading panel (nodes stay put so edges meet them exactly) */
+@keyframes eco-panel-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* ================= Ecosystem story (homepage) ================= */
+
+.ml-estory {
+  position: relative;
+  /* One screen: the story advances on its own timer or by clicking a step, not by scrolling */
+  height: 100vh;
+  height: 100svh;
+  background: var(--ml-dark);
+  color: var(--ml-gray-50);
+}
+.ml-estory__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 3.5vh, 40px);
+  padding: calc(var(--ml-nav-height) + clamp(16px, 3vh, 40px)) 0 clamp(16px, 3vh, 40px);
+  overflow: hidden;
+}
+/* Same header as every other section; sized to leave room for the pinned scene */
+.ml-estory__head.ml-section-head {
+  margin-bottom: 0;
+  width: 100%;
+}
+.ml-estory__h.ml-display {
+  font-size: min(var(--ml-text-display), 7.2vh);
+}
+.ml-estory__lead {
+  max-width: 52ch;
+}
+/* Two columns: steps + details on the left set the height; the map stage fills it */
+.ml-estory__inner {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: stretch;
+  width: 100%;
+  min-height: 0;
+}
+.ml-estory__copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vh, 32px);
+  min-width: 0;
+}
+.ml-estory__panels {
+  flex: 1;
+}
+
+/* Rail: five steps with time progress */
+.ml-estory__railbar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+/* Each step is as wide as its name (never wraps or overlaps); spare space is shared out */
+.ml-estory__rail {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.ml-estory__rail > li {
+  flex: 1 0 auto;
+}
+.ml-estory__stepbtn {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 0 0 4px;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color var(--ml-duration-fast);
+}
+.ml-estory__stepbtn:hover,
+.ml-estory__stepbtn[aria-current='step'] {
+  color: var(--ml-white);
+}
+.ml-estory__bar {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin-bottom: 10px;
+  border-radius: var(--ml-radius-xs);
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.ml-estory__bar > span {
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.ml-estory__stepbtn[aria-current='step'] .ml-estory__bar > span {
+  transform: scaleX(1);
+}
+.ml-estory__bar > span[data-run='true'] {
+  animation: tour-progress linear forwards;
+}
+.ml-estory__stepverb {
+  font-size: var(--ml-text-label);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.ml-estory__stepname {
+  font-size: var(--ml-text-caption);
+  font-weight: var(--ml-weight-semibold);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .ml-estory__rail {
+    gap: 4px;
+  }
+  .ml-estory__stepname {
+    font-size: var(--ml-text-micro);
+  }
+}
+
+.ml-estory__play {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  /* Centre on the 2px progress line at the top of the steps: -(32 / 2) + (2 / 2) */
+  margin-top: -15px;
+  border-radius: 50%;
+  color: var(--ml-white);
+  background: var(--ml-hairline-on-dark);
+  transition: background-color var(--ml-duration-fast);
+}
+.ml-estory__play:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Panels: all steps share one grid cell, so the column (and the map beside it) never changes height */
+.ml-estory__panels {
+  display: grid;
+}
+.ml-estory__panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  visibility: hidden;
+  opacity: 0;
+}
+.ml-estory__panel[data-active='true'] {
+  visibility: visible;
+  opacity: 1;
+}
+.ml-estory__k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--c);
+}
+.ml-estory__num {
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-micro);
+  padding: 2px 8px;
+  border-radius: var(--ml-radius-pill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent);
+}
+/* Project name: at most two lines, always reserving two so steps line up */
+.ml-estory__title {
+  font-size: var(--ml-text-feature);
+  line-height: 1.08;
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-display);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ml-estory__body {
+  font-size: var(--ml-text-body);
+  line-height: 1.5;
+  color: var(--ml-gray-300);
+  max-width: 46ch;
+}
+.ml-estory__seeing {
+  font-size: var(--ml-text-micro);
+  line-height: 1.5;
+  color: var(--ml-gray-400);
+  max-width: 50ch;
+  padding-left: 12px;
+  border-left: 2px solid var(--c);
+}
+.ml-estory__seeing span {
+  display: block;
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-gray-50);
+}
+/* Buttons sit on the bottom edge, level with the bottom of the map */
+.ml-estory__panel .ml-btn-row {
+  margin-top: auto;
+  padding-top: 4px;
+  flex-wrap: nowrap;
+}
+.ml-estory__panel[data-active='true'] > * {
+  animation: eco-panel-in 600ms var(--ml-ease-out) both;
+}
+.ml-estory__panel[data-active='true'] > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.ml-estory__panel[data-active='true'] > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.ml-estory__panel[data-active='true'] > :nth-child(n + 4) {
+  animation-delay: 180ms;
+}
+
+/* Stage: one live map that morphs between plain, browser and phone frames */
+.ml-estory__stagewrap {
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+  min-width: 0;
+  /* Lets the phone frame size itself from the available height */
+  container-type: size;
+}
+.ml-estory__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--ml-radius-xl);
+  overflow: hidden;
+  background: #070b14;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 50px 120px rgba(0, 0, 0, 0.6);
+  transition:
+    width 900ms var(--ml-ease-out),
+    height 900ms var(--ml-ease-out),
+    border-radius 900ms var(--ml-ease-out),
+    box-shadow 900ms var(--ml-ease-out);
+}
+/* Phone: real handset proportions (≈ 9 : 19.5), as tall as the space allows */
+.ml-estory__stage[data-frame='phone'] {
+  /* --phone-rise lets the handset grow up into the free space beside the heading */
+  width: min(100cqw, calc((100cqh + var(--phone-rise, 0px) - 12px) * 9 / 19.5));
+  height: calc(100cqh + var(--phone-rise, 0px) - 12px);
+  /* Grow upward: pull the top edge into the free space beside the heading */
+  margin-top: calc(-1 * var(--phone-rise, 0px));
+  border-radius: 46px;
+  box-shadow:
+    0 0 0 9px #1b1e26,
+    0 0 0 10px rgba(255, 255, 255, 0.18),
+    0 0 0 12px #0d0f14,
+    0 50px 120px rgba(0, 0, 0, 0.6);
+}
+.ml-estory__statusbar {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 4px 9% 0 11%;
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: #111;
+  background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  opacity: 0;
+  transition: opacity 400ms;
+  pointer-events: none;
+}
+.ml-estory__status-icons {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.ml-estory__status-icons i {
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.ml-estory__status-icons i:nth-child(1) {
+  height: 5px;
+}
+.ml-estory__status-icons i:nth-child(2) {
+  height: 8px;
+}
+.ml-estory__status-icons i:nth-child(3) {
+  height: 11px;
+}
+.ml-estory__status-icons b {
+  width: 22px;
+  height: 11px;
+  margin-left: 5px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  background: linear-gradient(90deg, currentColor 70%, transparent 70%) 2px 2px / calc(100% - 4px) calc(100% - 4px) no-repeat;
+}
+.ml-estory__homebar {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 8px;
+  width: 36%;
+  height: 5px;
+  margin-left: -18%;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  opacity: 0;
+  transition: opacity 400ms;
+}
+.ml-estory__stage[data-frame='phone'] .ml-estory__statusbar,
+.ml-estory__stage[data-frame='phone'] .ml-estory__homebar {
+  opacity: 1;
+  transition-delay: 500ms;
+}
+@media (min-width: 1101px) {
+  .ml-estory__stagewrap {
+    --phone-rise: min(260px, 28vh);
+  }
+}
+/* Keep map controls clear of the rounded corners and home bar */
+.ml-estory__stage[data-frame='phone'] .maplibregl-ctrl-bottom-right {
+  bottom: 18px;
+  right: 14px;
+}
+.ml-estory__map {
+  position: absolute;
+  inset: 0;
+  transition: top 700ms var(--ml-ease-out);
+}
+.ml-estory__stage[data-frame='browser'] .ml-estory__map {
+  top: 40px;
+}
+.ml-estory__chrome {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  background: #11151d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  translate: 0 -100%;
+  transition: translate 700ms var(--ml-ease-out);
+}
+.ml-estory__chrome i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+.ml-estory__chrome span {
+  flex: 1;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 4px 12px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: var(--ml-text-label);
+  color: var(--ml-gray-400);
+  text-align: center;
+}
+.ml-estory__stage[data-frame='browser'] .ml-estory__chrome {
+  translate: 0 0;
+}
+.ml-estory__island {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 4;
+  width: min(96px, 30%);
+  height: 26px;
+  translate: -50% 0;
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-black);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 400ms,
+    scale 600ms var(--ml-ease-out);
+}
+.ml-estory__stage[data-frame='phone'] .ml-estory__island {
+  opacity: 1;
+  scale: 1;
+  transition-delay: 500ms;
+}
+/* A light sweep every time the step changes */
+.ml-estory__sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(130, 180, 254, 0.18) 50%, transparent 70%);
+  translate: -100% 0;
+  animation: estory-sweep 1100ms var(--ml-ease-out) forwards;
+}
+@keyframes estory-sweep {
+  to {
+    translate: 100% 0;
+  }
+}
+
+/* Overlays on the map */
+.ml-estory__hud {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--ml-radius-md);
+  background: rgba(7, 11, 20, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-label);
+  color: var(--ml-gray-300);
+  animation: eco-panel-in 500ms var(--ml-ease-out) both;
+}
+.ml-estory__tiles {
+  display: grid;
+  gap: 4px;
+  min-width: 200px;
+}
+.ml-estory__tiles li {
+  animation: eco-panel-in 400ms var(--ml-ease-out) both;
+}
+.ml-estory__tiles li span {
+  color: var(--ml-green-300);
+  margin-right: 6px;
+}
+.ml-estory__legend {
+  display: grid;
+  gap: 6px;
+}
+.ml-estory__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ml-estory__legend i {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+}
+.ml-estory__code {
+  max-width: min(360px, calc(100% - 32px));
+  max-height: 60%;
+  overflow: auto;
+  margin: 0;
+  line-height: 1.55;
+  color: #e6edf3;
+}
+
+@media (max-height: 860px) and (min-width: 961px) {
+  .ml-estory__lead,
+  .ml-estory__seeing {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  /* One screen on phones too: the steps advance on a timer or a tap, so a taller section was only
+     dead scrolling (five screens of swipes on a phone) */
+  .ml-estory__sticky {
+    justify-content: flex-start;
+    gap: 14px;
+    padding-top: calc(var(--ml-nav-height) + 12px);
+  }
+  .ml-estory__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 14px;
+    flex: 1;
+  }
+  /* head → map → rail + panel */
+  .ml-estory__copy {
+    display: contents;
+  }
+  .ml-estory__stagewrap {
+    order: 1;
+    min-height: 0;
+  }
+  .ml-estory__railbar {
+    order: 2;
+  }
+  .ml-estory__panels {
+    order: 3;
+  }
+  .ml-estory__h br {
+    display: none;
+  }
+  .ml-estory__h.ml-display {
+    font-size: 1.75rem;
+  }
+  .ml-estory__lead,
+  .ml-estory__seeing,
+  .ml-estory__code,
+  .ml-estory__hud {
+    display: none;
+  }
+  /* Phones keep each step's description (three lines) and its docs link */
+  .ml-estory__body {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--ml-text-small);
+  }
+  .ml-estory__title {
+    min-height: 0;
+    font-size: var(--ml-text-h3);
+  }
+  .ml-estory__stage[data-frame='phone'] {
+    border-radius: 34px;
+  }
+}
+@media (max-width: 560px) {
+  .ml-estory__stepverb {
+    display: none;
+  }
+  .ml-estory__stepname {
+    font-size: var(--ml-text-label);
+  }
+  /* The five names fill the row on phones: "Next up" would sit on top of the last ones */
+  .ml-estory__next {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-estory__stage,
+  .ml-estory__map,
+  .ml-estory__chrome,
+  .ml-estory__island {
+    transition: none;
+  }
+  .ml-estory__sweep,
+  .ml-estory__panel > *,
+  .ml-estory__hud {
+    animation: none;
+  }
+  .ml-estory__sweep {
+    display: none;
+  }
+}
+
+/* Hero: legend for the data-driven stop */
+.ml-hero__placewrap {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  margin-right: 56px;
+}
+.ml-hero__placewrap .ml-hero__place {
+  margin-right: 0;
+}
+/* Hero: the "use ⌘ + scroll to zoom" hint sits at the bottom as a small pill, without dimming the globe */
+.ml-hero .maplibregl-cooperative-gesture-screen {
+  inset: auto 0 144px 0;
+  align-items: flex-end;
+  padding: 0;
+  background: none;
+  font-size: var(--ml-text-small);
+}
+.ml-hero .maplibregl-cooperative-gesture-screen > * {
+  padding: 8px 16px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(20, 23, 31, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* ================= Sponsors page ================= */
+
+.ml-reasons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+}
+.ml-reason {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding-top: 20px;
+  border-top: 1px solid var(--ml-border);
+}
+/* The number, title and text of the reasons in a row share three rows, so the text starts at the
+   same height even when one title wraps to two lines */
+@supports (grid-template-rows: subgrid) {
+  .ml-reason {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 10px;
+  }
+}
+.ml-reason__num {
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-micro);
+  color: var(--ml-accent);
+}
+@media (max-width: 960px) {
+  .ml-reasons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ml-reasons {
+    grid-template-columns: 1fr;
+  }
+}
+#funding .ml-pillars {
+  margin-bottom: 40px;
+}
+
+/* ================= Switching from a commercial SDK ================= */
+.ml-switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.ml-switch__facts {
+  display: grid;
+  gap: 28px;
+}
+.ml-switch__facts li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+}
+.ml-switch__facts li > p {
+  grid-column: 2;
+  margin-top: 6px;
+  max-width: 54ch;
+}
+.ml-switch__num {
+  grid-row: span 2;
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-small);
+  color: var(--ml-blue-500);
+  padding-top: 5px;
+}
+.ml-switch__quotes {
+  position: sticky;
+  top: calc(var(--ml-nav-height) + 32px);
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-gray-50);
+}
+
+@media (max-width: 960px) {
+  .ml-switch {
+    grid-template-columns: 1fr;
+  }
+  .ml-switch__quotes {
+    position: static;
+  }
+}
+
+/* ================= Also in the ecosystem ================= */
+.ml-ecomore {
+  background: var(--ml-bg);
+  padding-top: clamp(32px, 5vw, 64px);
+}
+.ml-ecomore__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 24px;
+}
+.ml-ecomore__title {
+  font-family: var(--ml-font-display);
+  font-size: var(--ml-text-h3);
+  font-weight: var(--ml-weight-regular);
+  letter-spacing: var(--ml-tracking-tight);
+  margin-bottom: 4px;
+}
+.ml-ecomore__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ml-ecomore__card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 6px;
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+  transition:
+    background-color var(--ml-duration-fast),
+    box-shadow var(--ml-duration-fast),
+    transform var(--ml-duration-fast);
+}
+.ml-ecomore__card:hover,
+.ml-ecomore__card:focus-visible {
+  background: var(--ml-bg-subtle);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ml-accent) 45%, transparent);
+  transform: translateY(-2px);
+}
+.ml-ecomore__cat {
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-caps);
+  text-transform: uppercase;
+  color: var(--ml-fg-secondary);
+}
+.ml-ecomore__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ml-text-body);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg);
+  letter-spacing: var(--ml-tracking-snug);
+}
+.ml-ecomore__name svg {
+  opacity: 0.5;
+  transition:
+    opacity var(--ml-duration-fast),
+    transform var(--ml-duration-fast);
+}
+.ml-ecomore__card:hover .ml-ecomore__name svg {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.ml-ecomore__desc {
+  font-size: var(--ml-text-small);
+  line-height: 1.5;
+  color: var(--ml-fg-secondary);
+}
+.ml-ecomore__who {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: var(--ml-text-label);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg-secondary);
+}
+.ml-ecomore__who::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ml-green-500);
+}
+.ml-ecomore__who--third::before {
+  background: #e0a030;
+}
+.ml-ecomore__who--official::before {
+  background: var(--ml-blue-300);
+}
+.ml-ecomore__more {
+  margin-top: 18px;
+}
+.ml-ecomore__more a {
+  color: var(--ml-accent);
+  font-weight: var(--ml-weight-semibold);
+}
+@media (max-width: 1100px) {
+  .ml-ecomore__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ml-ecomore__grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Optional line under the closing title (overview pages) */
+.ml-final__lead {
+  max-width: 52ch;
+  margin: -8px auto 8px;
+  font-size: var(--ml-text-lead);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ml-gray-50) 78%, transparent);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Geocoder demo: the plugin's search box, restyled to match the gallery's frosted controls */
+.ml-gallery__map .maplibregl-ctrl-geocoder {
+  margin: 14px 0 0 14px;
+  width: 320px;
+  max-width: calc(100vw - 120px);
+  min-width: 0;
+  border-radius: var(--ml-radius-pill);
+  font: inherit;
+  font-size: var(--ml-text-small);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+.ml-gallery__map .maplibregl-ctrl-geocoder--input {
+  height: 42px;
+  padding: 6px 36px 6px 40px;
+  font: inherit;
+  color: var(--ml-navy-900);
+}
+.ml-gallery__map .maplibregl-ctrl-geocoder--input:focus {
+  outline: 2px solid var(--ml-blue-500);
+  outline-offset: 1px;
+  border-radius: var(--ml-radius-pill);
+}
+.ml-gallery__map .maplibregl-ctrl-geocoder--icon-search {
+  top: 11px;
+  left: 12px;
+}
+.ml-gallery__map .maplibregl-ctrl-geocoder .suggestions {
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: var(--ml-radius-md);
+  font-size: var(--ml-text-caption);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+.ml-gallery__map .maplibregl-ctrl-geocoder .suggestions > li > a {
+  padding: 8px 10px;
+  border-radius: var(--ml-radius-sm);
+  color: var(--ml-navy-900);
+}
+.ml-gallery__map .maplibregl-ctrl-geocoder .suggestions > li > a:hover {
+  background: rgba(40, 93, 170, 0.09);
+  color: var(--ml-navy-900);
+}
+/* One suggestion: name and kind on the first line, the rest of the address below, both one line */
+.ml-geo-sug {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  row-gap: 2px;
+  min-width: 0;
+}
+.ml-geo-sug__t {
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-small);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ml-geo-sug__k {
+  align-self: center;
+  padding: 1px 8px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-label);
+  color: var(--ml-blue-500);
+  background: rgba(40, 93, 170, 0.1);
+  white-space: nowrap;
+}
+.ml-geo-sug__a {
+  grid-column: 1 / -1;
+  font-size: var(--ml-text-micro);
+  color: var(--ml-gray-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Reverse-geocoding popup (click on the map) */
+.ml-geo-popup .maplibregl-popup-content {
+  display: grid;
+  gap: 2px;
+  max-width: 260px;
+  padding: 10px 14px;
+  border-radius: var(--ml-radius-md);
+  font: inherit;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.ml-geo-popup .maplibregl-popup-content > div {
+  display: grid;
+  gap: 2px;
+}
+.ml-geo-popup strong {
+  font-size: var(--ml-text-small);
+  color: var(--ml-navy-900);
+}
+.ml-geo-popup span {
+  font-size: var(--ml-text-micro);
+  color: var(--ml-gray-500);
+}
+.ml-gallery__map .maplibregl-ctrl-geocoder--input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Full-source tabs on the code side of the gallery */
+.ml-gallery__files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ml-gallery__filetabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+}
+.ml-gallery__filetab {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: var(--ml-radius-pill);
+  background: transparent;
+  color: var(--ml-fg-muted);
+  font: inherit;
+  font-family: var(--ml-font-mono, ui-monospace, monospace);
+  font-size: var(--ml-text-micro);
+  cursor: pointer;
+}
+/* Hover brightens the text only, so the selected tab keeps the only pill */
+.ml-gallery__filetab:hover {
+  color: var(--ml-fg);
+}
+.ml-gallery__filetab[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ml-fg);
+}
+
+/* Hero, Alps stop: the MapLibre flag planted on the summit */
+.ml-summit-flag {
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+  position: relative;
+}
+.ml-summit-flag svg {
+  display: block;
+  overflow: visible;
+}
+/* The cloth on its own layer, turning in 3D around the pole (x ≈ 5 of 60) as the camera circles */
+.ml-summit-flag__turn {
+  position: absolute;
+  inset: 0;
+  transform-origin: 8% 0;
+  /* Same direction as the camera's turn, so the world-fixed cloth stays in step with the orbit */
+  transform: perspective(260px) rotateY(var(--turn, 0deg));
+}
+/* The pole rises, the cloth unfurls from it, snow puffs at the base */
+.ml-summit-flag__pole,
+.ml-summit-flag svg > circle {
+  transform-box: view-box;
+  transform-origin: 5px 123px;
+  animation: summit-pole 700ms cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+.ml-summit-flag__cloth {
+  transform-box: view-box;
+  transform-origin: 6px 22px;
+  animation: summit-unfurl 900ms 520ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+.ml-summit-flag__puff {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: summit-puff 1100ms 200ms ease-out both;
+}
+@keyframes summit-pole {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes summit-unfurl {
+  from {
+    transform: scaleX(0.05) skewY(12deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes summit-puff {
+  from {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-summit-flag__pole,
+  .ml-summit-flag svg > circle,
+  .ml-summit-flag__cloth {
+    animation: none;
+  }
+  .ml-summit-flag__puff {
+    display: none;
+  }
+}
+
+/* Hero: the soft dip that hides a day ↔ night restyle mid-flight */
+.ml-hero__map .ml-map-frame__canvas {
+  transition: opacity 380ms var(--ml-ease-in-out);
+}
+.ml-hero__map .ml-map-frame__canvas[data-dip] {
+  opacity: 0.18;
+}
+
+/* Directions demo: turn-by-turn list over the map (components/demos/gallery/demos.ts) */
+.ml-dirsteps {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  display: grid;
+  gap: 2px;
+  width: min(320px, calc(100% - 32px));
+  max-height: calc(100% - 96px);
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  list-style: none;
+  border-radius: var(--ml-radius-md);
+  background: color-mix(in srgb, var(--ml-gray-50) 94%, transparent);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  color: var(--ml-navy-900);
+  font-size: var(--ml-text-small);
+  overscroll-behavior: contain;
+}
+.ml-dirsteps[hidden] {
+  display: none;
+}
+.ml-dirsteps button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--ml-radius-sm);
+  text-align: left;
+  color: inherit;
+}
+.ml-dirsteps button:hover,
+.ml-dirsteps button:focus-visible {
+  background: rgba(40, 93, 170, 0.1);
+}
+.ml-dirsteps__icon {
+  font-size: var(--ml-text-body);
+  line-height: 1;
+  text-align: center;
+  color: var(--ml-blue-500);
+}
+.ml-dirsteps li:first-child .ml-dirsteps__icon {
+  color: #16a34a;
+}
+.ml-dirsteps li:last-child .ml-dirsteps__icon {
+  color: #dc2626;
+}
+.ml-dirsteps__dist {
+  font-size: var(--ml-text-micro);
+  color: var(--ml-gray-500);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ecosystem card type tags: one colour per kind of project */
+.ml-ecomore__cat[data-tag] {
+  justify-self: start;
+  padding: 2px 9px;
+  border-radius: var(--ml-radius-pill);
+  color: var(--tag-c, var(--ml-gray-400));
+  background: color-mix(in srgb, var(--tag-c, var(--ml-gray-400)) 14%, transparent);
+}
+/* On white the tag colours (palette 300 steps) are deepened toward navy, to keep 4.5:1 */
+.ml-ecomore__cat[data-tag='Native SDK'] {
+  --tag-c: var(--ml-blue-300);
+}
+.ml-ecomore__cat[data-tag='Web SDK'] {
+  --tag-c: #6fd4c4;
+}
+.ml-ecomore__cat[data-tag='Plugin'] {
+  --tag-c: #c9a2ff;
+}
+.ml-ecomore__cat[data-tag='Navigation'] {
+  --tag-c: var(--ml-amber-300);
+}
+.ml-ecomore__cat[data-tag='Specification'] {
+  --tag-c: #f5d76e;
+}
+.ml-ecomore__cat[data-tag='Tool'] {
+  --tag-c: #ff8fa3;
+}
+.ml-ecomore__cat[data-tag='Directory'] {
+  --tag-c: var(--ml-gray-400);
+}
+
+/* On light backgrounds the map card has a hairline edge, not a shadow */
+:is([data-theme='paper'], [data-theme='light']) .ml-gallery__face {
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+}
+/* On light backgrounds the tag colours are deepened toward navy, to keep 4.5:1 */
+:is([data-theme='paper'], [data-theme='light']) :is(.ml-ecomore__cat[data-tag], .ml-gallery__tag) {
+  color: color-mix(in srgb, var(--tag-c) 42%, var(--ml-navy-900));
+}
+
+/* Products & Ecosystem: the current step stands out, and a line says what plays next */
+.ml-estory__stepbtn[aria-current='step'] .ml-estory__stepname {
+  color: var(--c);
+}
+.ml-estory__next {
+  font-size: var(--ml-text-micro);
+  color: var(--ml-gray-400);
+  white-space: nowrap;
+  align-self: center;
+}
+.ml-estory__next b {
+  color: var(--ml-white);
+  font-weight: var(--ml-weight-semibold);
+}
+
+/* Gallery rows: each demo's group (Styling · 3D · Data · Plugins) as a small badge */
+.ml-gallery__tag {
+  flex: none;
+  align-self: center;
+  padding: 1px 8px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-label);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-caps);
+  text-transform: uppercase;
+  color: var(--tag-c);
+  background: color-mix(in srgb, var(--tag-c) 14%, transparent);
+}
+.ml-gallery__tag[data-group='Basic'] {
+  --tag-c: #d1d1d6;
+}
+.ml-gallery__tag[data-group='Styling'] {
+  --tag-c: var(--ml-blue-300);
+}
+.ml-gallery__tag[data-group='3D'] {
+  --tag-c: var(--ml-amber-300);
+}
+.ml-gallery__tag[data-group='Data'] {
+  --tag-c: #6fd4c4;
+}
+.ml-gallery__tag[data-group='Plugins'] {
+  --tag-c: #c9a2ff;
+}
+@media (max-width: 1100px) {
+  .ml-gallery__tag {
+    display: none;
+  }
+}
+/* Descriptions stay short: three lines at most */
+.ml-gallery__blurb {
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+/* Every platform: the install command's result line, joined to the code block like terminal output */
+.ml-plat__install {
+  display: grid;
+}
+.ml-plat__install .ml-code {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.ml-plat__result {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 0 0 var(--ml-radius-md) var(--ml-radius-md);
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-micro);
+  line-height: 1.5;
+  color: #b7f5d2;
+  background: #0d1a14;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.ml-plat__result span {
+  color: #34c759;
+}
+
+/* Final call to action: the community link is a quiet third option, not a third button */
+.ml-final .ml-btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ml-white);
+  box-shadow: none;
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+}
+.ml-final .ml-btn--ghost:hover {
+  text-decoration-color: var(--ml-white);
+}
+
+/* Platform previews: Recenter, over the map at the bottom right (above the car's dock), once the
+   map is moved: a black round button with the icon only (its name is in aria-label) */
+.ml-plat__ctrls {
+  position: absolute;
+  right: 12px;
+  bottom: 40px;
+  z-index: 3;
+}
+.ml-plat__ctrls--dashboard {
+  bottom: 60px;
+}
+.ml-plat__ctrls--iphone,
+.ml-plat__ctrls--android {
+  bottom: 52px;
+}
+.ml-plat__recenter {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--ml-hairline-on-dark);
+  border-radius: var(--ml-radius-pill);
+  background: var(--ml-ink);
+  color: var(--ml-white);
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.6);
+}
+.ml-plat__recenter:hover {
+  background: var(--ml-ink-raised);
+}
+.ml-plat__recenter:focus-visible {
+  outline: 2px solid var(--ml-blue-300);
+  outline-offset: 2px;
+}
+
+/* On Paper (the gallery is light now) the tag colours (palette 300 steps) are deepened toward ink,
+   to keep 4.5:1, as the ecosystem tags are */
+
+/* In a full-screen section (base.css .ml-fill-stack): the gallery and the device stage take the room
+   left under their heading, so the section is exactly one window tall */
+@media (min-width: 961px) {
+  main:has([data-snap]) .ml-fill-stack .ml-gallery {
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  main:has([data-snap]) .ml-fill-stack .ml-gallery__main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  main:has([data-snap]) .ml-fill-stack .ml-gallery__stage {
+    flex: 1;
+    min-height: 0;
+  }
+  main:has([data-snap]) .ml-fill-stack :is(.ml-gallery__flip, .ml-gallery__face, .ml-gallery__map) {
+    height: 100%;
+    min-height: 0;
+  }
+  main:has([data-snap]) .ml-fill-stack .ml-gallery__side {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  main:has([data-snap]) .ml-fill-stack .ml-plat {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 3svh, 40px);
+  }
+  /* the tabs keep their own width (a flex column would stretch them) */
+  main:has([data-snap]) .ml-fill-stack .ml-plat__tabs {
+    align-self: flex-start;
+  }
+  main:has([data-snap]) .ml-fill-stack .ml-plat__body {
+    flex: 1;
+    min-height: 0;
+  }
+  main:has([data-snap]) .ml-fill-stack :is(.ml-plat__stage, .ml-plat__info) {
+    height: 100%;
+  }
+  main:has([data-snap]) .ml-fill-stack .ml-plat__info {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Individual sponsorship (Sponsorship.tsx IndividualSponsor): the two ways to give */
+.ml-give {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.ml-give .ml-section-head {
+  margin-bottom: 0;
+}
+.ml-give__options {
+  display: grid;
+  gap: 16px;
+}
+.ml-give__card {
+  display: grid;
+  gap: 8px;
+  background: var(--ml-bg-subtle);
+}
+.ml-give__card:hover {
+  box-shadow: 0 18px 40px var(--ml-hairline-on-light);
+}
+.ml-give__title {
+  font-size: var(--ml-text-h4);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+  line-height: 1.25;
+}
+@media (max-width: 960px) {
+  .ml-give {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The Advisory Council, under the tiers (Sponsorship.tsx CorporateSponsor) */
+.ml-council {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 16px clamp(32px, 5vw, 72px);
+  margin-top: clamp(40px, 6vw, 72px);
+  padding-top: clamp(24px, 3vw, 32px);
+  border-top: 1px solid var(--ml-border);
+}
+.ml-council > div:first-child {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.ml-council__body {
+  display: grid;
+  gap: 12px;
+  max-width: var(--ml-measure);
+}
+@media (max-width: 760px) {
+  .ml-council {
+    grid-template-columns: 1fr;
+  }
+}

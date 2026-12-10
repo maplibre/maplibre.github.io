@@ -1,0 +1,2771 @@
+/*
+ * The inner pages. Sections:
+ *   Inner pages             page hero buttons, legend rows, the style editor (components/demos/StyleEditor)
+ *   Overview index          directory stats, at-a-glance figures, stat strips on overview pages
+ *   Official product cards  components/sections/ProjectCards (cards and the bento option)
+ *   Developers section      section bar, resource groups, doc finder (components/developers)
+ *   About section           governance, timeline, the statement hero (components/site/ScrollStatement),
+ *                           "In this section" cards (components/site/SectionCards), overview blocks for
+ *                           Developers, Community and Products (components/sections/EcosystemDirectory)
+ *   Overview polish         spotlight cards, closing calls to action, how the products fit together
+ *                           (components/sections/ProductStack), the bento tiles
+ *   Overview hero           components/site/OverviewHero; the community calendar, chat and
+ *                           contributor grid (components/community)
+ */
+/* ================= Inner pages ================= */
+
+.ml-page-hero[data-theme='dark'] {
+  background: var(--ml-dark);
+}
+.ml-page-hero .ml-btn {
+  --btn-bg: var(--ml-fg);
+  --btn-fg: var(--ml-bg);
+}
+.ml-page-hero .ml-btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ml-fg);
+}
+.ml-page-hero[data-theme='dark'] .ml-btn--glass {
+  --btn-bg: rgba(255, 255, 255, 0.12);
+  --btn-fg: var(--ml-white);
+}
+
+.ml-legend-row {
+  display: grid;
+  gap: 10px;
+  font-size: var(--ml-text-small);
+  color: var(--ml-fg-secondary);
+}
+.ml-legend-row li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Style editor */
+.ml-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+}
+.ml-editor__pane {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-radius: var(--ml-radius-md);
+  overflow: hidden;
+  background: var(--ml-dark);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.ml-editor__text {
+  width: 100%;
+  min-height: 480px;
+  padding: 16px;
+  border: 0;
+  resize: vertical;
+  background: transparent;
+  color: #e6edf3;
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-caption);
+  line-height: 1.6;
+  tab-size: 2;
+}
+.ml-editor__text:focus-visible {
+  outline: 2px solid var(--ml-focus);
+  outline-offset: -2px;
+}
+.ml-editor__status {
+  padding: 10px 16px;
+  font-size: var(--ml-text-micro);
+  color: var(--ml-green-300);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.ml-editor__status--err {
+  color: #ff8a8a;
+}
+.ml-editor__preview {
+  display: grid;
+  gap: 12px;
+  grid-template-rows: 1fr auto;
+}
+.ml-editor__map {
+  min-height: 480px;
+  border-radius: var(--ml-radius-md);
+}
+@media (max-width: 960px) {
+  .ml-editor {
+    grid-template-columns: 1fr;
+  }
+  .ml-editor__text,
+  .ml-editor__map {
+    min-height: 340px;
+  }
+}
+
+.ml-prose p {
+  color: var(--ml-fg-secondary);
+}
+
+/* ================= Overview index (twin of the mega menu) ================= */
+
+/* Directory stats */
+.ml-dir-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+.ml-dir-cats__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 6px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-medium);
+  background: var(--ml-bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+}
+.ml-dir-cats__item:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ml-fg) 25%, transparent);
+}
+
+/* Stat strips are open: dividers between figures only, no box around them */
+.ml-stat-strip--light {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* About: the at-a-glance figures at the top of "Who we are", above its heading */
+.ml-glance {
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+.ml-glance--after {
+  margin: clamp(32px, 5vw, 56px) 0 0;
+}
+
+/* Split hero: copy + page-specific visual */
+.ml-page-hero--split .ml-page-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.ml-page-hero--split .ml-page-hero__title {
+  font-size: var(--ml-text-display);
+  line-height: var(--ml-leading-display);
+}
+.ml-page-hero__visual {
+  position: relative;
+  min-height: clamp(280px, min(42vw, 60svh), 520px);
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 960px) {
+  .ml-page-hero--split .ml-page-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .ml-page-hero__visual {
+    min-height: 320px;
+  }
+}
+
+/* ================= Official product cards (Products) — each links to its product page ================= */
+
+.ml-pcard {
+  display: grid;
+  padding: 36px 30px 8px;
+  border-radius: var(--ml-radius-xl);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--accent-c) 28%, transparent), transparent 64%), var(--ml-stage);
+  color: var(--ml-gray-50);
+  transition:
+    transform 400ms var(--ml-ease-out),
+    box-shadow 400ms var(--ml-ease-out);
+}
+.ml-pcard:hover {
+  transform: scale(1.015);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+.ml-pcard__k {
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--accent-c);
+  white-space: nowrap;
+}
+.ml-pcard__t {
+  margin-top: 6px;
+  font-size: var(--ml-text-body);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-gray-400);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: var(--ml-tracking-snug);
+}
+.ml-pcard__h {
+  margin-top: 8px;
+  font-size: var(--ml-text-feature);
+  line-height: 1.1;
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-display);
+  text-wrap: balance;
+}
+/* Same canvas for every illustration: full card width, fixed aspect */
+.ml-pcard__art {
+  display: block;
+  margin: 32px -30px 0;
+  aspect-ratio: 32 / 26;
+  align-self: end;
+}
+.ml-pcard__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ml-pcard__art .ml-part__flow {
+  animation: part-flow 1.2s linear infinite;
+}
+.ml-pcard__art .ml-part__cell {
+  animation: part-cell 2.8s var(--d, 0ms) ease-in-out infinite;
+}
+.ml-pcard__art .ml-part__layer {
+  animation: part-float 4.5s ease-in-out infinite;
+}
+@keyframes part-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes part-cell {
+  0%,
+  100% {
+    fill-opacity: 0.35;
+  }
+  50% {
+    fill-opacity: 1;
+  }
+}
+@keyframes part-float {
+  50% {
+    transform: translateY(calc(var(--i) * -3px));
+  }
+}
+@media (max-width: 560px) {
+  .ml-pcard {
+    padding: 26px 24px 0;
+  }
+  .ml-pcard__art {
+    margin-inline: -24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-pcard,
+  .ml-pcard__art * {
+    transition: none;
+    animation: none !important;
+  }
+}
+
+/* ================= Developers section ================= */
+.ml-devnav .ml-pbar__name {
+  color: var(--ml-gray-50);
+  transition: color var(--t-base, 300ms) var(--ml-ease-out);
+}
+.ml-devnav .ml-pbar__links a[aria-current='page'] {
+  color: var(--ml-fg);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-devnav {
+  --accent-c: var(--ml-blue-300);
+  transition:
+    background-color var(--t-base, 300ms) var(--ml-ease-out),
+    border-color var(--t-base, 300ms) var(--ml-ease-out),
+    color var(--t-base, 300ms) var(--ml-ease-out);
+  margin-top: 0;
+}
+.ml-devnav .ml-pbar__links a {
+  transition: color var(--t-base, 300ms) var(--ml-ease-out);
+  color: var(--ml-fg-secondary);
+}
+/* A product page's bar replaces the product's own padding for the fixed header */
+.ml-devnav + .ml-product {
+  padding-top: 0;
+}
+/* Quickstart: compact heading under the local bar */
+.ml-qs-page {
+  padding-top: 28px;
+}
+
+/* Overview: what's new */
+.ml-devnew {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.ml-devnew li {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-gray-50);
+}
+.ml-devnew strong {
+  font-size: 1rem;
+}
+.ml-docproj {
+  padding: 32px 0;
+  border-top: 1px solid var(--ml-border);
+  scroll-margin-top: calc(var(--ml-nav-height) + var(--ml-bar-height) + 70px);
+}
+.ml-docproj__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.ml-docproj__repo {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-doccards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.ml-doccard {
+  display: grid;
+  /* the title sits at the top of every card in a row, however long the text under it */
+  align-content: start;
+  gap: 6px;
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-gray-50);
+  transition:
+    transform var(--ml-duration-fast),
+    box-shadow var(--ml-duration-fast);
+}
+.ml-doccard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1.5px var(--accent-c);
+}
+.ml-doccard strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+}
+.ml-doccard span {
+  font-size: var(--ml-text-small);
+  color: var(--ml-fg-secondary);
+}
+
+/* Resources page: Apple-style groups */
+.ml-rgroups {
+  display: grid;
+}
+.ml-rgroup {
+  display: grid;
+  gap: 24px;
+  padding: 36px 0;
+  border-top: 1px solid var(--ml-border);
+  grid-template-columns: minmax(0, 1fr);
+}
+.ml-rgroup__title {
+  font-size: var(--ml-text-h3);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+}
+.ml-rgroup__desc {
+  margin-top: 6px;
+  max-width: 64ch;
+  color: var(--ml-fg-secondary);
+}
+.ml-rgroup__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 16px;
+  font-size: var(--ml-text-small);
+}
+.ml-rgroup__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-blue-500);
+}
+.ml-rgroup__links a:hover {
+  text-decoration-line: underline;
+}
+/* The Developers bar sits in flow just below the fixed site nav */
+.ml-devnav + .ml-page-hero {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+.ml-devnav[data-tone='light'] {
+  background: var(--ml-section-bar-light);
+  border-bottom-color: var(--ml-hairline-on-light);
+  color: var(--ml-navy-900);
+  --ml-fg: var(--ml-navy-900);
+  --ml-fg-secondary: var(--ml-gray-600);
+  --ml-bg: var(--ml-white);
+}
+.ml-devnav[data-tone='light'] .ml-pbar__name {
+  color: var(--ml-navy-900);
+}
+.ml-devnav[data-tone='light'] .ml-pbar__links a {
+  color: var(--ml-gray-600);
+}
+.ml-devnav[data-tone='light'] .ml-pbar__links a:hover,
+.ml-devnav[data-tone='light'] .ml-pbar__links a[aria-current='page'] {
+  color: var(--ml-navy-900);
+}
+/* Groups without marks: one column; product heads without marks */
+.ml-rgroup__anchor {
+  scroll-margin-top: calc(var(--ml-nav-height) + var(--ml-bar-height) + 70px);
+}
+/* Overview feature grids — icon, title, one sentence (after Apple's Maps developer page) */
+.ml-nf-links {
+  margin-top: 40px;
+}
+.ml-nf-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 10px;
+}
+.ml-nf-links a {
+  /* the same icon arrow, gap and nudge as every other arrow link (.ml-link-arrow) */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ml-gray-50);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-nf-links a:hover {
+  color: var(--ml-blue-300);
+}
+.ml-nf-links a svg {
+  transition: transform var(--ml-duration-fast) var(--ml-ease-out);
+}
+.ml-nf-links a:hover svg {
+  transform: translateX(3px);
+}
+/* Developers bar: spacer under the fixed header (so the header theme matches), scrollable links on phones */
+.ml-devnav-spacer {
+  /* reaches under the section bar too, so the frosted bar has its section's colour behind it at the top */
+  height: calc(var(--ml-nav-height) + var(--ml-bar-height));
+  margin-bottom: calc(-1 * var(--ml-bar-height));
+  background: var(--ml-dark);
+}
+.ml-devnav-spacer[data-tone='light'] {
+  background: var(--ml-white);
+}
+@media (max-width: 760px) {
+  .ml-devnav .ml-pbar__name {
+    display: none;
+  }
+  .ml-devnav .ml-pbar__inner {
+    justify-content: flex-start;
+  }
+  .ml-devnav .ml-pbar__links {
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+    width: 100%;
+  }
+  .ml-devnav .ml-pbar__links a {
+    display: inline;
+  }
+}
+.ml-devnav[data-tone='dark'] {
+  background: var(--ml-section-bar-dark);
+  border-bottom-color: var(--ml-hairline-on-dark);
+  --ml-fg: var(--ml-gray-50);
+  --ml-fg-secondary: var(--ml-gray-300);
+  --ml-bg: var(--ml-navy-900);
+}
+
+/* ================= About section ================= */
+/* Milestones */
+.ml-timeline {
+  display: grid;
+  gap: 0;
+  border-left: 2px solid var(--ml-border);
+  margin-left: 6px;
+}
+.ml-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 4px 24px;
+  padding: 0 0 28px 28px;
+}
+.ml-timeline > li::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ml-bg);
+  box-shadow: inset 0 0 0 3px var(--ml-blue-500);
+}
+.ml-timeline__date {
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-small);
+  color: var(--ml-blue-500);
+  padding-top: 2px;
+}
+.ml-timeline__t {
+  font-size: var(--ml-text-h5);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-timeline__t a:hover {
+  color: var(--ml-blue-500);
+}
+@media (max-width: 560px) {
+  .ml-timeline > li {
+    grid-template-columns: 1fr;
+  }
+}
+/* Governance bodies */
+.ml-gov-bodies {
+  display: grid;
+  gap: 12px;
+}
+/* One tile per body: its number, then its name, then what it does beside the key facts */
+.ml-gov-bodies > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    'n n'
+    't t'
+    'body facts';
+  gap: 12px 0;
+  align-items: start;
+  min-height: 240px;
+  padding: 36px 40px;
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-gray-50);
+}
+/* the number, name and description are laid out by the tile's grid */
+.ml-gov-bodies__main {
+  display: contents;
+}
+.ml-gov-bodies__n {
+  grid-area: n;
+  font-family: var(--ml-font-mono);
+  font-size: var(--ml-text-small);
+  color: var(--ml-blue-500);
+}
+.ml-gov-bodies__main > h2 {
+  grid-area: t;
+  margin-bottom: 8px;
+}
+.ml-gov-bodies__main > p {
+  grid-area: body;
+  padding-right: 56px;
+}
+.ml-gov-bodies__facts {
+  grid-area: facts;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  align-self: stretch;
+  padding-left: 56px;
+  border-left: 1px solid var(--ml-border);
+  font-size: var(--ml-text-small);
+}
+.ml-gov-bodies__facts li {
+  position: relative;
+  padding-left: 18px;
+}
+.ml-gov-bodies__facts li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 2px solid var(--ml-blue-500);
+}
+.ml-gov-note {
+  margin-top: 20px;
+}
+@media (max-width: 960px) {
+  .ml-gov-bodies > li {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'n' 't' 'body' 'facts';
+    min-height: 0;
+    padding: 24px;
+  }
+  .ml-gov-bodies__facts {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--ml-border);
+  }
+  .ml-gov-bodies__main > p {
+    padding-right: 0;
+  }
+}
+
+/* ---------- Full-screen statement hero: Mission, Sponsors (components/site/ScrollStatement) ---------- */
+
+.ml-manifesto {
+  position: relative;
+  background: var(--ml-dark);
+  color: var(--ml-gray-50);
+}
+.ml-manifesto__sticky {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 18vh 0;
+  overflow: hidden;
+}
+/* A faint graticule — the map grid behind the words */
+.ml-manifesto__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(130, 180, 254, 0.07) 1px, transparent 1px) 0 0 / 72px 72px,
+    linear-gradient(90deg, rgba(130, 180, 254, 0.07) 1px, transparent 1px) 0 0 / 72px 72px;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 10%, transparent 70%);
+}
+.ml-manifesto__inner {
+  position: relative;
+}
+.ml-manifesto__eyebrow {
+  color: var(--manifesto-accent, var(--ml-blue-300));
+  margin-bottom: 20px;
+}
+.ml-manifesto__text {
+  max-width: 1100px;
+  margin: 0;
+  font-family: var(--ml-font-display);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: var(--ml-weight-regular);
+  line-height: 1.1;
+  letter-spacing: var(--ml-tracking-display);
+  text-wrap: pretty;
+}
+.ml-manifesto__w--accent {
+  color: var(--manifesto-accent, var(--ml-blue-300));
+}
+.ml-manifesto__actions {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+/* a quiet contact line under the hero's buttons */
+.ml-manifesto__contact {
+  margin-top: 16px;
+  color: var(--ml-fg-muted);
+}
+.ml-manifesto__contact a {
+  color: var(--ml-fg-secondary);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+.ml-manifesto .ml-manifesto__cue {
+  display: none;
+}
+
+/* As the page's hero the words start readable (not near-invisible) and brighten as you scroll */
+@keyframes m-word-hero {
+  from {
+    opacity: 0.32;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Pin, then light up word by word; the grid settles and the cue fades as the reading starts */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ml-manifesto {
+      height: 240vh;
+      view-timeline-name: --manifesto;
+    }
+    .ml-manifesto__sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      padding: var(--ml-nav-height, 52px) 0 160px;
+    }
+    .ml-manifesto__w {
+      animation: m-word-hero linear both;
+      animation-timeline: --manifesto;
+      animation-range: contain var(--a) contain var(--b);
+    }
+    .ml-manifesto__grid {
+      animation: m-grid linear both;
+      animation-timeline: --manifesto;
+    }
+    /* Actions brighten with the statement's last words (still usable before) */
+    .ml-manifesto__actions {
+      animation: m-word-hero linear both;
+      animation-timeline: --manifesto;
+      animation-range: contain 70% contain 90%;
+    }
+    .ml-manifesto .ml-manifesto__cue {
+      display: flex;
+      /* Clear the About bar so the cue shows on first paint, before the section pins */
+      bottom: 128px;
+      animation: m-fade linear both;
+      animation-timeline: --manifesto;
+      animation-range: contain 0% contain 12%;
+    }
+  }
+}
+
+/* ---------- "In this section" cards (components/site/SectionCards) ---------- */
+.ml-scards {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 16px;
+}
+/* Cards side by side line up: the label, title, line and link of each share rows across the row of
+   cards (subgrid), so titles start at the same height and every link sits on the bottom edge */
+.ml-scards:not(.ml-scards--bento) {
+  row-gap: 10px;
+}
+.ml-scards:not(.ml-scards--bento) > li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  margin-bottom: 6px;
+}
+.ml-scards:not(.ml-scards--bento) .ml-scard {
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+.ml-scards:not(.ml-scards--bento) .ml-scard__cta {
+  grid-row: 4;
+  align-self: end;
+}
+.ml-scard {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  height: 100%;
+  background: var(--ml-gray-50);
+  color: var(--ml-fg);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+[data-theme='paper'] .ml-scard {
+  background: var(--ml-bg-subtle, var(--ml-white));
+}
+.ml-scard:hover,
+.ml-scard:focus-visible {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--ml-blue-500) 55%, transparent),
+    0 24px 48px -20px rgba(28, 64, 140, 0.35);
+}
+.ml-scard__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 10px;
+  border-radius: var(--ml-radius-md);
+  background: none;
+  color: var(--a, var(--ml-blue-500));
+  box-shadow: none;
+}
+.ml-scard:hover .ml-scard__icon,
+.ml-scard:focus-visible .ml-scard__icon {
+  color: var(--a, var(--ml-blue-500));
+  background: none;
+  box-shadow: none;
+}
+.ml-scard__t {
+  font-size: var(--ml-text-h3);
+  line-height: 1.2;
+  letter-spacing: var(--ml-tracking-tight);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-scard__b {
+  color: var(--ml-fg-secondary);
+}
+.ml-scard__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--ml-blue-500);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-scard:hover .ml-scard__cta svg {
+  translate: 3px 0;
+}
+.ml-scard__cta svg {
+  transition: translate var(--ml-duration-fast);
+}
+/* Five cards: tighter type so they fit one row on desktop */
+.ml-scards:not(.ml-scards--bento)[data-n='5'] .ml-scard {
+  padding: 24px;
+}
+.ml-scards:not(.ml-scards--bento)[data-n='5'] .ml-scard__t {
+  font-size: var(--ml-text-h4);
+}
+@media (max-width: 1100px) {
+  .ml-scards {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ml-scards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Official products: bento option (components/sections/ProjectCards → ProjectBento) ---------- */
+.ml-prodgrid {
+  --card-h: clamp(400px, 34vw, 480px);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: var(--card-h);
+  gap: 20px;
+}
+.ml-prodgrid__item {
+  grid-column: span 2;
+}
+.ml-prodgrid__item--big {
+  grid-column: span 3;
+}
+.ml-prodgrid__card {
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+/* Art fills the space under the copy (scaled to fit, never over the text) on the card's bottom edge */
+.ml-prodgrid__card .ml-pcard__art {
+  aspect-ratio: auto;
+  align-self: stretch;
+  height: 100%;
+  min-height: 0;
+  margin-top: 20px;
+}
+.ml-prodgrid__copy {
+  display: grid;
+  align-content: start;
+}
+.ml-prodgrid__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  color: var(--accent-c);
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-prodgrid__cta svg {
+  rotate: -90deg;
+  transition: translate var(--ml-duration-fast);
+}
+.ml-prodgrid__card:hover .ml-prodgrid__cta svg {
+  translate: 3px 0;
+}
+/* Large cards: copy beside the art */
+.ml-prodgrid__item--big .ml-prodgrid__card {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: 100%;
+  gap: 8px;
+  padding: 36px 0 0 36px;
+}
+.ml-prodgrid__item--big .ml-pcard__art {
+  margin: 0;
+  align-self: end;
+  height: 100%;
+}
+.ml-prodgrid__item--big .ml-pcard__t {
+  font-size: var(--ml-text-h3);
+}
+@media (max-width: 1100px) {
+  .ml-prodgrid__item,
+  .ml-prodgrid__item--big {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 760px) {
+  .ml-prodgrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  .ml-prodgrid__card .ml-pcard__art {
+    aspect-ratio: 32 / 26;
+  }
+  .ml-prodgrid__item,
+  .ml-prodgrid__item--big {
+    grid-column: auto;
+  }
+  .ml-prodgrid__item--big .ml-prodgrid__card {
+    grid-template-columns: 1fr;
+    padding: 36px 30px 8px;
+  }
+  .ml-prodgrid__item--big .ml-pcard__art {
+    margin: 24px -30px 0;
+  }
+}
+
+/* ---------- Developers overview: popular tasks and per-project docs ---------- */
+.ml-devtasks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ml-devtask {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px 14px;
+  align-items: center;
+  height: 100%;
+  padding: 18px 20px;
+  background: var(--ml-gray-50);
+}
+.ml-devtask:hover {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--ml-blue-500) 55%, transparent),
+    0 18px 40px -20px rgba(28, 64, 140, 0.3);
+}
+.ml-devtask:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--ml-blue-500);
+}
+.ml-devtask__icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ml-radius-sm);
+  color: var(--a, var(--ml-blue-500));
+  background: none;
+  box-shadow: none;
+}
+.ml-devtask__t {
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-body);
+  letter-spacing: var(--ml-tracking-snug);
+}
+.ml-devtask__b {
+  font-size: var(--ml-text-small);
+  color: var(--ml-fg-secondary);
+}
+.ml-devdocs {
+  display: grid;
+  border-top: 1px solid var(--ml-border);
+}
+.ml-devdocs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 32px;
+  padding: clamp(12px, 2.4svh, 22px) 0;
+  border-bottom: 1px solid var(--ml-border);
+}
+.ml-devdocs__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg-secondary);
+}
+/* The project's colour as a dot (text stays neutral for contrast) */
+.ml-devdocs__role::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-c);
+}
+.ml-devdocs__name {
+  font-size: var(--ml-text-h3);
+  letter-spacing: var(--ml-tracking-tight);
+  font-weight: var(--ml-weight-semibold);
+  line-height: 1.2;
+}
+.ml-devdocs__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+@media (max-width: 1100px) {
+  .ml-devtasks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .ml-devdocs li {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .ml-devtasks {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Community overview: "Stay in the loop" (newsletter + news + follow) ---------- */
+.ml-loop {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.ml-loop__lead {
+  display: grid;
+  gap: clamp(10px, 2svh, 16px);
+  padding: clamp(24px, min(4vw, 5svh), 48px);
+  border-radius: var(--ml-radius-xl);
+  background: radial-gradient(ellipse at 100% 0%, rgba(130, 180, 254, 0.18), transparent 60%), var(--ml-stage);
+  color: var(--ml-gray-50);
+}
+.ml-loop__lead .ml-eyebrow {
+  color: var(--ml-blue-300);
+}
+.ml-loop__title {
+  font-size: var(--ml-text-h2);
+  line-height: var(--ml-leading-heading);
+  letter-spacing: var(--ml-tracking-display);
+}
+.ml-loop__summary {
+  color: color-mix(in srgb, var(--ml-gray-50) 72%, transparent);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ml-loop__follow a {
+  color: var(--ml-fg-secondary);
+  text-decoration-line: underline;
+}
+.ml-loop__follow a:hover {
+  color: var(--ml-fg);
+}
+@media (max-width: 960px) {
+  .ml-loop {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Products: filterable ecosystem directory (components/sections/EcosystemDirectory) ---------- */
+.ml-ecodir__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.ml-ecodir__tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--ml-radius-pill);
+  background: var(--ml-gray-50);
+  color: var(--ml-fg-secondary);
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+  transition:
+    background-color var(--ml-duration-fast),
+    color var(--ml-duration-fast);
+}
+.ml-ecodir__tabs button:hover {
+  color: var(--ml-fg);
+}
+.ml-ecodir__tabs button[aria-pressed='true'] {
+  background: var(--ml-fg);
+  color: var(--ml-bg);
+}
+.ml-ecodir__n {
+  font-weight: var(--ml-weight-medium);
+  opacity: 0.8;
+}
+.ml-ecodir__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ml-ecodir__card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
+  gap: 8px;
+  height: 100%;
+  background: var(--ml-gray-50);
+}
+.ml-ecodir__card:hover {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--ml-blue-500) 55%, transparent),
+    0 18px 40px -20px rgba(28, 64, 140, 0.3);
+}
+.ml-ecodir__card:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--ml-blue-500);
+}
+.ml-ecodir__cat {
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-caps);
+  text-transform: uppercase;
+  color: var(--ml-gray-500);
+}
+.ml-ecodir__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-body);
+  letter-spacing: var(--ml-tracking-snug);
+}
+.ml-ecodir__name svg {
+  flex: none;
+  opacity: 0.6;
+}
+.ml-ecodir__desc {
+  font-size: var(--ml-text-small);
+  color: var(--ml-fg-secondary);
+}
+@media (max-width: 1100px) {
+  .ml-ecodir__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ml-ecodir__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= Overview polish: spotlight cards, gradient icons, glowing CTAs ================= */
+
+/* Cursor spotlight (components/site/Spotlight sets --mx/--my on hover-capable devices) */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[data-spotlight]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--spot, var(--ml-blue-500)) 16%, transparent),
+    transparent 70%
+  );
+  transition: opacity 300ms var(--ml-ease-out);
+}
+[data-spotlight]:hover::after,
+[data-spotlight]:focus-visible::after {
+  opacity: 1;
+}
+/* Dark cards get a brighter light in their own accent */
+.ml-pcard[data-spotlight] {
+  --spot: var(--accent-c);
+}
+.ml-pcard[data-spotlight]::after {
+  z-index: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent-c) 22%, transparent),
+    transparent 70%
+  );
+}
+.ml-pcard[data-spotlight] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section cards: hairline edge, lift with a soft shadow, gradient icon tile */
+.ml-scard__icon {
+  color: var(--a, var(--ml-blue-500));
+  box-shadow: none;
+  transition:
+    transform 400ms var(--ml-ease-out),
+    box-shadow 400ms var(--ml-ease-out);
+  background: none;
+}
+
+/* Popular tasks, ecosystem and news cards share the lift */
+.ml-devtask:hover,
+.ml-ecodir__card:hover {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--ml-blue-500) 55%, transparent),
+    0 18px 40px -20px rgba(28, 64, 140, 0.3);
+}
+.ml-devtask__icon {
+  transition: transform 400ms var(--ml-ease-out);
+  color: var(--a, var(--ml-blue-500));
+  background: none;
+  box-shadow: none;
+}
+.ml-devtask:hover .ml-devtask__icon {
+  transform: translateY(-1px);
+}
+
+/* Big numbers: ink-to-blue gradient on light strips */
+.ml-stat-strip--light .ml-stat-strip__k {
+  background: linear-gradient(120deg, var(--ml-fg) 30%, var(--ml-blue-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Products: how the five projects fit together (components/sections/ProductStack) ---------- */
+.ml-pfit {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  --pfit-tgap: 32px; /* the gap between Tile Spec and Martin, where the line joining them runs */
+  row-gap: clamp(22px, 2.6vw, 32px); /* one even gap between bands; the connectors run through it */
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: var(--ml-radius-xl);
+  background:
+    radial-gradient(60% 50% at 20% 0%, rgba(130, 180, 254, 0.16), transparent 70%),
+    radial-gradient(50% 50% at 90% 100%, rgba(255, 184, 107, 0.12), transparent 70%), var(--ml-white);
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 30px 60px -40px rgba(28, 64, 140, 0.35);
+}
+.ml-pfit__band {
+  display: grid;
+  grid-template-columns: var(--ml-gutter) minmax(0, 1fr);
+  align-items: center;
+}
+.ml-pfit__tier {
+  justify-self: start;
+  position: relative;
+  z-index: 1;
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-caps);
+  text-transform: uppercase;
+  color: var(--ml-gray-500);
+}
+.ml-pfit__row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.ml-pfit__data {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.ml-pfit__node {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  border-radius: var(--ml-radius-lg);
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--a) 26%, transparent), transparent 60%), var(--ml-stage);
+  color: var(--ml-gray-50);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition:
+    background-color var(--ml-duration-medium) var(--ml-ease-out),
+    color var(--ml-duration-medium) var(--ml-ease-out),
+    transform var(--ml-duration-medium) var(--ml-ease-out),
+    box-shadow var(--ml-duration-medium) var(--ml-ease-out);
+}
+.ml-pfit__node--gl {
+  grid-column: span 2;
+}
+.ml-pfit__node--native {
+  grid-column: span 8;
+}
+.ml-pfit__node--wide {
+  grid-column: 1 / -1;
+}
+.ml-pfit__node--half {
+  grid-column: span 5;
+}
+.ml-pfit__dot {
+  width: 10px;
+  height: 10px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 12px var(--a);
+}
+.ml-pfit__name {
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+}
+.ml-pfit__role {
+  color: color-mix(in srgb, var(--ml-gray-50) 66%, transparent);
+}
+.ml-pfit__kind {
+  position: absolute;
+  padding: 2px 10px;
+  border-radius: var(--ml-radius-pill);
+  background: color-mix(in srgb, var(--a) 18%, transparent);
+  color: var(--a);
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-pfit__go {
+  position: absolute;
+  color: var(--a);
+  transition: translate var(--ml-duration-fast);
+}
+.ml-pfit__node:hover .ml-pfit__go,
+.ml-pfit__node:focus-visible .ml-pfit__go {
+  translate: 3px 0;
+}
+/* Platform chips inside the renderers: only on narrow screens, where the platforms row is hidden */
+.ml-pfit__chips {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.ml-pfit__chips span {
+  padding: 2px 10px;
+  border-radius: var(--ml-radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+}
+/* Connectors (an SVG under the blocks, drawn by ProductStack from the measured blocks) */
+.ml-pfit__lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.ml-pfit__lines path {
+  fill: none;
+  stroke: var(--ml-blue-400); /* 3.3:1 on white: the lines carry the diagram's meaning at rest */
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition:
+    stroke var(--ml-duration-medium) var(--ml-ease-out),
+    stroke-width var(--ml-duration-medium) var(--ml-ease-out);
+}
+.ml-pfit__lines path[data-state='off'] {
+  stroke: var(--ml-gray-200);
+  stroke-width: 1;
+}
+.ml-pfit__lines path[data-state='need'],
+.ml-pfit__lines path[data-state='opt'] {
+  stroke: var(--ml-blue-500);
+  stroke-width: 2;
+}
+.ml-pfit__lines path[data-state='opt'] {
+  stroke-dasharray: 5 5;
+}
+/* Optional lines flow upwards, the way data travels; still when motion is reduced */
+@media (prefers-reduced-motion: no-preference) {
+  .ml-pfit__lines path[data-state='opt'] {
+    animation: pfit-flow 900ms linear infinite;
+  }
+}
+@keyframes pfit-flow {
+  to {
+    stroke-dashoffset: 10;
+  }
+}
+@media (max-width: 960px) {
+  .ml-pfit {
+    --ml-gutter: 0px;
+  }
+  .ml-pfit__band {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ml-pfit__band--platforms {
+    display: none;
+  }
+  .ml-pfit__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ml-pfit__node--gl,
+  .ml-pfit__node--native,
+  .ml-pfit__node--half {
+    grid-column: span 1;
+  }
+  .ml-pfit__chips {
+    display: flex;
+  }
+  .ml-pfit__data {
+    justify-content: flex-start;
+  }
+  /* Tier labels sit above their row, so a connector may pass behind one: a halo, as map labels have */
+  .ml-pfit__tier {
+    text-shadow:
+      0 0 2px var(--ml-white),
+      0 0 4px var(--ml-white),
+      0 0 6px var(--ml-white);
+  }
+}
+
+/* ---------- Overview "In this section" tiles (IconCards layout="bento") on the tile grid ----------
+   Three columns by three rows; each tile sits in its named area (src/content/tileGrid.ts) */
+.ml-scards--bento {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: var(--areas);
+  grid-auto-rows: minmax(clamp(180px, 15vw, 230px), auto);
+  gap: 20px;
+}
+
+.ml-scards--bento > li {
+  grid-area: var(--area);
+}
+.ml-scards--bento .ml-scard {
+  --spot: var(--a);
+  padding: clamp(26px, 3vw, 40px);
+  border-radius: var(--ml-radius-xl);
+  grid-template-rows: auto auto auto 1fr;
+  gap: 12px;
+}
+/* First row is taller, like the Products grid */
+.ml-scards--bento .ml-scard__t {
+  font-size: var(--ml-text-feature);
+}
+.ml-scards--bento .ml-scard__b {
+  max-width: 36ch;
+}
+/* The icon again, drawn large as the card's art */
+.ml-scard__art {
+  position: absolute;
+  right: -4%;
+  bottom: -10%;
+  z-index: -1;
+  width: clamp(160px, 18vw, 260px);
+  aspect-ratio: 1;
+  color: var(--a);
+  opacity: 0.55;
+  transition:
+    transform 600ms var(--ml-ease-out),
+    opacity 600ms var(--ml-ease-out);
+}
+.ml-scard__art svg {
+  width: 100%;
+  height: 100%;
+}
+.ml-scard:hover .ml-scard__art,
+.ml-scard:focus-visible .ml-scard__art {
+  transform: translate(-6px, -6px) scale(1.04);
+  opacity: 0.8;
+}
+/* Tones, as before the migration: black, a tint of the tile's accent, light grey; each with a glow of
+   the accent in the bottom corner */
+[data-tone='dark'] .ml-scard {
+  background:
+    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--a) 26%, transparent), transparent 65%), var(--ml-stage);
+  color: var(--ml-gray-50);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+[data-tone='dark'] .ml-scard .ml-eyebrow,
+[data-tone='dark'] .ml-scard__cta {
+  color: var(--a);
+}
+[data-tone='dark'] .ml-scard__b {
+  color: color-mix(in srgb, var(--ml-gray-50) 72%, transparent);
+}
+[data-tone='tint'] .ml-scard {
+  background:
+    radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--a) 38%, transparent), transparent 70%),
+    color-mix(in srgb, var(--a) 14%, var(--ml-white));
+}
+[data-tone='light'] .ml-scard {
+  background:
+    radial-gradient(70% 90% at 100% 100%, color-mix(in srgb, var(--a) 22%, transparent), transparent 70%), var(--ml-gray-50);
+}
+[data-tone='tint'] .ml-scard .ml-eyebrow,
+[data-tone='tint'] .ml-scard__cta,
+[data-tone='light'] .ml-scard .ml-eyebrow,
+[data-tone='light'] .ml-scard__cta {
+  color: color-mix(in srgb, var(--a) 40%, #0b1a33);
+}
+/* Icon tile picks up each card's accent */
+.ml-scards--bento .ml-scard__icon,
+.ml-scards--bento .ml-scard:hover .ml-scard__icon {
+  background: none;
+  box-shadow: none;
+  color: var(--a, var(--ml-blue-500));
+}
+.ml-scards--bento .ml-scard:hover,
+.ml-scards--bento .ml-scard:focus-visible {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--a) 70%, transparent),
+    0 26px 50px -24px color-mix(in srgb, var(--a) 60%, rgba(0, 0, 0, 0.4));
+}
+/* Desktop, the three-row tile grid (not the pairs or rows layouts): the three rows share one screen with the section's heading, so the section fits the
+   screen (a section per scroll step); narrow tiles let their copy span the tile */
+/* Desktop, a tile grid in a full-screen section (.ml-fill-stack, base.css): its rows share the room
+   left under the heading (the areas make the rows explicit, so they are sized with
+   grid-template-rows): three rows for the bento, two for the pairs and the rows layouts */
+@media (min-width: 961px) {
+  main:has([data-snap]) .ml-fill-stack .ml-scards--bento {
+    height: 100%;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  main:has([data-snap]) .ml-fill-stack :is(.ml-scards--pairs, .ml-scards--rows) {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  main:has([data-snap]) .ml-fill-stack .ml-scards--bento > li {
+    display: grid;
+    min-height: 0;
+  }
+  main:has([data-snap]) .ml-fill-stack .ml-scards--bento > li > .ml-scard {
+    min-height: 0;
+  }
+}
+/* A full-screen section whose tiles keep their content size (.ml-fill-stack--fit, Participate
+   #channels): the heading and the grid are one block, centred in the window by the section's
+   align-content. The grid always takes its content's height (each row its tallest tile), so a tile
+   never clips its link; on a window too short for it the section grows and scrolls like a taller
+   chapter (SectionSnap) */
+.ml-fill-stack--fit .ml-section-head--center .ml-lead {
+  max-width: 60ch;
+}
+.ml-fill-stack--fit .ml-scards--pairs {
+  width: 100%;
+  max-width: 1040px;
+  margin-inline: auto;
+}
+@media (min-width: 961px) {
+  main:has([data-snap]) .ml-fill-stack--fit > .ml-container {
+    height: auto;
+  }
+  main:has([data-snap]) .ml-fill-stack--fit > .ml-container > :last-child {
+    flex: none;
+  }
+  main:has([data-snap]) .ml-fill-stack--fit .ml-scards--bento {
+    height: auto;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+  /* each title beside its corner mark rather than under it */
+  .ml-fill-stack--fit .ml-scards--pairs .ml-scard {
+    padding: 26px 28px;
+  }
+  .ml-fill-stack--fit .ml-scards--pairs > li[data-cols] .ml-scard__t {
+    padding-top: 0;
+    padding-right: 80px;
+  }
+}
+/* Short laptop windows: the tiles go compact; on a snapping page the marks are hidden (base.css),
+   so there the titles take the full width */
+@media (max-height: 880px) and (min-width: 961px) {
+  main:has([data-snap]) .ml-fill-stack--fit .ml-scards--pairs {
+    gap: 12px;
+  }
+  .ml-fill-stack--fit .ml-scards--pairs .ml-scard {
+    padding: 16px 22px;
+    gap: 8px;
+  }
+  main:has([data-snap]) .ml-fill-stack--fit .ml-scards--pairs > li[data-cols] .ml-scard__t {
+    padding-right: 0;
+  }
+  .ml-fill-stack--fit .ml-scards--pairs .ml-scard__cta {
+    margin-top: 4px;
+  }
+}
+@media (min-width: 961px) {
+  /* every tile, one row or two, has the same type and padding: label, headline, line, link */
+  .ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) .ml-scard {
+    height: 100%;
+    overflow: hidden;
+    padding: clamp(22px, 2vw, 32px);
+    gap: 8px;
+  }
+  .ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) .ml-scard__cta {
+    margin-top: 8px;
+  }
+  .ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) > li[data-cols='1'] .ml-scard .ml-eyebrow,
+  .ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) > li[data-cols='1'] .ml-scard__t,
+  .ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) > li[data-cols='1'] .ml-scard__b {
+    max-width: none;
+  }
+}
+/* About's tiles on a short desktop window, where #who is one window tall: every tile a step
+   smaller, the same step for all (no tile loses its line), and rows as tall as their tiles, so the
+   section fits the window where it can; where it cannot, it keeps its natural height */
+@media (min-width: 961px) and (max-height: 1100px) {
+  #who.ml-fill {
+    padding-bottom: clamp(16px, 2.5svh, 32px);
+  }
+  #who.ml-fill .ml-scards--bento {
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+  #who.ml-fill .ml-scards--bento .ml-scard {
+    min-height: 0;
+    padding: 18px 24px;
+    gap: 6px;
+  }
+  #who.ml-fill .ml-scards--bento .ml-scard__t {
+    font-size: var(--ml-text-h3);
+  }
+}
+@media (max-width: 960px) {
+  /* Tablets: two columns, one row per tile, wide tiles across both (no holes, see tabletSpans) */
+  .ml-scards--bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: none;
+    grid-auto-rows: auto;
+  }
+  .ml-scards--bento > li {
+    grid-area: auto;
+    grid-column: span var(--tablet, 1);
+  }
+}
+@media (max-width: 560px) {
+  .ml-scards--bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ml-scards--bento > li {
+    grid-column: auto;
+  }
+}
+/* Narrow cards: smaller, fainter art tucked into the corner so it never sits under the text */
+.ml-scards--bento > li[data-cols='1'] .ml-scard__art {
+  opacity: 0.9;
+  translate: none;
+}
+.ml-scards--bento > li[data-cols='1'] .ml-scard:hover .ml-scard__art {
+  opacity: 0.45;
+}
+@media (max-width: 960px) {
+  .ml-scard__art {
+    width: 140px;
+    opacity: 0.3;
+  }
+}
+
+/* Bento cards, arranged: copy on the left (label, headline, line), call to action on the bottom edge,
+   the icon drawn large on the right as the card's visual. No separate icon tile. */
+.ml-scards--bento .ml-scard__cta {
+  align-self: end;
+  margin-top: 20px;
+}
+.ml-scards--bento .ml-scard .ml-eyebrow,
+.ml-scards--bento .ml-scard__t,
+.ml-scards--bento .ml-scard__b {
+  max-width: min(56%, 34ch);
+}
+.ml-scards--bento .ml-scard__t {
+  max-width: min(56%, 16ch);
+}
+.ml-scards--bento .ml-scard__art {
+  top: 50%;
+  bottom: auto;
+  right: 7%;
+  opacity: 0.85;
+  translate: 0 -50%;
+}
+.ml-scards--bento .ml-scard:hover .ml-scard__art,
+.ml-scards--bento .ml-scard:focus-visible .ml-scard__art {
+  transform: scale(1.05) rotate(-3deg);
+  opacity: 1;
+}
+/* The wide card: a little smaller art, same place */
+.ml-scards--bento > li[data-cols='3'] .ml-scard__art {
+  right: 6%;
+}
+.ml-scards--bento > li[data-cols='3'] .ml-scard .ml-eyebrow,
+.ml-scards--bento > li[data-cols='3'] .ml-scard__t,
+.ml-scards--bento > li[data-cols='3'] .ml-scard__b {
+  max-width: 44ch;
+}
+/* Narrow cards (and every card on smaller screens): the art becomes a mark in the top-right corner */
+.ml-scards--bento > li[data-cols='1'] .ml-scard__art {
+  top: 26px;
+  right: 26px;
+  bottom: auto;
+  width: 64px;
+}
+.ml-scards--bento > li[data-cols='1'] .ml-scard__art svg {
+  stroke-width: 1;
+}
+.ml-scards--bento > li[data-cols='1'] .ml-scard .ml-eyebrow,
+.ml-scards--bento > li[data-cols='1'] .ml-scard__t,
+.ml-scards--bento > li[data-cols='1'] .ml-scard__b {
+  max-width: none;
+}
+.ml-scards--bento > li[data-cols='1'] .ml-scard .ml-eyebrow {
+  padding-right: 80px;
+}
+.ml-scards--bento > li[data-cols='1'] .ml-scard__t {
+  padding-top: 28px;
+}
+@media (max-width: 960px) {
+  .ml-scards--bento .ml-scard__art {
+    top: 26px;
+    right: 26px;
+    width: 64px;
+    opacity: 0.9;
+    translate: none;
+  }
+  .ml-scards--bento > li[data-cols='3'] .ml-scard__art {
+    top: 26px;
+    right: 26px;
+    width: 64px;
+    opacity: 0.9;
+    translate: none;
+  }
+  .ml-scards--bento .ml-scard__art svg {
+    stroke-width: 1;
+  }
+  .ml-scards--bento .ml-scard .ml-eyebrow,
+  .ml-scards--bento .ml-scard__t,
+  .ml-scards--bento .ml-scard__b {
+    max-width: none;
+  }
+  .ml-scards--bento .ml-scard .ml-eyebrow {
+    padding-right: 80px;
+  }
+  .ml-scards--bento .ml-scard__t {
+    padding-top: 28px;
+  }
+}
+
+/* ProductStack v2: stack on the left half, an explanation panel on the right */
+.ml-pfit-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); /* the stack 70%, the explainer 30% */
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.ml-pfit {
+  --ml-gutter: 92px;
+}
+.ml-pfit__row {
+  gap: 8px;
+}
+.ml-pfit__node {
+  min-height: 96px;
+  padding: 16px 18px;
+}
+.ml-pfit__node--wide {
+  min-height: 80px;
+}
+.ml-pfit__name {
+  font-size: var(--ml-text-body);
+}
+.ml-pfit__role {
+  font-size: var(--ml-text-micro);
+}
+.ml-pfit__kind {
+  top: 14px;
+  right: 38px;
+}
+.ml-pfit__go {
+  top: 14px;
+  right: 14px;
+}
+/* Platforms and data as blocks, not pills */
+.ml-pfit__block {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 8px 6px;
+  border-radius: var(--ml-radius-md);
+  background: var(--ml-white);
+  box-shadow:
+    inset 0 0 0 1px var(--ml-hairline-on-light),
+    0 6px 16px -12px rgba(28, 64, 140, 0.4);
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ml-fg);
+  cursor: default;
+  transition:
+    background-color var(--ml-duration-medium) var(--ml-ease-out),
+    color var(--ml-duration-medium) var(--ml-ease-out),
+    box-shadow var(--ml-duration-medium) var(--ml-ease-out),
+    transform var(--ml-duration-medium) var(--ml-ease-out);
+}
+.ml-pfit__platforms .ml-pfit__block {
+  grid-column: span 2;
+}
+.ml-pfit__row--tiles {
+  column-gap: var(--pfit-tgap);
+}
+/* Data sits under Martin (the right half), three equal blocks on one line (stacked on narrow screens) */
+.ml-pfit__data {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-left: calc(50% + var(--pfit-tgap) / 2);
+}
+.ml-pfit__data .ml-pfit__block {
+  flex: 1;
+}
+.ml-pfit__block:focus-visible {
+  outline: 2px solid var(--ml-blue-500);
+  outline-offset: 2px;
+}
+/* States while something is hovered/focused. Before anything is: every block at rest, as drawn above.
+   self = the hovered/focused block (lifted, accent ring); need = always used (accent ring, solid line);
+   opt = optional (dashed ring, dashed line); off = not involved (a quiet outline with readable text). */
+.ml-pfit__node,
+.ml-pfit__block {
+  z-index: 1;
+}
+.ml-pfit__node[data-state='self'] {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 0 0 2px var(--a),
+    0 0 0 4px color-mix(in srgb, var(--a) 45%, transparent),
+    0 18px 36px -18px color-mix(in srgb, var(--a) 75%, transparent);
+}
+.ml-pfit__node[data-state='need'] {
+  box-shadow: inset 0 0 0 2px var(--a);
+}
+/* The dashed ring is drawn inside the block by ::after, so the focus outline outside stays clear */
+:is(.ml-pfit__node, .ml-pfit__block)[data-state='opt']::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1.5px dashed var(--a, var(--ml-blue-500));
+  border-radius: calc(var(--ml-radius-lg) - 3px);
+  pointer-events: none;
+}
+.ml-pfit__block[data-state='opt']::after {
+  border-color: var(--ml-blue-500);
+  border-radius: calc(var(--ml-radius-md) - 3px);
+}
+.ml-pfit__node[data-state='off'] {
+  background: var(--ml-white);
+  color: var(--ml-fg-secondary);
+  box-shadow: inset 0 0 0 1px var(--ml-gray-300);
+}
+.ml-pfit__node[data-state='off'] .ml-pfit__role {
+  color: var(--ml-fg-muted);
+}
+.ml-pfit__node[data-state='off'] .ml-pfit__dot {
+  background: var(--ml-gray-300);
+  box-shadow: none;
+}
+.ml-pfit__node[data-state='off'] :is(.ml-pfit__go, .ml-pfit__kind) {
+  color: var(--ml-fg-muted);
+}
+.ml-pfit__node[data-state='off'] :is(.ml-pfit__kind, .ml-pfit__chips span) {
+  background: var(--ml-gray-100);
+}
+.ml-pfit__block[data-state='self'] {
+  transform: translateY(-2px);
+  background: var(--ml-blue-500);
+  color: var(--ml-white);
+  box-shadow: 0 12px 24px -14px rgba(28, 64, 140, 0.6);
+}
+.ml-pfit__block[data-state='need'] {
+  background: var(--ml-blue-100);
+  box-shadow: inset 0 0 0 2px var(--ml-blue-500);
+}
+.ml-pfit__block[data-state='opt'] {
+  background: color-mix(in srgb, var(--ml-blue-100) 60%, var(--ml-white));
+}
+.ml-pfit__block[data-state='off'] {
+  background: var(--ml-white);
+  color: var(--ml-fg-secondary);
+  box-shadow: inset 0 0 0 1px var(--ml-gray-300);
+}
+.ml-pfit__node:focus-visible {
+  outline: 2px solid var(--ml-blue-500);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-pfit [data-state='self'] {
+    transform: none;
+  }
+}
+/* The explanation panel */
+.ml-pfit__aside {
+  position: sticky;
+  top: calc(var(--ml-nav-height) + var(--ml-bar-height) + 24px);
+}
+.ml-pfit__panel {
+  --a: var(--ml-blue-500);
+  display: grid;
+  gap: 14px;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--ml-radius-xl);
+  background:
+    radial-gradient(80% 70% at 100% 0%, color-mix(in srgb, var(--a) 18%, transparent), transparent 70%), var(--ml-white);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-pfit__panel {
+    animation: m-fade-rise 360ms var(--ml-ease-out) both;
+  }
+}
+.ml-pfit__panel .ml-eyebrow {
+  color: color-mix(in srgb, var(--a) 45%, #0b1a33); /* >= 5:1 for every accent, on white and on the tint */
+}
+.ml-pfit__ptitle {
+  font-size: var(--ml-text-h3);
+  letter-spacing: var(--ml-tracking-tight);
+}
+.ml-pfit__pbody {
+  color: var(--ml-fg-secondary);
+}
+.ml-pfit__rels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ml-pfit__rels li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-pfit__rels li[data-kind='need'] {
+  box-shadow: inset 0 0 0 1.5px var(--ml-blue-500);
+}
+.ml-pfit__rels li[data-kind='opt'] {
+  outline: 1.5px dashed color-mix(in srgb, var(--ml-blue-500) 70%, transparent);
+  outline-offset: -1.5px;
+}
+.ml-pfit__rels li span {
+  padding: 1px 8px;
+  border-radius: var(--ml-radius-pill);
+  background: var(--ml-gray-50);
+  font-size: var(--ml-text-micro);
+  color: var(--ml-fg-secondary);
+}
+.ml-pfit__legend {
+  display: grid;
+  gap: 8px;
+  font-size: var(--ml-text-small);
+  color: var(--ml-fg-secondary);
+}
+.ml-pfit__legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ml-pfit__legend li::before {
+  content: '';
+  width: 28px;
+  height: 14px;
+  border-radius: 6px;
+}
+.ml-pfit__legend li[data-kind='need']::before {
+  box-shadow: inset 0 0 0 2px var(--ml-blue-500);
+}
+.ml-pfit__legend li[data-kind='opt']::before {
+  outline: 1.5px dashed var(--ml-blue-500);
+  outline-offset: -1.5px;
+}
+.ml-pfit__legend li[data-kind='off']::before {
+  box-shadow: inset 0 0 0 1px var(--ml-gray-300);
+}
+.ml-pfit__plinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 4px;
+}
+@media (max-width: 1100px) {
+  .ml-pfit-wrap {
+    grid-template-columns: 1fr;
+  }
+  .ml-pfit__aside {
+    position: static;
+  }
+}
+/* Phones keep the two columns, so every line still runs straight to the block it names (after the
+   rules above, which it overrides) */
+@media (max-width: 480px) {
+  .ml-pfit {
+    --pfit-tgap: 20px;
+  }
+  .ml-pfit__row {
+    gap: 6px;
+  }
+  .ml-pfit__row--tiles {
+    column-gap: var(--pfit-tgap);
+  }
+  .ml-pfit__node {
+    padding: 14px 12px;
+  }
+  /* the Format / Server badge drops under the role, clear of the name */
+  .ml-pfit__kind {
+    position: static;
+    justify-self: start;
+    margin-top: 6px;
+  }
+}
+/* Narrow screens: the data blocks stack in Martin's column, set in from its left edge, where Martin's
+   lines run down a spine and in to each block */
+@media (max-width: 560px) {
+  .ml-pfit__data {
+    flex-direction: column;
+    margin-left: calc(50% + var(--pfit-tgap) / 2 + 28px);
+  }
+  .ml-pfit__data .ml-pfit__block {
+    min-height: 40px;
+  }
+}
+/* Overview tiles: the grid rows set the height; the large tile's art grows with it */
+.ml-scards--bento .ml-scard {
+  min-height: clamp(180px, 15vw, 230px);
+  --spot: var(--a);
+}
+.ml-scards--bento .ml-scard__art {
+  width: clamp(110px, 20%, 180px);
+}
+/* the large anchor tile's art and title grow on desktop only; below, every tile's art is a corner mark */
+@media (min-width: 961px) {
+  .ml-scards--bento > li[data-cols='2'][data-rows='2'] .ml-scard__art {
+    width: clamp(160px, 34%, 300px);
+  }
+  .ml-scards--bento > li[data-cols='2'][data-rows='2'] .ml-scard__t {
+    font-size: var(--ml-text-h3);
+  }
+}
+@media (max-width: 960px) {
+  /* every tile's art is a 56 px corner mark at the top right, and the text keeps clear of it */
+  .ml-scards--bento .ml-scard__art {
+    top: 24px;
+    right: 24px;
+    bottom: auto;
+    width: 56px;
+    translate: none;
+  }
+  .ml-scards--bento > li[data-cols] .ml-scard__art {
+    top: 24px;
+    right: 24px;
+    bottom: auto;
+    width: 56px;
+    translate: none;
+  }
+  .ml-scards--bento .ml-scard .ml-eyebrow,
+  .ml-scards--bento .ml-scard__t {
+    padding-right: 72px;
+  }
+}
+.ml-scards--bento > li[data-cols='3'] .ml-scard__art {
+  width: clamp(100px, 11%, 150px);
+}
+
+/* ================= Overview hero (components/site/OverviewHero) ================= */
+.ml-ohero {
+  position: relative;
+  overflow: clip;
+  padding: clamp(64px, 9vw, 120px) 0 clamp(48px, 6vw, 88px);
+  background: var(--ml-dark); /* flat brand dark, like every hero */
+  color: var(--ml-gray-50);
+  text-align: center;
+  padding-top: clamp(40px, 6vh, 88px);
+  padding-bottom: clamp(24px, 4vh, 48px);
+}
+.ml-ohero__copy {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  max-width: 960px;
+}
+.ml-ohero__copy .ml-eyebrow {
+  color: var(--ml-blue-300);
+}
+.ml-ohero__title {
+  font-family: var(--ml-font-display);
+  font-size: var(--ml-text-display);
+  line-height: var(--ml-leading-display);
+  font-weight: var(--ml-weight-regular);
+  letter-spacing: var(--ml-tracking-display);
+  text-wrap: balance;
+}
+.ml-ohero__lead {
+  max-width: 60ch;
+  font-size: var(--ml-text-lead);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--ml-gray-50) 72%, transparent);
+  text-wrap: pretty;
+}
+.ml-ohero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.ml-ohero .ml-btn {
+  --btn-bg: var(--ml-gray-50);
+  --btn-fg: var(--ml-stage);
+}
+.ml-ohero .ml-btn--glass {
+  --btn-bg: rgba(255, 255, 255, 0.12);
+  --btn-fg: var(--ml-white);
+}
+/* The stage: a wide, rounded window holding the section's live visual */
+.ml-ohero__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-align: left;
+  margin-top: clamp(28px, 5vh, 56px);
+  box-shadow: none;
+}
+/* Visuals fill the stage */
+.ml-ohero__stage > .ml-faces-wall {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+  grid-template-columns: repeat(var(--cols, 12), minmax(0, 1fr));
+  padding: 0 16px;
+}
+.ml-ohero__stage > .ml-c2m {
+  /* sized to the stage's height too (it is a size container), so the code and the globe fit whole */
+  width: min(1040px, 92%, 200cqh);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ml-ohero__stage {
+      animation: ohero-stage linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes ohero-stage {
+  from {
+    scale: 0.9;
+    opacity: 0.6;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) {
+  .ml-ohero__stage {
+    border-radius: var(--ml-radius-lg);
+  }
+  .ml-ohero__stage > .ml-faces-wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+/* Overview heroes fill the screen under the header and section bar; the stage takes the space left */
+.ml-ohero {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--ml-nav-height) - var(--ml-bar-height));
+  min-height: calc(var(--ml-screen) - var(--ml-nav-height) - var(--ml-bar-height));
+}
+.ml-ohero > .ml-container--wide {
+  display: flex;
+  flex: 1;
+}
+.ml-ohero__stage {
+  flex: 1;
+  width: 100%;
+  height: auto;
+  min-height: clamp(320px, 42vh, 560px);
+}
+@media (max-width: 760px) {
+  .ml-ohero__stage {
+    height: auto;
+    min-height: 380px;
+  }
+}
+/* Exactly one screen: copy at the top, the stage fills what is left (never less than a usable size) */
+@media (min-width: 761px) {
+  .ml-ohero {
+    height: calc(100vh - var(--ml-nav-height) - var(--ml-bar-height));
+    height: calc(var(--ml-screen) - var(--ml-nav-height) - var(--ml-bar-height));
+    min-height: 0;
+  }
+  .ml-ohero__stage {
+    min-height: 260px;
+  }
+}
+
+/* Card icons are flat glyphs — no tile behind them (overrides the earlier tile styles) */
+.ml-scard__icon,
+.ml-scard:hover .ml-scard__icon,
+.ml-scard:focus-visible .ml-scard__icon,
+.ml-scards--bento .ml-scard__icon,
+.ml-scards--bento .ml-scard:hover .ml-scard__icon,
+.ml-devtask__icon {
+  width: auto;
+  height: auto;
+  place-items: start;
+  justify-content: start;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--a, var(--ml-blue-500));
+}
+[data-tone='dark'] .ml-scard__icon {
+  color: var(--a, var(--ml-blue-300));
+}
+.ml-scard__icon svg,
+.ml-devtask__icon svg {
+  width: 28px;
+  height: 28px;
+}
+[data-theme='dark'] .ml-scard__icon {
+  transform: translateY(-2px);
+  color: var(--a, var(--ml-blue-300));
+}
+.ml-scard:hover .ml-scard__icon {
+  transform: translateY(-2px);
+  color: var(--a, var(--ml-blue-500));
+  background: none;
+  box-shadow: none;
+}
+.ml-scard:focus-visible .ml-scard__icon {
+  transform: translateY(-2px);
+  color: var(--a, var(--ml-blue-500));
+  background: none;
+  box-shadow: none;
+}
+/* Icon and label share one line */
+.ml-scard__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ml-scard__head .ml-scard__icon {
+  margin-bottom: 0;
+}
+.ml-scard__head .ml-scard__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Overview hero stages blend into the hero: no frame, no edge, only a soft glow under the visual */
+.ml-ohero__stage {
+  border-radius: 0;
+  /* the glow fades out well before the stage's edges, so no line shows where it ends */
+}
+/* Grid-paper visuals fade out at their edges instead of stopping in a hard rectangle */
+.ml-ohero__stage > .ml-journey {
+  mask-image: radial-gradient(75% 85% at 50% 50%, #000 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(75% 85% at 50% 50%, #000 60%, transparent 100%);
+}
+/* The faces wall fades in at the top and out at the bottom, so no clipped tile edge shows as a bright line.
+   The mask sits on the stage: the scrolling columns are composited layers a child mask can miss. */
+.ml-ohero__stage:has(> .ml-faces-wall) {
+  mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 74%, transparent);
+}
+
+/* Section bar (components/site/SectionNav): one quiet row, neutral like the top menu. The section
+   name on the left, its pages on the right; the current page is full-strength text, the others
+   are secondary. No accent colour, no underline. */
+.ml-devnav .ml-pbar__name {
+  font-size: var(--ml-text-ui);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-snug);
+}
+.ml-devnav .ml-pbar__links {
+  gap: 24px;
+  font-size: var(--ml-text-caption);
+}
+.ml-devnav .ml-pbar__links a {
+  font-weight: var(--ml-weight-medium);
+  text-decoration-line: none;
+}
+.ml-devnav .ml-pbar__links a:hover,
+.ml-devnav .ml-pbar__links a[aria-current='page'] {
+  color: var(--ml-fg);
+}
+.ml-devnav .ml-pbar__links a[aria-current='page'] {
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg);
+}
+.ml-devnav[data-tone='dark'] {
+  --ml-fg: var(--ml-gray-50);
+  --ml-fg-secondary: var(--ml-gray-300);
+  --ml-bg: var(--ml-navy-900);
+}
+.ml-devnav[data-tone='light'] {
+  --ml-fg: var(--ml-navy-900);
+  --ml-fg-secondary: var(--ml-gray-600);
+  --ml-bg: var(--ml-white);
+}
+
+/* Small hero visuals (key facts, roadmap bars) take their own height, not an illustration's */
+.ml-page-hero__visual:has(> .ml-facts, > .ml-rbars) {
+  min-height: 0;
+  justify-items: end;
+}
+.ml-page-hero__visual > .ml-facts {
+  width: min(100%, 340px);
+}
+.ml-page-hero__visual > .ml-rbars {
+  width: 100%;
+}
+
+/* Participate hero: messages arriving, then someone typing */
+.ml-chat {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 440px);
+  justify-self: end;
+}
+.ml-chat__msg {
+  display: grid;
+  gap: 4px;
+  max-width: 82%;
+  padding: 14px 18px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--ml-bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+}
+.ml-chat__msg[data-side='right'] {
+  justify-self: end;
+  border-radius: 18px 18px 6px 18px;
+  background: color-mix(in srgb, var(--ml-accent) 10%, var(--ml-bg));
+}
+.ml-chat__from {
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg-muted);
+}
+.ml-chat__text {
+  font-weight: var(--ml-weight-medium);
+  line-height: 1.35;
+}
+.ml-chat__typing {
+  display: inline-flex;
+  gap: 5px;
+  justify-self: start;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--ml-bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+}
+.ml-chat__typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ml-fg-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-chat > * {
+    animation: chat-in 500ms var(--ml-ease-out) both;
+    animation-delay: calc(var(--i) * 550ms + 200ms);
+  }
+  .ml-chat__typing span {
+    animation: chat-dot 1.2s ease-in-out infinite;
+  }
+  .ml-chat__typing span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .ml-chat__typing span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+@keyframes chat-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Contribute hero: a contribution graph filling in */
+.ml-cgrid {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 520px);
+  justify-self: end;
+}
+.ml-cgrid__cells {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 5px;
+}
+.ml-cgrid__cells span,
+.ml-cgrid__key {
+  aspect-ratio: 1;
+  border-radius: var(--ml-radius-xs);
+  background: var(--ml-tint);
+}
+.ml-cgrid [data-l='1'] {
+  background: color-mix(in srgb, var(--ml-accent) 25%, var(--ml-bg));
+}
+.ml-cgrid [data-l='2'] {
+  background: color-mix(in srgb, var(--ml-accent) 50%, var(--ml-bg));
+}
+.ml-cgrid [data-l='3'] {
+  background: color-mix(in srgb, var(--ml-accent) 75%, var(--ml-bg));
+}
+.ml-cgrid [data-l='4'] {
+  background: var(--ml-accent);
+}
+.ml-cgrid__legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: var(--ml-text-micro);
+  color: var(--ml-fg-muted);
+}
+.ml-cgrid__key {
+  width: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-cgrid__cells span:not([data-l='0']) {
+    animation: cgrid-in 500ms var(--ml-ease-out) both;
+    animation-delay: calc(var(--i) * 45ms + 200ms);
+  }
+}
+@keyframes cgrid-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* Mission: Vision as a header and four short blocks */
+.ml-vision {
+  display: grid;
+  gap: 40px;
+}
+.ml-vision .ml-section-head {
+  margin-bottom: 0;
+}
+.ml-vision__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+.ml-vision__grid > div {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ml-border);
+}
+.ml-vision__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+@media (max-width: 960px) {
+  .ml-vision__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ml-vision__grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Mission: the timeline in two columns so it fits one screen */
+#milestones .ml-timeline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: row;
+  column-gap: 48px;
+  border-left: 0;
+  margin-left: 0;
+}
+#milestones .ml-timeline > li {
+  border-left: 2px solid var(--ml-border);
+  padding-bottom: 22px;
+}
+@media (max-width: 960px) {
+  #milestones .ml-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Overview tiles in rows of a wide and a narrow tile (Developers): every row the same height */
+.ml-scards--rows {
+  grid-auto-rows: minmax(clamp(220px, 18vw, 280px), 1fr);
+}
+
+/* Overview tiles two by two (Community: four ways in): every tile the same size */
+.ml-scards--pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+.ml-scards--pairs .ml-scard {
+  padding: clamp(22px, 2.2vw, 30px);
+}
+.ml-scards--pairs .ml-scard__t {
+  font-size: var(--ml-text-h3);
+}
+.ml-scards--pairs .ml-scard__cta {
+  margin-top: 12px;
+}
+/* Phones: one tile per row, each its own height (this rule sits after the bento's one-column rule
+   and would otherwise keep two squeezed columns) */
+@media (max-width: 560px) {
+  .ml-scards--pairs {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+}
+/* Products: the five product cards fit one screen with their heading */
+@media (min-width: 761px) and (min-height: 700px) {
+  /* the section is .ml-fill-stack (base.css): the two rows of cards share the room left */
+  main:has([data-snap]) .ml-fill-stack .ml-prodgrid {
+    grid-auto-rows: minmax(0, 1fr);
+    height: 100%;
+  }
+}
+/* Contribute: the contributor globe fits the screen with its heading */
+html:has(main > #ways) .ml-community-page-map {
+  margin: 24px 0 0;
+}
+html:has(main > #ways) .ml-community-page-map .ml-cmap__map {
+  height: clamp(320px, calc(var(--ml-screen) - 480px), 640px);
+}
+/* the frame behind the globe is the section's black, not the map panel's navy */
+html:has(main > #ways) .ml-community-page-map .ml-map-frame {
+  background: var(--ml-dark);
+}
+
+/* Participate: the community calendar (components/community/CommunityCalendar). Flat like the rest of
+   the page: a heading row on the section, the Google Calendar frame in a hairline, the subscribe links */
+.ml-ccal {
+  display: flex;
+  flex-direction: column;
+}
+.ml-ccal__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+}
+.ml-ccal__bar .ml-h4 {
+  margin-bottom: 4px;
+}
+.ml-zone {
+  display: grid;
+  gap: 4px;
+  margin-left: auto;
+  width: min(100%, 300px);
+}
+.ml-zone__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--ml-radius-pill);
+  background: var(--ml-bg);
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+  color: var(--ml-fg-secondary);
+  transition: box-shadow var(--ml-duration-fast);
+}
+.ml-zone__field:hover {
+  box-shadow: inset 0 0 0 1px var(--ml-fg-muted);
+}
+.ml-zone__field:focus-within {
+  box-shadow: inset 0 0 0 2px var(--ml-focus);
+}
+.ml-zone__field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--ml-fg);
+  font: inherit;
+  font-size: var(--ml-text-small);
+  outline: none;
+}
+.ml-zone__field input::placeholder {
+  color: var(--ml-fg-muted);
+}
+.ml-zone__field[data-open] > svg:last-child {
+  transform: rotate(180deg);
+}
+.ml-zone__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max(100%, min(360px, 90vw));
+  z-index: 10;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: var(--ml-radius-md);
+}
+.ml-zone__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--ml-radius-sm);
+  font-size: var(--ml-text-caption);
+  cursor: pointer;
+}
+.ml-zone__list li[data-active='true'] {
+  background: color-mix(in srgb, var(--ml-surface-fg) 9%, transparent);
+}
+.ml-zone__list li[aria-selected='true'] {
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-zone__list small {
+  flex: none;
+  font-size: var(--ml-text-micro);
+  color: var(--ml-surface-fg-muted);
+}
+.ml-zone__list .ml-zone__none {
+  color: var(--ml-surface-fg-muted);
+  cursor: default;
+}
+.ml-ccal__frame {
+  position: relative;
+  flex: 1;
+  min-height: 420px;
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-white);
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+  overflow: hidden;
+}
+.ml-ccal__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ml-ccal__add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+@media (max-width: 560px) {
+  .ml-ccal__frame {
+    height: 520px;
+  }
+}
+
+/* About "In this section" tiles (the three-row grid): the link always on the tile's bottom edge;
+   the icon in the free space: on the right of wide tiles, in the bottom corner of tall and small ones */
+.ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) .ml-scard {
+  display: flex;
+  flex-direction: column;
+}
+.ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) .ml-scard__cta {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) > li[data-cols='1'] .ml-scard__art {
+  top: auto;
+  bottom: 22px;
+  right: 22px;
+  translate: none;
+}
+/* desktop, with the icon in the bottom corner: a narrow tile's headline needs no room above it, so
+   every tile's headline sits the same distance under its label (below 1001 px every tile keeps the
+   room, for the icon's corner mark) */
+@media (min-width: 961px) {
+  .ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) > li[data-cols='1'] .ml-scard__t {
+    padding-top: 0;
+  }
+  /* a small tile's line keeps clear of its icon, which sits in the bottom corner beside it */
+  .ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) > li[data-cols='1'][data-rows='1'] .ml-scard__b {
+    padding-right: 72px;
+  }
+}
+.ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) > li[data-cols='1'][data-rows='2'] .ml-scard__art {
+  width: clamp(96px, 42%, 150px);
+}
+.ml-scards--bento:not(.ml-scards--pairs, .ml-scards--rows) > li[data-cols='1'][data-rows='1'] .ml-scard__art {
+  width: 64px;
+}
+
+/* Steps (components/ui/Steps): a numbered how-to in a row, each step under a hairline with its number */
+.ml-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  counter-reset: none;
+}
+.ml-steps__item {
+  display: grid;
+  /* number, title, text, then the link on the bottom edge, level across the row */
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  align-content: start;
+  padding-top: 20px;
+  border-top: 1px solid var(--ml-border);
+}
+.ml-steps__num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ml-radius-pill);
+  box-shadow: inset 0 0 0 1px var(--ml-border);
+  color: var(--ml-accent);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-steps__item .ml-link-arrow {
+  align-self: end;
+  justify-self: start;
+  margin-top: 4px;
+}
+@media (max-width: 960px) {
+  .ml-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ml-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* in a full-screen section the calendar frame takes the room left (base.css .ml-fill-stack) */
+main:has([data-snap]) .ml-fill-stack .ml-ccal__frame {
+  min-height: 0;
+}

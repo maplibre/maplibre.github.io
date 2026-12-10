@@ -1,0 +1,271 @@
+{
+ "attribution": "Make with MapLibre (makewithmaplibre.com), by Birk Skyum",
+ "license": "CC-BY-4.0",
+ "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "counts": {
+  "products": 162,
+  "libraries": 125,
+  "basemaps": 60,
+  "services": 30,
+  "makers": 131
+ },
+ "categories": [
+  {
+   "slug": "outdoors",
+   "name": "Outdoors",
+   "count": 22
+  },
+  {
+   "slug": "maps-navigation",
+   "name": "Maps & Navigation",
+   "count": 21
+  },
+  {
+   "slug": "gis-analytics",
+   "name": "GIS & Analytics",
+   "count": 20
+  },
+  {
+   "slug": "travel",
+   "name": "Travel",
+   "count": 16
+  },
+  {
+   "slug": "community-geodata",
+   "name": "Community & Geodata",
+   "count": 16
+  },
+  {
+   "slug": "developer-platform",
+   "name": "Developer Platform",
+   "count": 15
+  },
+  {
+   "slug": "weather-hazards",
+   "name": "Weather & Hazards",
+   "count": 12
+  },
+  {
+   "slug": "public-transport",
+   "name": "Public Transport",
+   "count": 11
+  },
+  {
+   "slug": "cycling",
+   "name": "Cycling",
+   "count": 11
+  },
+  {
+   "slug": "map-making",
+   "name": "Map Making",
+   "count": 11
+  },
+  {
+   "slug": "mobility-delivery",
+   "name": "Mobility & Delivery",
+   "count": 10
+  },
+  {
+   "slug": "social-messaging",
+   "name": "Social & Messaging",
+   "count": 9
+  },
+  {
+   "slug": "real-estate",
+   "name": "Real Estate",
+   "count": 8
+  },
+  {
+   "slug": "indoor-mapping",
+   "name": "Indoor Mapping",
+   "count": 7
+  },
+  {
+   "slug": "driving-ev",
+   "name": "Driving & EV",
+   "count": 7
+  }
+ ],
+ "trusted": [
+  {
+   "name": "Facebook",
+   "product": "Facebook",
+   "logo": "/logos/trusted/facebook.com.DpZi-KKO.svg",
+   "href": "https://makewithmaplibre.com/products/facebook/"
+  },
+  {
+   "name": "AWS",
+   "product": "Amazon Location Service",
+   "logo": "/logos/trusted/aws.CEsJ4XVY_14ekvY.webp",
+   "href": "https://makewithmaplibre.com/products/amazon-location/"
+  },
+  {
+   "name": "Microsoft Bing",
+   "product": "Bing Maps",
+   "logo": "/logos/trusted/bing-maps.5orI8zTS_2k6PMg.webp",
+   "href": "https://makewithmaplibre.com/products/bing-maps/"
+  },
+  {
+   "name": "Instagram",
+   "product": "Instagram Maps",
+   "logo": "/logos/trusted/instagram.com.5qnJ8aI2_10YCHk.webp",
+   "href": "https://makewithmaplibre.com/products/instagram-map/"
+  },
+  {
+   "name": "Lyft",
+   "product": "Lyft",
+   "logo": "/logos/trusted/lyft.com.Dzr4On0x_14Otik.webp",
+   "href": "https://makewithmaplibre.com/products/lyft/"
+  },
+  {
+   "name": "FlixBus",
+   "product": "FlixBus",
+   "logo": "/logos/trusted/flixbus.DmpFlxgp_Z6Pf1F.webp",
+   "href": "https://makewithmaplibre.com/products/flixbus/"
+  },
+  {
+   "name": "AccuWeather",
+   "product": "AccuWeather",
+   "logo": "/logos/trusted/accuweather.com.D5jKmKPc_1ob7DN.webp",
+   "href": "https://makewithmaplibre.com/products/accuweather/"
+  },
+  {
+   "name": "DHL",
+   "product": "Parcel Track & Trace",
+   "logo": "/logos/trusted/dhl.com.nFN8_MzT.svg",
+   "href": "https://makewithmaplibre.com/products/dhl/"
+  },
+  {
+   "name": "Felt",
+   "product": "Felt",
+   "logo": "/logos/trusted/felt.com.DklKQXJn_n7uRB.webp",
+   "href": "https://makewithmaplibre.com/products/felt/"
+  },
+  {
+   "name": "MapQuest",
+   "product": "MapQuest",
+   "logo": "/logos/trusted/mapquest.com.Ngmbrwxe.svg",
+   "href": "https://makewithmaplibre.com/products/mapquest/"
+  },
+  {
+   "name": "Gojek",
+   "product": "Gojek",
+   "logo": "/logos/trusted/gojek.com.B0BovTtK_ZtzCws.webp",
+   "href": "https://makewithmaplibre.com/products/gojek/"
+  },
+  {
+   "name": "Grab",
+   "product": "Grab Maps",
+   "logo": "/logos/trusted/grab.com.DHIi-Yy1_6wQc4.webp",
+   "href": "https://makewithmaplibre.com/products/grab-maps/"
+  },
+  {
+   "name": "Meta",
+   "product": "Ray-Ban Smart Glasses",
+   "logo": "/logos/trusted/meta.com.0b4wdBFM_1ndoHD.webp",
+   "href": "https://makewithmaplibre.com/products/meta-ray-ban/"
+  },
+  {
+   "name": "Plotly",
+   "product": "Plotly Studio",
+   "logo": "/logos/trusted/plotly.com.DOk1Dz7b_1oE1eC.webp",
+   "href": "https://makewithmaplibre.com/products/plotly-studio/"
+  },
+  {
+   "name": "Rivian",
+   "product": "Rivian",
+   "logo": "/logos/trusted/rivian.com.CXpksV3o_Z1WH1Uh.webp",
+   "href": "https://makewithmaplibre.com/products/rivian/"
+  },
+  {
+   "name": "SNCF Connect",
+   "product": "SNCF Connect",
+   "logo": "/logos/trusted/sncf-connect.mr3kiDzk_ZreYbJ.webp",
+   "href": "https://makewithmaplibre.com/products/sncf-connect/"
+  },
+  {
+   "name": "Air Canada",
+   "product": "Air Canada Airport Maps",
+   "logo": "/logos/trusted/aircanada.com.CYIlpSiQ_Z1g2Dii.webp",
+   "href": "https://makewithmaplibre.com/products/air-canada/"
+  },
+  {
+   "name": "Microsoft Azure",
+   "product": "Azure Maps",
+   "logo": "/logos/trusted/azure-maps.CxOLng3I.svg",
+   "href": "https://makewithmaplibre.com/products/azure-maps/"
+  },
+  {
+   "name": "CARTO",
+   "product": "CARTO",
+   "logo": "/logos/trusted/carto.dq9RaNP2_1l9s6x.webp",
+   "href": "https://makewithmaplibre.com/products/carto/"
+  },
+  {
+   "name": "WMO",
+   "product": "ClimWeb",
+   "logo": "/logos/trusted/wmo.int.DYbFrK5v_ZtTY9N.webp",
+   "href": "https://makewithmaplibre.com/products/climweb/"
+  },
+  {
+   "name": "Elastic",
+   "product": "Elastic Maps",
+   "logo": "/logos/trusted/elastic.co.CofAjpwI_Z2adNql.webp",
+   "href": "https://makewithmaplibre.com/products/elastic-maps/"
+  },
+  {
+   "name": "Michelin",
+   "product": "BibMaps",
+   "logo": "/logos/trusted/michelin.com.zJ6jnsQd_16cE8e.webp",
+   "href": "https://makewithmaplibre.com/products/michelin-bibmaps/"
+  },
+  {
+   "name": "National Rail",
+   "product": "Rail Map",
+   "logo": "/logos/trusted/nationalrail.co.uk.xtAZnOgN_1iaSkb.webp",
+   "href": "https://makewithmaplibre.com/products/national-rail/"
+  },
+  {
+   "name": "US National Park Service",
+   "product": "NPS Maps",
+   "logo": "/logos/trusted/nps.gov.CSgEHBSZ_Z2om6Ox.webp",
+   "href": "https://makewithmaplibre.com/products/nps/"
+  },
+  {
+   "name": "Windy.com",
+   "product": "Windy.com",
+   "logo": "/logos/trusted/windy.com.DTSTreFU_2hpSf7.webp",
+   "href": "https://makewithmaplibre.com/products/windy/"
+  },
+  {
+   "name": "Yr",
+   "product": "YR.no Weather Maps",
+   "logo": "/logos/trusted/yr.no.fvgsadnl_kzfpx.webp",
+   "href": "https://makewithmaplibre.com/products/yr-no/"
+  },
+  {
+   "name": "Foursquare",
+   "product": "FSQ Spatial Desktop",
+   "logo": "/logos/trusted/foursquare.com.C5_Nrq5I_vR78o.webp",
+   "href": "https://makewithmaplibre.com/products/foursquare/"
+  },
+  {
+   "name": "Ola",
+   "product": "Ola Maps",
+   "logo": "/logos/trusted/ola-maps.Cc32OFwn_1fqxXp.webp",
+   "href": "https://makewithmaplibre.com/products/ola-maps/"
+  },
+  {
+   "name": "Wikipedia",
+   "product": "Wikipedia Mobile",
+   "logo": "/logos/trusted/wikipedia.org.BJRGWsHR_1yswWA.webp",
+   "href": "https://makewithmaplibre.com/products/wikipedia-app/"
+  },
+  {
+   "name": "OpenStreetMap",
+   "product": "OpenStreetMap",
+   "logo": "/logos/trusted/openstreetmap.org.BO8FmGAk_tsXwN.webp",
+   "href": "https://makewithmaplibre.com/products/openstreetmap/"
+  }
+ ]
+}

@@ -1,0 +1,411 @@
+/*
+ * MapLibre map controls in the MapLibre design system: the site's own icons (public/icons/map/,
+ * 24 px grid, 1.75 px stroke) drawn in currentColor, on one of the surfaces. The surface follows the
+ * section's tone; set data-map-surface="default-light | default-dark | glass-light | glass-dark" on any
+ * ancestor of the map to choose one explicitly.
+ */
+/* Surface variables, shared by control groups and the attribution button */
+.maplibregl-ctrl-group {
+  --ctrl-bg: var(--ml-surface-default-light);
+  --ctrl-fg: var(--ml-navy-900);
+  --ctrl-line: var(--ml-hairline-on-light);
+  --ctrl-hover: rgba(17, 23, 37, 0.06);
+  --ctrl-blur: none;
+  --ctrl-edge: inset 0 0 0 0 transparent;
+  background: var(--ctrl-bg) !important;
+  color: var(--ctrl-fg);
+  box-shadow:
+    var(--ml-shadow-2),
+    var(--ctrl-edge),
+    inset 0 0 0 1px var(--ctrl-line) !important;
+  backdrop-filter: var(--ctrl-blur);
+  -webkit-backdrop-filter: var(--ctrl-blur);
+}
+.maplibregl-ctrl-attrib {
+  --ctrl-bg: var(--ml-surface-default-light);
+  --ctrl-fg: var(--ml-navy-900);
+  --ctrl-line: var(--ml-hairline-on-light);
+  --ctrl-hover: rgba(17, 23, 37, 0.06);
+  --ctrl-blur: none;
+  --ctrl-edge: inset 0 0 0 0 transparent;
+}
+:is([data-theme='dark'], [data-map-surface='default-dark']) :is(.maplibregl-ctrl-group, .maplibregl-ctrl-attrib) {
+  --ctrl-bg: var(--ml-surface-default-dark);
+  --ctrl-fg: var(--ml-gray-50);
+  --ctrl-line: var(--ml-hairline-on-dark);
+  --ctrl-hover: rgba(255, 255, 255, 0.08);
+}
+[data-map-surface='default-light'] :is(.maplibregl-ctrl-group, .maplibregl-ctrl-attrib) {
+  --ctrl-bg: var(--ml-surface-default-light);
+  --ctrl-fg: var(--ml-navy-900);
+  --ctrl-line: var(--ml-hairline-on-light);
+  --ctrl-hover: rgba(17, 23, 37, 0.06);
+}
+[data-map-surface='glass-light'] :is(.maplibregl-ctrl-group, .maplibregl-ctrl-attrib) {
+  --ctrl-bg: var(--ml-surface-glass-light);
+  --ctrl-fg: var(--ml-navy-900);
+  --ctrl-line: rgba(255, 255, 255, 0.6);
+  --ctrl-hover: rgba(17, 23, 37, 0.06);
+  --ctrl-blur: var(--ml-glass-blur);
+  --ctrl-edge: var(--ml-glass-edge-light);
+}
+[data-map-surface='glass-dark'] :is(.maplibregl-ctrl-group, .maplibregl-ctrl-attrib) {
+  --ctrl-bg: var(--ml-surface-glass-dark);
+  --ctrl-fg: var(--ml-gray-50);
+  --ctrl-line: rgba(255, 255, 255, 0.14);
+  --ctrl-hover: rgba(255, 255, 255, 0.08);
+  --ctrl-blur: var(--ml-glass-blur);
+  --ctrl-edge: var(--ml-glass-edge-dark);
+}
+/* Overlay glass: the same dark glass on every map style (controls over a map whose style changes) */
+[data-map-surface='glass-overlay'] :is(.maplibregl-ctrl-group, .maplibregl-ctrl-attrib) {
+  --ctrl-bg: var(--ml-surface-glass-overlay);
+  --ctrl-fg: var(--ml-gray-50);
+  --ctrl-line: rgba(255, 255, 255, 0.14);
+  --ctrl-hover: rgba(255, 255, 255, 0.1);
+  --ctrl-blur: var(--ml-glass-blur);
+  --ctrl-edge: var(--ml-glass-edge-dark);
+}
+.maplibregl-ctrl-group {
+  --ctrl-bg: var(--ml-surface-default-light);
+  --ctrl-fg: var(--ml-navy-900);
+  --ctrl-line: var(--ml-hairline-on-light);
+  --ctrl-hover: rgba(17, 23, 37, 0.06);
+}
+/* Attribution: the compact button and its open panel take the same surface */
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background: var(--ctrl-bg) !important;
+  color: var(--ctrl-fg);
+  box-shadow: inset 0 0 0 1px var(--ctrl-line);
+  backdrop-filter: var(--ctrl-blur);
+  -webkit-backdrop-filter: var(--ctrl-blur);
+}
+.maplibregl-ctrl-attrib.maplibregl-compact a {
+  color: inherit;
+}
+.maplibregl-ctrl-attrib-button {
+  background-image: none !important;
+  background-color: currentColor !important;
+  mask: url(/icons/map/ml-attribution.svg) center / 18px no-repeat;
+  -webkit-mask: url(/icons/map/ml-attribution.svg) center / 18px no-repeat;
+}
+.maplibregl-ctrl-group button {
+  width: 32px !important;
+  height: 32px !important;
+  color: inherit;
+}
+/* Touch screens: the 44 px target the guidelines ask for */
+@media (pointer: coarse) {
+  .maplibregl-ctrl-group button {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+    mask-size: 20px;
+    -webkit-mask-size: 20px;
+  }
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--ctrl-line) !important;
+}
+.maplibregl-ctrl-group button:not(:disabled):hover {
+  background-color: var(--ctrl-hover) !important;
+}
+.maplibregl-ctrl-group button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ml-focus) !important;
+}
+/* The icon: a mask filled with the control's text colour, so it follows every surface */
+.maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  background-image: none !important;
+  background-color: currentColor;
+  mask: var(--icon) center / 18px no-repeat;
+  -webkit-mask: var(--icon) center / 18px no-repeat;
+}
+.maplibregl-ctrl-zoom-in {
+  --icon: url(/icons/map/ml-zoom-in.svg);
+}
+.maplibregl-ctrl-zoom-out {
+  --icon: url(/icons/map/ml-zoom-out.svg);
+}
+.maplibregl-ctrl-compass {
+  --icon: url(/icons/map/ml-compass.svg);
+}
+/*
+ * Geolocate: seven states, seven outlines, in the control's text colour only (no fill, no colour).
+ * The ring says whether the map follows you (outline: no; solid: yes); the centre says what is
+ * known (empty: nothing; dot: your position; !: an error). Waiting breaks the ring; unavailable is
+ * slashed.
+ */
+.maplibregl-ctrl-geolocate {
+  --icon: url(/icons/map/ml-geolocate.svg);
+}
+.maplibregl-ctrl-geolocate-waiting {
+  --icon: url(/icons/map/ml-geolocate-waiting.svg);
+}
+.maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon {
+  animation: ctrl-pulse 1.2s var(--ml-ease-in-out) infinite;
+}
+.maplibregl-ctrl-geolocate-active {
+  --icon: url(/icons/map/ml-geolocate-active.svg);
+}
+.maplibregl-ctrl-geolocate-background {
+  --icon: url(/icons/map/ml-geolocate-background.svg);
+}
+.maplibregl-ctrl-geolocate-active-error {
+  --icon: url(/icons/map/ml-geolocate-active-error.svg);
+}
+.maplibregl-ctrl-geolocate-background-error {
+  --icon: url(/icons/map/ml-geolocate-background-error.svg);
+}
+.maplibregl-ctrl-geolocate:disabled {
+  --icon: url(/icons/map/ml-geolocate-off.svg);
+}
+@keyframes ctrl-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maplibregl-ctrl-geolocate-waiting .maplibregl-ctrl-icon {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+.maplibregl-ctrl-fullscreen {
+  --icon: url(/icons/map/ml-fullscreen.svg);
+}
+.maplibregl-ctrl-shrink {
+  --icon: url(/icons/map/ml-shrink.svg);
+}
+/* Projection: like fullscreen, the icon shows what a press does. Terrain shows its state instead:
+   an outline mountain when flat, a filled one when terrain is on (as geolocate fills its dot). */
+.maplibregl-ctrl-globe {
+  --icon: url(/icons/map/ml-globe.svg);
+}
+.maplibregl-ctrl-globe-enabled {
+  --icon: url(/icons/map/ml-mercator.svg);
+}
+.maplibregl-ctrl-terrain {
+  --icon: url(/icons/map/ml-terrain.svg);
+}
+.maplibregl-ctrl-terrain-enabled {
+  --icon: url(/icons/map/ml-terrain-on.svg);
+}
+/*
+ * Greyscale states: every state is told apart by its outline alone, never by colour or a fill, so
+ * it works the same on every surface (globe and Mercator, outline and filled terrain, seven
+ * geolocate outlines). The only fill is the active drawing tool, below.
+ */
+/*
+ * Drawing plugins (@mapbox/mapbox-gl-draw and its MapLibre forks): the same icons and states. Their
+ * buttons carry no .maplibregl-ctrl-icon, so the mask goes on the button's own background layer.
+ */
+.maplibregl-ctrl-group .mapbox-gl-draw_ctrl-draw-btn {
+  background-image: none !important;
+  position: relative;
+}
+.maplibregl-ctrl-group .mapbox-gl-draw_ctrl-draw-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  mask: var(--icon) center / 18px no-repeat;
+  -webkit-mask: var(--icon) center / 18px no-repeat;
+}
+.mapbox-gl-draw_line {
+  --icon: url(/icons/map/ml-draw-line.svg);
+}
+.mapbox-gl-draw_polygon {
+  --icon: url(/icons/map/ml-draw-polygon.svg);
+}
+.mapbox-gl-draw_point {
+  --icon: url(/icons/map/ml-draw-point.svg);
+}
+.mapbox-gl-draw_trash {
+  --icon: url(/icons/map/ml-trash.svg);
+}
+.mapbox-gl-draw_combine {
+  --icon: url(/icons/map/ml-combine.svg);
+}
+.mapbox-gl-draw_uncombine {
+  --icon: url(/icons/map/ml-uncombine.svg);
+}
+.maplibregl-ctrl-group .mapbox-gl-draw_ctrl-draw-btn:disabled::before {
+  opacity: 0.35;
+}
+
+/* Unavailable or at a limit (zoom at max, geolocation not allowed) */
+.maplibregl-ctrl-group button:disabled .maplibregl-ctrl-icon {
+  opacity: 0.35;
+}
+
+/* Popups take the same surfaces (data-popup-surface on an ancestor; default light by default) */
+.ml-lmc__popup .maplibregl-popup-content {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--ml-radius-md);
+  background: var(--ml-surface-default-light);
+  color: var(--ml-navy-900);
+  box-shadow:
+    var(--ml-shadow-2),
+    inset 0 0 0 1px var(--ml-hairline-on-light);
+  font-family: var(--ml-font-text);
+  font-size: var(--ml-text-caption);
+}
+.ml-lmc__popup .maplibregl-popup-content span {
+  color: var(--ml-gray-500);
+  font-size: var(--ml-text-micro);
+}
+.ml-lmc__popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--ml-surface-default-light);
+}
+[data-popup-surface='default-dark'] .ml-lmc__popup .maplibregl-popup-content {
+  background: var(--ml-surface-default-dark);
+  color: var(--ml-gray-50);
+  box-shadow:
+    var(--ml-shadow-2),
+    inset 0 0 0 1px var(--ml-hairline-on-dark);
+}
+[data-popup-surface='glass-light'] .ml-lmc__popup .maplibregl-popup-content {
+  background: var(--ml-surface-glass-light);
+  box-shadow:
+    var(--ml-shadow-2),
+    var(--ml-glass-edge-light),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  backdrop-filter: var(--ml-glass-blur);
+  -webkit-backdrop-filter: var(--ml-glass-blur);
+}
+[data-popup-surface='glass-dark'] .ml-lmc__popup .maplibregl-popup-content {
+  background: var(--ml-surface-glass-dark);
+  color: var(--ml-gray-50);
+  backdrop-filter: var(--ml-glass-blur);
+  -webkit-backdrop-filter: var(--ml-glass-blur);
+  box-shadow:
+    var(--ml-shadow-2),
+    var(--ml-glass-edge-dark),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+[data-popup-surface$='dark'] .ml-lmc__popup .maplibregl-popup-content span {
+  color: var(--ml-gray-300);
+}
+[data-popup-surface='default-dark'] .ml-lmc__popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--ml-surface-default-dark);
+}
+/* Glass popups keep their tip, in the glass colour, so they still point at the marker */
+[data-popup-surface='glass-light'] .ml-lmc__popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--ml-surface-glass-light);
+}
+[data-popup-surface='glass-dark'] .ml-lmc__popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--ml-surface-glass-dark);
+}
+.ml-lmc {
+  display: grid;
+  gap: 12px;
+  max-width: 1100px;
+}
+.ml-lmc .ml-segmented {
+  justify-self: start;
+}
+.ml-lmc__map {
+  height: 380px;
+  border-radius: var(--ml-radius-lg);
+  overflow: hidden;
+}
+.ml-lmc__note {
+  font-size: var(--ml-text-small);
+  color: var(--ml-fg-muted);
+}
+
+/*
+ * Location puck (GeolocateControl's user-location dot): Primary on light maps, Accent on dark ones,
+ * always inside a white ring with a soft shadow so it reads on any map and never looks like a marker.
+ * Stale (the last known position) turns grey and keeps its ring. The accuracy circle is the dot's
+ * colour at 14 % with a 1 px edge. The pulse runs only while tracking, never under reduced motion.
+ */
+.maplibregl-map,
+.ml-dmapicons__puck {
+  --puck: var(--ml-blue-500);
+}
+:is([data-theme='dark'], [data-map-surface$='dark']) :is(.maplibregl-map, .ml-dmapicons__puck) {
+  --puck: var(--ml-blue-300);
+}
+.maplibregl-user-location-dot,
+.maplibregl-user-location-dot::before {
+  width: 16px;
+  height: 16px;
+  background-color: var(--puck);
+}
+.maplibregl-user-location-dot::after {
+  top: -3px;
+  left: -3px;
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--ml-white);
+  box-shadow: 0 1px 4px rgba(10, 14, 23, 0.45);
+}
+.maplibregl-user-location-dot-stale,
+.maplibregl-user-location-dot-stale::before {
+  background-color: var(--ml-gray-400);
+  animation: none;
+}
+.maplibregl-user-location-dot-stale::after {
+  display: block;
+}
+.maplibregl-user-location-accuracy-circle {
+  background-color: color-mix(in srgb, var(--puck) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--puck) 45%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .maplibregl-user-location-dot::before {
+    animation: none;
+  }
+}
+/*
+ * Optional heading (GL JS draws none; for plugins or a custom puck), rotated with --heading
+ * (0deg = north): a beam of light in the puck's colour fading out from the dot, and a small arrow
+ * on the white ring that points the same way, so the direction reads even where the beam is faint.
+ */
+.ml-puck__heading {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  rotate: var(--heading, 0deg);
+}
+.ml-puck__heading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from -32deg, color-mix(in srgb, var(--puck) 70%, transparent) 0deg 64deg, transparent 64deg);
+  -webkit-mask: radial-gradient(closest-side, #000 18%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 18%, transparent 100%);
+}
+.ml-puck__heading::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 22px);
+  translate: -50% 0;
+  border-inline: 6px solid transparent;
+  border-bottom: 8px solid var(--puck);
+  filter: drop-shadow(0 0 1px var(--ml-white)) drop-shadow(0 0 1px var(--ml-white));
+}
+/* The demo puck on the guideline's live map: the real puck classes, centred on the point */
+.ml-ldemo-puck {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  pointer-events: none;
+}
+.ml-ldemo-puck > * {
+  grid-area: 1 / 1;
+}
+.ml-ldemo-puck .maplibregl-user-location-dot {
+  position: relative;
+}
+/* A Layers control (plugins and custom style switchers): the site's icon in a standard button */
+.ml-ctrl-layers {
+  --icon: url(/icons/map/ml-layers.svg);
+}

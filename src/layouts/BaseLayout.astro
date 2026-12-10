@@ -1,0 +1,78 @@
+---
+/**
+ * The document around every page: head tags worked out from the page's metadata the way Next.js
+ * did (src/lib/seo.ts), the fonts, the global CSS in its original order, and the island hydrator.
+ */
+// The order of these stylesheet imports is the cascade order: a later sheet wins over an earlier one
+// at equal specificity, so moving a line restyles the site. Several tests read this file and pin parts
+// of the order, e.g. fonts.css first of the src/styles sheets (tests/regressions.test.ts) and base.css
+// before pages.css (tests/participate-channels.test.ts).
+import 'maplibre-gl/dist/maplibre-gl.css';
+import '@/styles/fonts.css';
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import '@/styles/site.css';
+import '@/styles/home.css';
+import '@/styles/exploded.css';
+import '@/styles/pages.css';
+import '@/styles/content.css';
+import '@/styles/product.css';
+import '@/styles/heroes.css';
+import '@/styles/map-controls.css';
+import '@/styles/motion.css';
+import '@/styles/studio.css';
+import '@/styles/islands.css';
+import { headTags, ROOT_METADATA, type PageMetadata } from '@/lib/seo';
+import { ogVersion } from '@/lib/ogVersion';
+
+// Page shells (src/pages/**/index.astro) keep `<BaseLayout ...><PageRoot ... /></BaseLayout>` on one line,
+// and the home page (src/pages/index.astro) keeps its multi-line form: switching a shell to the other form
+// changes the whitespace Astro writes into that page's HTML (seen in a build diff), so leave them as they are.
+interface Props {
+  metadata: PageMetadata;
+}
+const { metadata } = Astro.props;
+// The route without the base path (PUBLIC_BASE_PATH, empty by default): head URLs are the site's own
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname;
+const route = base && (path === base || path.startsWith(`${base}/`)) ? path.slice(base.length) || '/' : path;
+const tags = headTags(metadata, route, ogVersion);
+/** The three font files next/font preloaded (Inter 400 and 600 and Alata, latin). */
+const PRELOAD_FONTS = ['427e4a37d3642943-s.p.woff2', 'e4af272ccee01ff0-s.p.woff2', 'ed55615f169fe0bb-s.p.woff2'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="alternate" type="application/rss+xml" title="MapLibre News" href="/news/index.xml" />
+    {
+      import.meta.env.DEV && (
+        /* Dev only: React Fast Refresh needs this preamble before any component loads. Astro adds it
+           for its own client:* islands; the islands here are hydrated by src/lib/islands/client.tsx. */
+        <script type="module" is:inline>
+          import RefreshRuntime from '/@react-refresh';
+          RefreshRuntime.injectIntoGlobalHook(window);
+          window.$RefreshReg$ = () => {};
+          window.$RefreshSig$ = () => (type) => type;
+          window.__vite_plugin_react_preamble_installed__ = true;
+        </script>
+      )
+    }
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {PRELOAD_FONTS.map((f) => <link rel="preload" href={`/fonts/${f}`} as="font" crossorigin="" type="font/woff2" />)}
+    <link rel="preload" as="image" href="/brand/maplibre-logo-for-light-bg.svg" />
+    <link rel="preload" as="image" href="/brand/maplibre-logo-for-dark-bg.svg" />
+    <meta name="theme-color" content={ROOT_METADATA.themeColor} />
+    <title>{tags.title}</title>
+    {tags.metas.map((m) => (m.property ? <meta property={m.property} content={m.content} /> : <meta name={m.name} content={m.content} />))}
+    {tags.links.map((l) => <link rel={l.rel} href={l.href} type={l.type} sizes={l.sizes} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '@/lib/islands/client.tsx';
+    </script>
+  </body>
+</html>

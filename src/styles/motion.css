@@ -1,0 +1,241 @@
+/*
+ * Homepage motion system — pure CSS scroll-driven animations (no JS touches the DOM, so SSR and
+ * client markup always match). Everything lives inside the no-preference + @supports guards, so
+ * reduced-motion users and browsers without animation-timeline see the static layout.
+ *
+ * Individual transform properties (translate / scale / rotate) are used where an element already
+ * has a transform animation (e.g. the logo marquee), so the two compose instead of overriding.
+ *
+ *   Zoom parallax         hero map zooms as it leaves; final globe settles from 125%
+ *   Horizontal parallax   trusted-by rows slide in opposite directions; ecosystem chips
+ *   Reveal / mask         gallery stage and final title unmask with clip-path
+ *   Transform             platform info swings in; get-started steps tilt up
+ */
+
+/* ---------- Scroll cue (ui/ScrollCue): a drawn mouse with a rolling wheel + a label ---------- */
+
+.ml-scrollcue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  font-size: var(--ml-text-label);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: color var(--ml-duration-fast);
+  animation: cue-bob 3.2s var(--ml-ease-in-out) infinite;
+}
+.ml-scrollcue:hover,
+.ml-scrollcue:focus-visible {
+  color: var(--ml-white);
+}
+.ml-scrollcue__mouse {
+  display: block;
+  width: 24px;
+  height: 38px;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.ml-scrollcue__mouse > span {
+  display: block;
+  width: 4px;
+  height: 8px;
+  margin: 7px auto 0;
+  border-radius: 2px;
+  background: currentColor;
+  animation: cue-wheel 1.8s var(--ml-ease-in-out) infinite;
+}
+@keyframes cue-wheel {
+  0% {
+    opacity: 0;
+    translate: 0 -2px;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 13px;
+  }
+}
+@keyframes cue-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 5px;
+  }
+}
+@media (max-width: 760px) {
+  .ml-scrollcue {
+    display: none;
+  }
+}
+/* Fades away once the scene has started; never blocks the content under it */
+.ml-scrollcue {
+  transition:
+    opacity 400ms var(--ml-ease-out),
+    color var(--ml-duration-fast);
+}
+.ml-scrollcue[data-hidden] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-scrollcue,
+  .ml-scrollcue__mouse > span {
+    animation: none;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes m-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes m-fade-rise {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes m-word {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes m-grid {
+  from {
+    scale: 1.25;
+    rotate: -4deg;
+  }
+  to {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes m-mask {
+  from {
+    clip-path: inset(14% 10% 14% 10% round 48px);
+    scale: 0.9;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 28px);
+    scale: 1;
+  }
+}
+@keyframes m-zoom-out {
+  from {
+    scale: 1.25;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes m-text-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.35em;
+  }
+  to {
+    clip-path: inset(0 0 -0.2em 0);
+    translate: 0 0;
+  }
+}
+
+/* ---------- Hero scroll (JS sets --hp 0→1 on .hero; works in every browser) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ml-hero {
+    --hp: 0;
+  }
+  .ml-hero__map {
+    translate: 0 calc(var(--hp) * 30vh);
+    scale: calc(1 + var(--hp) * 0.14);
+    clip-path: inset(0 calc(var(--hp) * 4%) calc(var(--hp) * 8%) calc(var(--hp) * 4%) round calc(var(--hp) * 40px));
+    filter: brightness(calc(1 - var(--hp) * 0.5));
+    will-change: translate, scale;
+  }
+  /* The copy (.ml-hero__layer) and the tour dock stay fully visible and scroll with the page:
+     only the map moves back as the hero leaves */
+}
+
+/* ---------- Scroll-driven ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Proof figures fade up one after another, all fully in by the time the strip is on screen
+       (a snapped section can stop with the strip just inside the window) */
+    .ml-proof .ml-stat-strip > li {
+      animation: m-fade-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .ml-proof .ml-stat-strip > li:nth-child(2) {
+      animation-range: entry 10% entry 70%;
+    }
+    .ml-proof .ml-stat-strip > li:nth-child(3) {
+      animation-range: entry 20% entry 80%;
+    }
+    .ml-proof .ml-stat-strip > li:nth-child(4) {
+      animation-range: entry 30% entry 90%;
+    }
+    .ml-proof .ml-stat-strip > li:nth-child(5) {
+      animation-range: entry 40% entry 100%;
+    }
+
+    /* Gallery — the live map unmasks and zooms into place */
+    .ml-gallery__stage.ml-fx-scale-in {
+      animation: m-mask linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    /* Community — news cards fade in with a parallax rise */
+    .ml-news-strip > li {
+      animation: m-fade-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .ml-news-strip > li:nth-child(2) {
+      animation-range: entry 8% cover 40%;
+    }
+    .ml-news-strip > li:nth-child(3) {
+      animation-range: entry 16% cover 45%;
+    }
+    .ml-news-strip > li:nth-child(4) {
+      animation-range: entry 24% cover 50%;
+    }
+
+    /* Final — the globe settles from a zoom while the title unmasks line by line */
+    .ml-final__map {
+      animation: m-zoom-out linear both;
+      animation-timeline: view();
+      animation-range: entry 0% contain 0%;
+    }
+    .ml-final__title {
+      animation: m-text-mask linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 50%;
+    }
+  }
+}

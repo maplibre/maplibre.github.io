@@ -1,0 +1,1025 @@
+/*
+ * The site frame, on every page. Sections:
+ *   Navigation    the top menu, mega panels and burger menu (components/site/Nav)
+ *   Footer        components/site/Footer and its tone (components/site/FooterTheme)
+ *   Page hero     the inner-page hero (components/site/PageHero)
+ *   Generic content lists  list rows (components/ui/LinkRows), menus kept neutral
+ *   Menus         sizes, narrow screens, the burger panel and the section bar (components/site/SectionNav)
+ */
+/* ================= Navigation ================= */
+
+.ml-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  color: var(--ml-fg);
+  transition:
+    background-color 240ms var(--ml-ease-out),
+    color 240ms,
+    box-shadow 240ms;
+}
+/* Before the page content under the bar has streamed in, the menu waits unseen (see app/layout) */
+.ml-nav[data-pending] .ml-nav__bar {
+  opacity: 0;
+}
+/* Until the menu has checked the section under it, colours snap instead of fading (no grey flash on load) */
+.ml-nav:not([data-booted]),
+.ml-nav:not([data-booted]) * {
+  transition: none !important;
+}
+html:has(main > .ml-hero) .ml-nav:not([data-scrolled='true']):not([data-open='true']):not([data-mobile-open]) {
+  background: linear-gradient(180deg, rgba(5, 8, 14, 0.5) 0%, rgba(5, 8, 14, 0.22) 60%, rgba(5, 8, 14, 0) 100%);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+/* Over the home hero's live map, before scrolling: white menu text on a soft dark gradient that
+   fades out downwards, so it reads over any map frame without a hard bar */
+.ml-nav[data-scrolled='true'] {
+  background: color-mix(in srgb, var(--ml-bg) 74%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 var(--ml-border);
+}
+.ml-nav[data-open='true'] {
+  background: color-mix(in srgb, var(--ml-bg) 94%, transparent);
+  box-shadow: none;
+}
+.ml-nav__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--ml-nav-height);
+}
+.ml-nav__logo {
+  display: flex;
+  align-items: center;
+  flex: none;
+  transition: opacity var(--ml-duration-fast);
+}
+.ml-nav__logo:hover {
+  opacity: 0.8;
+}
+.ml-nav__primary {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.ml-nav__primary > ul {
+  display: flex;
+  gap: 2px;
+}
+.ml-nav__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-caption);
+  font-weight: var(--ml-weight-medium);
+  letter-spacing: var(--ml-tracking-snug);
+  /* Items are secondary text; the area you are in is full-strength and Semibold (Navigation rule) */
+  color: var(--ml-fg-secondary);
+  transition:
+    color var(--ml-duration-fast),
+    background-color var(--ml-duration-fast);
+}
+.ml-nav__trigger:hover,
+.ml-nav__trigger[aria-expanded='true'] {
+  color: var(--ml-fg);
+  background: var(--ml-tint);
+}
+.ml-nav__trigger[data-active='true'] {
+  color: var(--ml-fg);
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.ml-nav__sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  margin-left: 6px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-caption);
+  font-weight: var(--ml-weight-semibold);
+  /* Outline only: the bar behind it (and its gradient over the hero) carries the contrast */
+  color: var(--ml-fg);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ml-sponsor) 70%, transparent);
+  transition:
+    background-color var(--ml-duration-fast),
+    box-shadow var(--ml-duration-fast);
+}
+.ml-nav__sponsor svg {
+  color: var(--ml-sponsor);
+}
+.ml-nav__sponsor:hover {
+  background: color-mix(in srgb, var(--ml-sponsor) 14%, transparent);
+  box-shadow: inset 0 0 0 1px var(--ml-sponsor);
+}
+.ml-nav__burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: var(--ml-radius-pill);
+}
+.ml-nav__burger-lines {
+  position: relative;
+  width: 18px;
+  height: 10px;
+}
+.ml-nav__burger-lines span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 320ms var(--ml-ease-out),
+    top 320ms var(--ml-ease-out);
+}
+.ml-nav__burger-lines span:first-child {
+  top: 0;
+}
+.ml-nav__burger-lines span:last-child {
+  top: 8.5px;
+}
+.ml-nav__burger-lines[data-open='true'] span:first-child {
+  top: 4.25px;
+  transform: rotate(45deg);
+}
+.ml-nav__burger-lines[data-open='true'] span:last-child {
+  top: 4.25px;
+  transform: rotate(-45deg);
+}
+
+/* Mega panel */
+.ml-mpanel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--ml-nav-height);
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  background: color-mix(in srgb, var(--ml-bg) 94%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  transition: grid-template-rows 360ms var(--ml-ease-out);
+  overflow: hidden;
+}
+.ml-mpanel[data-open='true'] {
+  grid-template-rows: 1fr;
+  box-shadow: 0 1px 0 var(--ml-border);
+}
+.ml-mpanel > * {
+  min-height: 0;
+}
+.ml-mpanel__inner {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.3fr) minmax(180px, 0.9fr) minmax(260px, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding-top: 36px;
+  padding-bottom: 48px;
+}
+.ml-mpanel__col {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.ml-mpanel__overview {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg-muted);
+  transition: color var(--ml-duration-fast);
+}
+.ml-mpanel__overview:hover {
+  color: var(--ml-fg);
+}
+.ml-mpanel__heading {
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg-muted);
+}
+.ml-mpanel__primary,
+.ml-mpanel__secondary {
+  display: grid;
+  gap: 2px;
+}
+/* No per-item fade inside the panel: Chrome does not paint opacity-animated children of a
+   backdrop-filter surface, which left the menu's links and feature card invisible. The panel's own
+   slide-down carries the motion. */
+@keyframes mitem-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  /* An explicit end state: elements that start hidden (opacity: 0) must end visible */
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ml-mpanel__big {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 5px 0;
+}
+.ml-mpanel__big-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ml-text-h3);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+  line-height: 1.2;
+  transition: color var(--ml-duration-fast);
+}
+.ml-mpanel__big-desc {
+  font-size: var(--ml-text-micro);
+  color: var(--ml-fg-muted);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--ml-duration-fast),
+    transform var(--ml-duration-fast);
+}
+.ml-mpanel__big:hover .ml-mpanel__big-label {
+  color: var(--ml-accent);
+}
+.ml-mpanel__big:focus-visible .ml-mpanel__big-label {
+  color: var(--ml-fg);
+}
+.ml-mpanel__big:hover .ml-mpanel__big-desc,
+.ml-mpanel__big:focus-visible .ml-mpanel__big-desc {
+  opacity: 1;
+  transform: none;
+}
+.ml-mpanel__small {
+  display: block;
+  padding: 5px 0;
+}
+.ml-mpanel__small-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-medium);
+  color: var(--ml-fg-secondary);
+  transition: color var(--ml-duration-fast);
+}
+.ml-mpanel__small:hover .ml-mpanel__small-label {
+  color: var(--ml-fg);
+}
+
+/*
+ * Feature cards in the mega menus — one component, four arts.
+ * Theme-aware through variables (follows the nav's data-theme); every art has the same two states:
+ * an idle micro-animation, and an "active" state on hover/focus (lift, scale, brighter accent).
+ */
+.ml-mfeat {
+  --mf-fg: var(--ml-gray-50);
+  --mf-muted: var(--ml-gray-400);
+  --mf-accent: var(--ml-fg-muted);
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  min-height: 220px;
+  padding: 22px;
+  border-radius: var(--ml-radius-lg);
+  overflow: hidden;
+  color: var(--mf-fg);
+  /* Minimal: no fill, border, glow or shadow — the animated art carries the card */
+  background: none;
+}
+.ml-mfeat--developers {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-mfeat--community {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-mfeat--about {
+  --mf-accent: var(--ml-pink-500);
+  --mf-accent: var(--ml-fg-muted);
+}
+/* Light menus: deeper accents for contrast */
+.ml-nav[data-theme='light'] .ml-mfeat {
+  --mf-fg: var(--ml-navy-900);
+  --mf-muted: var(--ml-gray-500);
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-nav[data-theme='light'] .ml-mfeat--explore {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-nav[data-theme='light'] .ml-mfeat--developers {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-nav[data-theme='light'] .ml-mfeat--community {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-nav[data-theme='light'] .ml-mfeat--about {
+  --mf-accent: var(--ml-pink-500);
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-mfeat__k {
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--mf-accent);
+}
+.ml-mfeat__t {
+  font-size: var(--ml-text-ui);
+  font-weight: var(--ml-weight-semibold);
+  line-height: 1.35;
+  letter-spacing: var(--ml-tracking-snug);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ml-mfeat__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--mf-muted);
+  transition: color var(--ml-duration-fast);
+}
+.ml-mfeat__cta svg {
+  transition: transform var(--ml-duration-fast) var(--ml-ease-out);
+}
+.ml-mfeat:hover .ml-mfeat__cta,
+.ml-mfeat:focus-visible .ml-mfeat__cta {
+  color: var(--mf-fg);
+}
+.ml-mfeat:hover .ml-mfeat__cta svg {
+  transform: translateX(3px);
+}
+
+/* Shared art frame: idle → active */
+.ml-mfeat__art {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 120px;
+  height: 100px;
+  color: var(--mf-accent);
+  opacity: 0.85;
+  transform-origin: 70% 30%;
+  transition:
+    transform 500ms var(--ml-ease-out),
+    opacity 300ms;
+}
+.ml-mfeat:hover .ml-mfeat__art,
+.ml-mfeat:focus-visible .ml-mfeat__art {
+  opacity: 1;
+  transform: translateY(-4px) scale(1.08);
+}
+
+/* Explore — floating map layers; active: layers separate */
+.ml-mfeat__art--layers span {
+  position: absolute;
+  left: 0;
+  width: 120px;
+  height: 60px;
+  border-radius: var(--ml-radius-sm);
+  border: 1px solid currentColor;
+  background: none;
+  transform: rotateX(60deg) rotateZ(-45deg);
+  top: calc(var(--i) * 13px);
+  transition: top 500ms var(--ml-ease-out);
+  animation: art-breathe 4s var(--ml-ease-in-out) infinite;
+  animation-delay: calc(var(--i) * -0.5s);
+}
+.ml-mfeat:hover .ml-mfeat__art--layers span,
+.ml-mfeat:focus-visible .ml-mfeat__art--layers span {
+  top: calc(var(--i) * 20px - 8px);
+}
+
+/* Developers — code lines typing; active: lines extend */
+.ml-mfeat__art--code {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  padding-top: 6px;
+}
+.ml-mfeat__art--code span {
+  display: block;
+  height: 7px;
+  width: var(--w);
+  border-radius: var(--ml-radius-xs);
+  background: currentColor;
+  transform-origin: left;
+  animation: art-type 3.2s var(--ml-ease-out) infinite;
+  animation-delay: calc(var(--i) * 0.25s);
+  transition: width 500ms var(--ml-ease-out);
+}
+.ml-mfeat:hover .ml-mfeat__art--code span,
+.ml-mfeat:focus-visible .ml-mfeat__art--code span {
+  width: calc(var(--w) + 12%);
+}
+.ml-mfeat__art--code i {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: art-blink 1s steps(1) infinite;
+}
+
+/* Community — a network of people; active: dashed links join up, nodes grow */
+.ml-mfeat__art--network line {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+  animation: art-flow 2.4s linear infinite;
+  animation-delay: calc(var(--i) * -0.3s);
+  transition:
+    stroke-dasharray 400ms,
+    stroke 300ms;
+}
+.ml-mfeat__art--network circle {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-pulse 2.8s var(--ml-ease-in-out) infinite;
+  animation-delay: calc(var(--i) * -0.45s);
+  transition: r 400ms var(--ml-ease-out);
+}
+.ml-mfeat:hover .ml-mfeat__art--network line,
+.ml-mfeat:focus-visible .ml-mfeat__art--network line {
+  stroke: currentColor;
+  stroke-dasharray: 6 0;
+}
+.ml-mfeat:hover .ml-mfeat__art--network circle,
+.ml-mfeat:focus-visible .ml-mfeat__art--network circle {
+  r: 6.5;
+}
+
+/* About — beating heart with sustainability rings; active: heart grows */
+.ml-mfeat__art--rings {
+  display: grid;
+  place-items: center;
+}
+.ml-mfeat__art--rings span {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: art-ring 3s var(--ml-ease-out) infinite;
+  animation-delay: calc(var(--i) * 1s);
+}
+.ml-mfeat__art--rings svg {
+  position: relative;
+  color: currentColor;
+  animation: heart-beat 1.8s var(--ml-ease-in-out) infinite;
+  transition: scale 400ms var(--ml-ease-out);
+}
+.ml-mfeat:hover .ml-mfeat__art--rings svg,
+.ml-mfeat:focus-visible .ml-mfeat__art--rings svg {
+  scale: 1.35;
+}
+.ml-mfeat:hover .ml-mfeat__art--rings span,
+.ml-mfeat:focus-visible .ml-mfeat__art--rings span {
+  border-color: currentColor;
+}
+
+/* Compact (mobile sheet / tablet banner): art on the right, copy on the left */
+.ml-mfeat--compact {
+  min-height: 132px;
+  padding: 18px 150px 18px 18px;
+  margin-top: 12px;
+  animation: none;
+  opacity: 1;
+}
+.ml-mfeat--compact .ml-mfeat__art {
+  top: 50%;
+  right: 18px;
+  translate: 0 -50%;
+  transform-origin: center;
+}
+
+@keyframes art-breathe {
+  50% {
+    translate: 0 -4px;
+  }
+}
+@keyframes art-type {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  40%,
+  85% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.3;
+  }
+}
+@keyframes art-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes art-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+@keyframes art-pulse {
+  50% {
+    transform: scale(1.35);
+    opacity: 0.7;
+  }
+}
+@keyframes art-ring {
+  from {
+    width: 30px;
+    height: 30px;
+    opacity: 1;
+  }
+  to {
+    width: 110px;
+    height: 110px;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-mfeat__art *,
+  .ml-mfeat__art--network line,
+  .ml-mfeat__art--network circle {
+    animation: none !important;
+  }
+}
+
+/* Page dimming behind an open panel */
+.ml-nav__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms var(--ml-ease-out),
+    visibility 0s linear 300ms;
+}
+.ml-nav__scrim[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 300ms var(--ml-ease-out),
+    visibility 0s;
+}
+
+/* Mobile sheet */
+.ml-mnav {
+  position: fixed;
+  inset: var(--ml-nav-height) 0 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A solid dark sheet on every page, so the menu reads the same wherever it opens */
+  background: var(--ml-dark);
+  color: var(--ml-gray-50);
+  padding: 8px 0 48px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition:
+    opacity 280ms var(--ml-ease-out),
+    transform 280ms var(--ml-ease-out),
+    visibility 0s linear 280ms;
+}
+.ml-mnav[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 280ms var(--ml-ease-out),
+    transform 280ms var(--ml-ease-out),
+    visibility 0s;
+}
+.ml-mnav__groups > li {
+  border-bottom: 1px solid var(--ml-hairline-on-dark);
+}
+.ml-mnav[data-open='true'] .ml-mnav__groups > li {
+  animation: mitem-in 420ms var(--ml-ease-out) both;
+  animation-delay: calc(var(--i) * 45ms + 60ms);
+}
+.ml-mnav__group summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  font-size: var(--ml-text-h4);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+  cursor: pointer;
+  list-style: none;
+}
+.ml-mnav__group summary::-webkit-details-marker {
+  display: none;
+}
+.ml-mnav__group summary svg {
+  opacity: 0.6;
+  transition: transform 240ms var(--ml-ease-out);
+}
+.ml-mnav__group[open] summary svg {
+  transform: rotate(180deg);
+}
+.ml-mnav__body {
+  display: grid;
+  padding: 0 0 20px;
+}
+.ml-mnav__overview {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0 10px;
+  color: var(--ml-fg);
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-small);
+}
+.ml-mnav__link {
+  display: grid;
+  gap: 2px;
+  padding: 8px 0;
+}
+.ml-mnav__link-label {
+  font-size: 1rem;
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-mnav__link-desc {
+  font-size: var(--ml-text-caption);
+  color: var(--ml-gray-400);
+}
+.ml-mnav__section {
+  display: grid;
+  margin-top: 14px;
+}
+/* Same style as the desktop panel's column heading: a small muted label */
+.ml-mnav__heading {
+  margin: 0 0 4px;
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-fg-muted);
+}
+.ml-mnav__sublink {
+  display: block;
+  padding: 7px 0;
+  color: var(--ml-gray-300);
+  font-size: var(--ml-text-ui);
+}
+.ml-mnav__sublink-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 1100px) {
+  .ml-mpanel__inner {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .ml-mpanel__col--feature {
+    grid-column: 1 / -1;
+  }
+  .ml-mpanel__col--feature .ml-mfeat {
+    min-height: 132px;
+    padding-right: 170px;
+  }
+  .ml-mpanel__col--feature .ml-mfeat__art {
+    top: 50%;
+    right: 28px;
+    translate: 0 -50%;
+  }
+}
+@media (max-width: 960px) {
+  .ml-nav__primary,
+  .ml-mpanel,
+  .ml-nav__scrim {
+    display: none;
+  }
+  .ml-nav__bar {
+    justify-content: space-between;
+  }
+  .ml-nav__burger {
+    display: grid;
+  }
+}
+@media (min-width: 961px) {
+  .ml-mnav {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-mpanel,
+  .ml-mpanel__primary li,
+  .ml-mpanel__secondary li,
+  .ml-mfeat,
+  .ml-mnav,
+  .ml-mnav__groups > li {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ================= Footer ================= */
+
+.ml-footer {
+  background: var(--ml-bg);
+  color: var(--ml-fg);
+  padding: 0 0 40px;
+  font-size: var(--ml-text-small);
+}
+.ml-footer__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+.ml-footer__row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px;
+  padding: 8px 0 40px;
+}
+.ml-footer__divider {
+  margin-bottom: 40px;
+}
+.ml-footer__col {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+/* compact, like apple.com: a small semibold group title and tight lists of small links */
+.ml-footer__title {
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+  margin-bottom: 8px;
+}
+.ml-footer__row ul {
+  display: grid;
+  gap: 2px;
+}
+.ml-footer__row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: var(--ml-text-small);
+  color: var(--ml-fg-secondary);
+  transition: color var(--ml-duration-fast);
+}
+.ml-footer__row a:hover {
+  color: var(--ml-fg);
+}
+.ml-footer__bottom {
+  /* The logo and tagline */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-top: 28px;
+}
+.ml-footer__bottom .ml-footer__brand {
+  margin-bottom: 0;
+}
+@media (max-width: 960px) {
+  .ml-footer__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+}
+@media (max-width: 560px) {
+  .ml-footer__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* ================= Page hero (inner pages) ================= */
+
+.ml-page-hero {
+  position: relative;
+  padding: calc(var(--ml-nav-height) + clamp(4rem, 10vw, 8rem)) 0 clamp(3rem, 8vw, 6rem);
+  background: var(--ml-bg);
+  color: var(--ml-fg);
+  overflow: hidden;
+}
+.ml-page-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 20px;
+  max-width: 920px;
+}
+.ml-page-hero__title {
+  font-family: var(--ml-font-display);
+  font-size: var(--ml-text-title);
+  line-height: var(--ml-leading-title);
+  letter-spacing: var(--ml-tracking-display);
+  font-weight: var(--ml-weight-regular);
+  text-wrap: balance;
+}
+
+/* ================= Generic content lists ================= */
+
+.ml-list-rows {
+  display: grid;
+  border-top: 1px solid var(--ml-border);
+}
+.ml-list-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) 1fr auto;
+  align-items: baseline;
+  gap: 24px;
+  padding: clamp(12px, 2.4svh, 22px) 0;
+  border-bottom: 1px solid var(--ml-border);
+  transition: background-color var(--ml-duration-fast);
+}
+a.ml-list-row:hover .ml-list-row__title {
+  color: var(--ml-accent);
+}
+.ml-list-row__title {
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-body);
+  letter-spacing: var(--ml-tracking-snug);
+  transition: color var(--ml-duration-fast);
+}
+.ml-list-row__meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .ml-list-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .ml-list-row__meta {
+    justify-content: flex-start;
+  }
+}
+
+/* Small spacing helpers used with the ui primitives */
+.ml-block-after {
+  margin-top: 20px;
+}
+.ml-section-head .ml-section-head {
+  margin-bottom: 0;
+}
+.ml-nav__sponsor[aria-current='page'] {
+  background: color-mix(in srgb, var(--ml-sponsor) 16%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--ml-sponsor);
+}
+
+/* Menus stay neutral: no accent colour and no underlines in the top menu, its panels or the mobile
+   menu. Hover and the current item are shown by text colour and weight alone. */
+.ml-mpanel__overview:hover,
+.ml-mpanel__big:focus-visible .ml-mpanel__big-label,
+.ml-mnav__overview {
+  color: var(--ml-fg);
+}
+.ml-mfeat {
+  --mf-accent: var(--ml-fg-muted);
+  --mf-fg: var(--ml-gray-50);
+  --mf-muted: var(--ml-gray-400);
+}
+.ml-nav[data-theme='light'] .ml-mfeat {
+  --mf-accent: var(--ml-fg-muted);
+  --mf-fg: var(--ml-navy-900);
+  --mf-muted: var(--ml-gray-500);
+}
+.ml-nav[data-theme='light'] .ml-mfeat--explore {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-nav[data-theme='light'] .ml-mfeat--developers {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-nav[data-theme='light'] .ml-mfeat--community {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-nav[data-theme='light'] .ml-mfeat--about {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-mfeat--developers {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-mfeat--community {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-mfeat--about {
+  --mf-accent: var(--ml-fg-muted);
+}
+.ml-nav a,
+.ml-nav a:hover {
+  text-decoration-line: none;
+}
+
+/* The footer's logo follows its tone (FooterTheme sets data-theme from the section above it) */
+.ml-footer[data-theme='dark'] .ml-footer__logo--light,
+.ml-footer:not([data-theme='dark']) .ml-footer__logo--dark {
+  display: none;
+}
+.ml-footer__logo {
+  display: inline-flex;
+}
+
+/* Compact heroes on content pages sit close to the content they introduce */
+.ml-page-hero[data-compact] {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* ================= Menus: sizes, narrow screens, the burger panel =================
+   The three menus (top menu, its panels, the section bar) keep their look; these rules make every
+   control at least 32 px tall (WCAG 2.5.8 asks 24 px), keep the bar readable while the burger
+   panel is open, show where the section bar scrolls, and keep the page from showing through the
+   panels. Checked at 320–1920 px by scripts/check-menus.mjs. */
+/* Text links only: the panels' feature cards (.ml-mfeat) are links too, laid out as blocks */
+.ml-nav__logo {
+  min-height: 32px;
+}
+.ml-devnav .ml-pbar__name {
+  min-height: 32px;
+}
+.ml-devnav .ml-pbar__links a {
+  min-height: 32px;
+}
+.ml-mnav a:not([class*='mfeat']) {
+  min-height: 32px;
+}
+.ml-mpanel a:not([class*='mfeat']) {
+  min-height: 32px;
+}
+/* Only one-line links become flex rows; menu links with a description under the label keep their
+   own stacked layout (and get their height from min-height above) */
+.ml-devnav .ml-pbar__name,
+.ml-devnav .ml-pbar__links a {
+  display: inline-flex;
+  align-items: center;
+}
+.ml-devnav .ml-pbar__links a {
+  white-space: nowrap;
+}
+/* While the burger menu is open the bar is the same frosted sheet as the menu under it, in the
+   section's theme, so the logo, Sponsor and ✕ read the same as the links. The frost is drawn by a
+   pseudo-element: a backdrop-filter on .ml-nav itself would make it the containing block of the
+   fixed menu inside it and squash the menu to the bar's height. */
+.ml-nav[data-mobile-open]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+/* The mega panels are opaque: the page under them never shows through the text */
+/* While a panel is open the bar is the same solid colour as the panel under it (in every theme),
+   so the two read as one sheet and nothing behind the bar tints it */
+/* The section bar on narrow screens scrolls; a fade marks each edge that has more links past it */
+@media (max-width: 760px) {
+  .ml-devnav .ml-pbar__links[data-more~='end'] {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+  }
+  .ml-devnav .ml-pbar__links[data-more~='start'] {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px);
+    mask-image: linear-gradient(90deg, transparent, #000 32px);
+  }
+  .ml-devnav .ml-pbar__links[data-more~='start'][data-more~='end'] {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  }
+}
+/* Behind the top menu and the section bar, above the first section, there is only the page body
+   (the sticky bar's own place in the flow). Under a dark bar it is black, so the frosted bars never
+   show white through them as a grey band. */

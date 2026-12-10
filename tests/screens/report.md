@@ -1,0 +1,125 @@
+# Screen test report
+
+Widths: 1440 px. Screens: 1. Failing: 1. Third-party network errors seen: 0.
+
+## Templates: 1 of 39 screened (2.6 %)
+
+- [ ] src/views/Page.tsx → /
+- [x] src/views/about/Page.tsx → /about/
+- [ ] src/views/about/[person]/Page.tsx → /about/bart-louwers/
+- [ ] src/views/about/governance/Page.tsx → /about/governance/
+- [ ] src/views/about/jobs/Page.tsx → /about/jobs/
+- [ ] src/views/about/leadership/Page.tsx → /about/leadership/
+- [ ] src/views/about/mission/Page.tsx → /about/mission/
+- [ ] src/views/about/news/Page.tsx → /about/news/
+- [ ] src/views/about/news/[slug]/Page.tsx → /about/news/2021-10-13-steering-committee-notes/
+- [ ] src/views/about/news/categories/[slug]/Page.tsx → /about/news/categories/announcements/
+- [ ] src/views/about/reports/Page.tsx → /about/reports/
+- [ ] src/views/about/roadmap/Page.tsx → /about/roadmap/
+- [ ] src/views/about/roadmap/[project]/Page.tsx → /about/roadmap/general/
+- [ ] src/views/about/roadmap/[project]/[item]/Page.tsx → /about/roadmap/general/community-governance/
+- [ ] src/views/brand-assets/Page.tsx → /brand-assets/
+- [ ] src/views/categories/[slug]/Page.tsx → /categories/announcements/
+- [ ] src/views/community/Page.tsx → /community/
+- [ ] src/views/community/contribute/Page.tsx → /community/contribute/
+- [ ] src/views/community/participate/Page.tsx → /community/participate/
+- [ ] src/views/design-guidelines/Page.tsx → /design-guidelines/
+- [ ] src/views/design-guidelines/[part]/Page.tsx → /design-guidelines/components/
+- [ ] src/views/developers/Page.tsx → /developers/
+- [ ] src/views/developers/documentation/Page.tsx → /developers/documentation/
+- [ ] src/views/developers/plugins-and-tools/Page.tsx → /developers/plugins-and-tools/
+- [ ] src/views/developers/quickstart/Page.tsx → /developers/quickstart/
+- [ ] src/views/explore/Page.tsx → /explore/
+- [ ] src/views/jobs/Page.tsx → /jobs/
+- [ ] src/views/news/Page.tsx → /news/
+- [ ] src/views/news/[slug]/Page.tsx → /news/2021-10-13-steering-committee-notes/
+- [ ] src/views/not-found/Page.tsx → /404.html
+- [ ] src/views/privacy-policy-ios-testapp/Page.tsx → /privacy-policy-ios-testapp/
+- [ ] src/views/products/Page.tsx → /products/
+- [ ] src/views/products/[slug]/Page.tsx → /products/gl-js/
+- [ ] src/views/projects/[slug]/Page.tsx → /projects/gl-js/
+- [ ] src/views/roadmap/Page.tsx → /roadmap/
+- [ ] src/views/roadmap/[project]/Page.tsx → /roadmap/general/
+- [ ] src/views/roadmap/[project]/[item]/Page.tsx → /roadmap/general/community-governance/
+- [ ] src/views/sponsor/Page.tsx → /sponsor/
+- [ ] src/views/sponsors/Page.tsx → /sponsors/
+
+## Islands (client modules): 12 of 75 on a screened page (16.0 %)
+
+A module counts when it hydrates as an island on a screened page, or is rendered by one that does.
+
+- [ ] src/components/about/ReportsByYear.tsx
+- [ ] src/components/brand/CopyMarkdown.tsx
+- [ ] src/components/brand/GuideNav.tsx
+- [ ] src/components/brand/LiveAccordion.tsx
+- [ ] src/components/brand/LiveDataMap.tsx
+- [ ] src/components/brand/LiveMapControls.tsx
+- [ ] src/components/brand/LiveMenu.tsx
+- [ ] src/components/brand/LiveMenuMap.tsx
+- [ ] src/components/brand/LiveSwitch.tsx
+- [ ] src/components/brand/LiveTabs.tsx
+- [ ] src/components/brand/NavPanelSpecimen.tsx
+- [ ] src/components/community/CommunityCalendar.tsx
+- [ ] src/components/community/FaceMosaic.tsx
+- [ ] src/components/community/NextMeeting.tsx
+- [ ] src/components/content/CommunityMap.tsx
+- [ ] src/components/content/PeopleGrid.tsx
+- [ ] src/components/content/PostBrowser.tsx
+- [ ] src/components/content/SponsorWall.tsx
+- [ ] src/components/demos/MartinDemo.tsx
+- [ ] src/components/demos/ProjectDemo.tsx
+- [ ] src/components/demos/StyleEditor.tsx
+- [ ] src/components/demos/gallery/Gallery.tsx
+- [ ] src/components/developers/DocFinder.tsx
+- [ ] src/components/exploded/ExplodedScene.tsx
+- [ ] src/components/exploded/ExplodedSection.tsx
+- [ ] src/components/exploded/LayerDemo.tsx
+- [ ] src/components/exploded/capture.ts
+- [ ] src/components/footnotes/FootnoteRef.tsx
+- [ ] src/components/heroes/LiveHeroes.tsx
+- [ ] src/components/heroes/ProductLineup.tsx
+- [ ] src/components/maps/LiveMap.tsx
+- [ ] src/components/maps/MapFrame.tsx
+- [ ] src/components/maps/useMapMotion.ts
+- [ ] src/components/product/Art.tsx
+- [ ] src/components/product/Highlights.tsx
+- [ ] src/components/product/LiveMaps.tsx
+- [ ] src/components/product/Pictures.tsx
+- [ ] src/components/product/ProductHero.tsx
+- [ ] src/components/product/ProductTileGrid.tsx
+- [ ] src/components/product/StickyStory.tsx
+- [ ] src/components/product/scroll.ts
+- [x] src/components/sections/Community.tsx (island)
+- [ ] src/components/sections/EcosystemDirectory.tsx
+- [ ] src/components/sections/EcosystemStory.tsx
+- [ ] src/components/sections/FinalCta.tsx
+- [ ] src/components/sections/Hero.tsx
+- [ ] src/components/sections/Platforms.tsx
+- [ ] src/components/sections/ProductStack.tsx
+- [ ] src/components/sections/ProofStats.tsx
+- [ ] src/components/sections/Sponsorship.tsx
+- [ ] src/components/site/CodeBlock.tsx
+- [ ] src/components/site/ColorSwatch.tsx
+- [x] src/components/site/FooterTheme.tsx (island)
+- [x] src/components/site/Nav.tsx (island)
+- [ ] src/components/site/NotFoundSearch.tsx
+- [ ] src/components/site/NullIsland.tsx
+- [ ] src/components/site/PageHero.tsx
+- [x] src/components/site/RevealOnce.tsx (island)
+- [x] src/components/site/SectionNav.tsx (island)
+- [ ] src/components/site/SectionSnap.tsx
+- [x] src/components/site/SiteSearch.tsx (island)
+- [x] src/components/site/Spotlight.tsx (island)
+- [x] src/components/site/TileCache.tsx (island)
+- [x] src/components/studio/CommandPalette.tsx
+- [ ] src/components/studio/Studio.tsx
+- [ ] src/components/studio/StudioCode.tsx
+- [ ] src/components/studio/atoms.tsx
+- [ ] src/components/studio/devices.tsx
+- [ ] src/components/studio/useHistory.ts
+- [x] src/components/ui/CountUp.tsx (island)
+- [ ] src/components/ui/QuoteCarousel.tsx
+- [ ] src/components/ui/RepoLine.tsx
+- [ ] src/components/ui/ScrollCue.tsx
+- [x] src/lib/hooks.ts
+- [x] src/lib/maplibre.ts

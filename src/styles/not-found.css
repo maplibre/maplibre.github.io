@@ -1,0 +1,77 @@
+/* 404: Null Island (app/not-found, components/site/NullIsland) */
+.ml-nf {
+  min-height: calc(var(--ml-screen) - var(--ml-nav-height));
+  display: grid;
+  align-items: center;
+}
+.ml-nf__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.ml-nullisland {
+  display: grid;
+  gap: 12px;
+}
+.ml-nullisland__map {
+  aspect-ratio: 1;
+  max-height: 72svh;
+  border-radius: var(--ml-radius-xl);
+  overflow: hidden;
+  background: var(--ml-stage);
+  box-shadow: inset 0 0 0 1px var(--ml-hairline-on-dark);
+}
+.ml-nullisland__bar {
+  display: flex;
+  /* the button's label and the caption's first line share a baseline */
+  align-items: baseline;
+  gap: 14px;
+  color: var(--ml-fg-muted);
+}
+/* The pin: a drop with a label that bobs gently, like the buoy that is actually there */
+@media (max-width: 960px) {
+  .ml-nf__grid {
+    grid-template-columns: 1fr;
+  }
+  .ml-nullisland__map {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.ml-nullisland__bar .ml-btn {
+  flex: none;
+}
+
+/* MapLibre's own popup, dark to match the map */
+.ml-nullisland__popup .maplibregl-popup-content {
+  padding: 14px 16px;
+  border-radius: var(--ml-radius-md);
+  background: var(--ml-black);
+  color: var(--ml-gray-300);
+  box-shadow:
+    0 12px 32px -12px rgba(0, 0, 0, 0.7),
+    inset 0 0 0 1px var(--ml-hairline-on-dark);
+  font-family: var(--ml-font-text);
+  font-size: var(--ml-text-caption);
+  line-height: var(--ml-leading-lead);
+}
+.ml-nullisland__popup strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-gray-50);
+}
+.ml-nullisland__popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--ml-black);
+}
+.ml-nullisland__popup.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--ml-black);
+}
+.ml-nullisland__popup.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--ml-black);
+}
+.ml-nullisland__popup.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--ml-black);
+}

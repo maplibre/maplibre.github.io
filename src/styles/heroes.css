@@ -1,0 +1,1215 @@
+/*
+ * Hero visuals of the overview and inner pages. Sections:
+ *   Page-specific hero visuals  static and live heroes (components/heroes/StaticHeroes, LiveHeroes)
+ *   Map-based heroes            a globe, the 3D brand mark, the face wall (components/community/FaceMosaic)
+ *   Products hero               components/heroes/ProductLineup
+ *   About hero                  components/heroes/JourneyRoute (journey route and transit line)
+ */
+/* ================= Page-specific hero visuals (components/heroes) ================= */
+
+/* Developers — code to map */
+.ml-c2m {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+  align-items: center;
+}
+.ml-c2m__editor {
+  border-radius: var(--ml-radius-md);
+  background: rgba(13, 17, 23, 0.94);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.ml-c2m__bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: var(--ml-text-label);
+  color: #8b949e;
+}
+.ml-c2m__bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3a3f47;
+}
+.ml-c2m__bar i:nth-child(1) {
+  background: var(--ml-window-close);
+}
+.ml-c2m__bar i:nth-child(2) {
+  background: var(--ml-window-minimise);
+}
+.ml-c2m__bar i:nth-child(3) {
+  background: var(--ml-window-zoom);
+}
+.ml-c2m__bar span {
+  margin-left: 8px;
+}
+.ml-c2m pre {
+  margin: 0;
+  padding: 16px 18px 20px;
+  font-size: var(--ml-text-micro);
+  line-height: 1.8;
+  color: #e6edf3;
+  overflow: hidden;
+}
+/* A line longer than the editor (the style URL) wraps, after a slash, with a hanging indent, instead
+   of being cut */
+.ml-c2m code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: 4ch;
+  text-indent: -4ch;
+}
+.ml-c2m__result {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 0 80px rgba(130, 180, 254, 0.25);
+}
+.ml-c2m__result .ml-live-map {
+  position: absolute;
+  inset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-c2m code {
+    clip-path: inset(0 100% 0 0);
+    animation: c2m-type 0.9s steps(40, end) forwards;
+    animation-delay: calc(var(--i) * 0.45s + 0.3s);
+  }
+  .ml-c2m__result {
+    opacity: 0;
+    scale: 0.9;
+    animation: c2m-pop 0.8s var(--ml-ease-out) forwards 3.8s;
+  }
+}
+@keyframes c2m-type {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes c2m-pop {
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (max-width: 560px) {
+  .ml-c2m {
+    grid-template-columns: 1fr;
+  }
+  .ml-c2m__result {
+    width: 70%;
+    justify-self: center;
+  }
+}
+
+/* Sponsors — logo cloud */
+@keyframes heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.12);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+}
+@keyframes float-y {
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+/* News — card stack */
+.ml-nstack {
+  position: relative;
+  /* the 2nd and 3rd cards sit 28 and 56 px to the right: the stack leaves room for them */
+  width: min(440px, 100% - 56px);
+  height: 420px;
+}
+/* One column (the stack is centred under the copy): shifted by half the fan, so the cards as a whole
+   are centred and the last one ends at the column's edge */
+@media (max-width: 960px) {
+  .ml-nstack {
+    translate: -28px 0;
+  }
+}
+.ml-nstack__card {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--ml-radius-lg);
+  background: var(--ml-white);
+  color: var(--ml-navy-900);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 20px 50px rgba(0, 0, 0, 0.12);
+  transform: translate(calc(var(--i) * 28px), calc(var(--i) * 118px)) rotate(calc(var(--i) * 2deg - 2deg));
+  z-index: calc(3 - var(--i));
+  transition: transform 500ms var(--ml-ease-out);
+}
+.ml-nstack:is(:hover, :focus-within) .ml-nstack__card {
+  transform: translate(calc(var(--i) * 36px), calc(var(--i) * 124px)) rotate(0deg);
+}
+.ml-nstack__kind {
+  justify-self: start;
+  padding: 3px 10px;
+  border-radius: var(--ml-radius-pill);
+  font-size: var(--ml-text-micro);
+  font-weight: var(--ml-weight-semibold);
+  color: var(--ml-blue-500);
+  background: color-mix(in srgb, var(--ml-blue-300) 22%, transparent);
+}
+.ml-nstack__title {
+  font-size: var(--ml-text-h4);
+  font-weight: var(--ml-weight-semibold);
+  letter-spacing: var(--ml-tracking-tight);
+  line-height: 1.25;
+}
+.ml-nstack__date {
+  font-size: var(--ml-text-small);
+  color: var(--ml-gray-500);
+}
+
+/* Roadmap — stacked bars */
+.ml-rbars {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+.ml-rbars__row {
+  display: grid;
+  grid-template-columns: 150px 1fr 32px;
+  gap: 14px;
+  align-items: center;
+  font-size: var(--ml-text-small);
+}
+.ml-rbars__name {
+  font-weight: var(--ml-weight-semibold);
+}
+.ml-rbars__bar {
+  display: flex;
+  gap: 3px;
+  height: 16px;
+  border-radius: var(--ml-radius-sm);
+  overflow: hidden;
+}
+.ml-rbars__seg {
+  background: var(--s);
+}
+.ml-rbars__n {
+  font-variant-numeric: tabular-nums;
+  color: var(--ml-fg-muted);
+  text-align: right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-rbars__bar {
+    clip-path: inset(0 100% 0 0 round 8px);
+    animation: bar-grow 1.1s var(--ml-ease-out) forwards;
+    animation-delay: calc(var(--i) * 0.12s + 0.2s);
+  }
+}
+/* Each project's total counts up while its bar grows */
+@property --rb-n {
+  syntax: '<integer>';
+  inherits: false;
+  initial-value: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (counter-reset: n calc(1)) {
+    .ml-rbars__n {
+      --rb-n: var(--to);
+      counter-reset: rbn var(--rb-n);
+      animation: rb-count 1.1s var(--ml-ease-out) both;
+      animation-delay: calc(var(--i) * 0.12s + 0.2s);
+    }
+    .ml-rbars__n::after {
+      content: counter(rbn);
+    }
+    .ml-rbars__nv {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+  }
+}
+@keyframes rb-count {
+  from {
+    --rb-n: 0;
+  }
+}
+@keyframes bar-grow {
+  to {
+    clip-path: inset(0 0 0 0 round 8px);
+  }
+}
+
+/* ---------- Map-based heroes ---------- */
+/* Brand: the square mark in 3D (components/heroes/LiveHeroes · BrandMark3D) */
+.ml-logo3d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(320px, 38vw, 460px);
+  perspective: 1200px;
+}
+.ml-logo3d__float {
+  animation: float-y 6s var(--ml-ease-in-out) infinite;
+}
+.ml-logo3d__spin {
+  position: relative;
+  width: clamp(150px, 16vw, 210px);
+  aspect-ratio: 183 / 290;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: logo3d-turn 12s linear infinite;
+}
+.ml-logo3d__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: visible;
+}
+
+.ml-logo3d__shadow {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  width: clamp(120px, 13vw, 170px);
+  height: 18px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(13, 35, 70, 0.35), transparent);
+  animation: logo3d-shadow 6s var(--ml-ease-in-out) infinite;
+}
+/* Upright turn, no tilt: the mark stays level as it spins */
+@keyframes logo3d-turn {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+@keyframes logo3d-shadow {
+  50% {
+    scale: 0.85;
+    opacity: 0.7;
+  }
+}
+/* Light from the front-left: each face brightens as it turns towards it and dims as it turns
+   away, in step with the 12 s turn (keyframes computed from the face angle). */
+/* Shading is an overlay whose opacity animates (GPU-composited, no per-frame filter redraw):
+   each face is darkest turned away from the light, clear when facing it. */
+.ml-logo3d__shade {
+  will-change: opacity;
+}
+.ml-logo3d__layer[data-face='front'] .ml-logo3d__shade {
+  animation: logo3d-light-front 12s linear infinite;
+}
+.ml-logo3d__layer[data-face='back'] .ml-logo3d__shade {
+  animation: logo3d-light-back 12s linear infinite;
+}
+@keyframes logo3d-light-front {
+  0% {
+    opacity: 0.061;
+  }
+  4.167% {
+    opacity: 0.121;
+  }
+  8.333% {
+    opacity: 0.196;
+  }
+  12.5% {
+    opacity: 0.281;
+  }
+  16.667% {
+    opacity: 0.34;
+  }
+  20.833% {
+    opacity: 0.34;
+  }
+  25% {
+    opacity: 0.34;
+  }
+  29.167% {
+    opacity: 0.34;
+  }
+  33.333% {
+    opacity: 0.34;
+  }
+  37.5% {
+    opacity: 0.34;
+  }
+  41.667% {
+    opacity: 0.34;
+  }
+  45.833% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.34;
+  }
+  54.167% {
+    opacity: 0.34;
+  }
+  58.333% {
+    opacity: 0.34;
+  }
+  62.5% {
+    opacity: 0.34;
+  }
+  66.667% {
+    opacity: 0.31;
+  }
+  70.833% {
+    opacity: 0.224;
+  }
+  75% {
+    opacity: 0.145;
+  }
+  79.167% {
+    opacity: 0.08;
+  }
+  83.333% {
+    opacity: 0.032;
+  }
+  87.5% {
+    opacity: 0.005;
+  }
+  91.667% {
+    opacity: 0.001;
+  }
+  95.833% {
+    opacity: 0.021;
+  }
+  100% {
+    opacity: 0.061;
+  }
+}
+@keyframes logo3d-light-back {
+  0% {
+    opacity: 0.34;
+  }
+  4.167% {
+    opacity: 0.34;
+  }
+  8.333% {
+    opacity: 0.34;
+  }
+  12.5% {
+    opacity: 0.34;
+  }
+  16.667% {
+    opacity: 0.31;
+  }
+  20.833% {
+    opacity: 0.224;
+  }
+  25% {
+    opacity: 0.145;
+  }
+  29.167% {
+    opacity: 0.08;
+  }
+  33.333% {
+    opacity: 0.032;
+  }
+  37.5% {
+    opacity: 0.005;
+  }
+  41.667% {
+    opacity: 0.001;
+  }
+  45.833% {
+    opacity: 0.021;
+  }
+  50% {
+    opacity: 0.061;
+  }
+  54.167% {
+    opacity: 0.121;
+  }
+  58.333% {
+    opacity: 0.196;
+  }
+  62.5% {
+    opacity: 0.281;
+  }
+  66.667% {
+    opacity: 0.34;
+  }
+  70.833% {
+    opacity: 0.34;
+  }
+  75% {
+    opacity: 0.34;
+  }
+  79.167% {
+    opacity: 0.34;
+  }
+  83.333% {
+    opacity: 0.34;
+  }
+  87.5% {
+    opacity: 0.34;
+  }
+  91.667% {
+    opacity: 0.34;
+  }
+  95.833% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0.34;
+  }
+}
+/* A soft highlight slides across the front face as it turns through the light */
+.ml-logo3d__gloss {
+  will-change: opacity, transform;
+  animation: logo3d-gloss 12s linear infinite;
+}
+@keyframes logo3d-gloss {
+  0% {
+    opacity: 0.55;
+    transform: translateX(-6%);
+  }
+  12% {
+    opacity: 0.8;
+    transform: translateX(4%);
+  }
+  25%,
+  75% {
+    opacity: 0;
+    transform: translateX(20%);
+  }
+  88% {
+    opacity: 0.35;
+    transform: translateX(-14%);
+  }
+  100% {
+    opacity: 0.55;
+    transform: translateX(-6%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-logo3d__float,
+  .ml-logo3d__spin,
+  .ml-logo3d__shadow,
+  .ml-logo3d__shade,
+  .ml-logo3d__gloss {
+    animation: none;
+  }
+  .ml-logo3d__spin {
+    transform: rotateY(-24deg);
+  }
+}
+/* Community map page: the member globe at full width */
+.ml-community-page-map {
+  margin: clamp(24px, 4vw, 48px) 0;
+}
+.ml-community-page-map .ml-cmap__map {
+  height: clamp(420px, 62vh, 760px);
+  min-height: 0;
+  border-radius: var(--ml-radius-lg);
+  overflow: hidden;
+}
+/* Community hero: drifting wall of member avatars (components/community/FaceMosaic) */
+.ml-faces-wall {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  height: clamp(360px, 40vw, 520px);
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.ml-faces-wall__col {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  translate: 0 calc(var(--c) % 2 * -36px);
+}
+.ml-faces-wall img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 22%;
+  background: #1a2130;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-faces-wall__col {
+    animation: faces-drift calc(38s + var(--c) * 3s) linear infinite;
+    animation-direction: alternate;
+  }
+  .ml-faces-wall__col:nth-child(even) {
+    animation-direction: alternate-reverse;
+  }
+}
+@keyframes faces-drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -50%;
+  }
+}
+@media (max-width: 760px) {
+  .ml-faces-wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ml-faces-wall__col:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+/* ================= Products hero: the family lineup (components/heroes/ProductLineup) ================= */
+.ml-lineup {
+  display: grid;
+  align-items: end;
+  gap: clamp(12px, 2vw, 28px);
+  width: 100%;
+  height: 100%;
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 48px) clamp(20px, 3vw, 36px);
+}
+.ml-lineup__item {
+  height: 100%;
+  min-width: 0;
+}
+.ml-lineup__link {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  height: 100%;
+  color: var(--ml-gray-50);
+  text-align: center;
+}
+.ml-lineup__device {
+  align-self: end;
+  width: 100%;
+  margin-bottom: 14px;
+  transition:
+    transform 500ms var(--ml-ease-out),
+    filter 500ms var(--ml-ease-out);
+}
+.ml-lineup__link:hover .ml-lineup__device,
+.ml-lineup__link:focus-visible .ml-lineup__device {
+  transform: translateY(-8px);
+  filter: drop-shadow(
+    0 24px 30px color-mix(in srgb, var(--a) 35%, transparent)
+  ); /* a soft shadow in the device's own colour under each device */
+}
+.ml-lineup__name {
+  font-weight: var(--ml-weight-semibold);
+  font-size: var(--ml-text-body);
+  letter-spacing: var(--ml-tracking-snug);
+}
+.ml-lineup__role {
+  font-size: var(--ml-text-micro);
+  color: color-mix(in srgb, var(--ml-gray-50) 60%, transparent);
+  line-height: 1.45;
+}
+.ml-lineup__name::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 10px var(--a);
+  vertical-align: 1px;
+}
+/* Device shells */
+.ml-lineup__browser {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #0f141d;
+  box-shadow:
+    inset 0 0 0 1px var(--ml-hairline-on-dark),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.ml-lineup__phone {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #0f141d;
+  box-shadow:
+    inset 0 0 0 1px var(--ml-hairline-on-dark),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  border: 7px solid #1c1c1e;
+}
+.ml-lineup__card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #0f141d;
+  box-shadow:
+    inset 0 0 0 1px var(--ml-hairline-on-dark),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.ml-lineup__browser {
+  aspect-ratio: 16 / 10.5;
+  border-radius: var(--ml-radius-md);
+}
+.ml-lineup__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  background: #161b25;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ml-lineup__bar i {
+  border-radius: 50%;
+  background: #3a4558;
+  width: 10px;
+  height: 10px;
+}
+.ml-lineup__bar em {
+  margin: 0 auto;
+  border-radius: 6px;
+  background: #0f141d;
+  font-style: normal;
+  color: var(--ml-gray-400);
+  padding: 3px 18px;
+  font-size: 12px;
+}
+.ml-lineup__browser .ml-lineup__map {
+  position: absolute;
+}
+.ml-lineup__phone {
+  margin-inline: auto;
+  aspect-ratio: 9 / 19;
+  border-radius: 30px;
+  border: 7px solid #1c1c1e;
+  background: #0f141d;
+  box-shadow:
+    inset 0 0 0 1px var(--ml-hairline-on-dark),
+    0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+.ml-lineup__phone .ml-lineup__map {
+  position: absolute;
+  inset: 0;
+}
+.ml-lineup__island {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 2;
+  width: 34%;
+  height: 16px;
+  border-radius: var(--ml-radius-sm);
+  background: var(--ml-black);
+  translate: -50% 0;
+}
+.ml-lineup__map .ml-map-frame__canvas,
+.ml-lineup__map {
+  height: 100%;
+}
+.ml-lineup__card {
+  border-radius: var(--ml-radius-md);
+  text-align: left;
+}
+/* Tile Spec: a grid of tiles lighting up in turn */
+.ml-lineup__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  aspect-ratio: 1;
+  padding: 12px;
+}
+.ml-lineup__tiles i {
+  border-radius: var(--ml-radius-xs);
+  background: color-mix(in srgb, var(--a) 18%, #0f141d);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a) 30%, transparent);
+}
+.ml-lineup__tiles b {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font: var(--ml-weight-semibold) 10px var(--ml-font-mono);
+  color: var(--a);
+}
+/* Style Spec: a style document with a highlight running down it */
+.ml-lineup__code {
+  display: grid;
+  align-content: start;
+  aspect-ratio: 4 / 5;
+  padding: 12px 10px;
+  font: 9.5px/1.75 var(--ml-font-mono);
+  color: #c7ccd6;
+  white-space: pre;
+}
+.ml-lineup__ln {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: var(--ml-radius-xs);
+  padding-inline: 4px;
+}
+.ml-lineup__ln--key {
+  color: var(--ml-violet-300);
+}
+.ml-lineup__ln--str {
+  color: #9ec7f0;
+}
+.ml-lineup__ln--num {
+  color: var(--ml-amber-300);
+}
+/* Martin: a terminal streaming tile requests */
+.ml-lineup__term {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  aspect-ratio: 4 / 4.4;
+  padding: 12px 10px;
+  font: 9.5px/1.8 var(--ml-font-mono);
+  color: #c7ccd6;
+}
+.ml-lineup__prompt {
+  color: var(--a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ml-lineup__log {
+  display: block;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+}
+.ml-lineup__logi {
+  display: grid;
+}
+.ml-lineup__logi span {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-lineup__tiles i {
+    animation: lineup-tile 2.9s var(--d, 0s) ease-in-out infinite;
+  }
+  .ml-lineup__ln {
+    animation: lineup-line 5.5s calc(var(--i) * 0.5s) ease-in-out infinite;
+  }
+  .ml-lineup__logi {
+    animation: lineup-log 9s linear infinite;
+  }
+  .ml-lineup__item {
+    animation: m-fade-rise 800ms calc(var(--n, 0) * 90ms) var(--ml-ease-out) both;
+  }
+}
+@keyframes lineup-tile {
+  0%,
+  70%,
+  100% {
+    background: color-mix(in srgb, var(--a) 18%, #0f141d);
+  }
+  35% {
+    background: var(--a);
+  }
+}
+@keyframes lineup-line {
+  0%,
+  12%,
+  100% {
+    background: transparent;
+  }
+  5% {
+    background: rgba(184, 164, 255, 0.18);
+  }
+}
+@keyframes lineup-log {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -50%;
+  }
+}
+@media (max-width: 960px) {
+  .ml-lineup {
+    grid-template-columns: repeat(5, 62%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .ml-lineup__item {
+    scroll-snap-align: center;
+  }
+  .ml-lineup__phone {
+    width: 46%;
+  }
+}
+
+/* ================= About hero: the journey route (components/heroes/JourneyRoute) ================= */
+/* Narrow screens: a vertical route with the stops listed beside it */
+
+/* ================= About hero: the transit line (components/heroes/JourneyRoute) ================= */
+.ml-journey {
+  --line-y: 52%;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(rgba(130, 180, 254, 0.05) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(130, 180, 254, 0.05) 1px, transparent 1px) 0 0 / 56px 56px;
+  container-type: size;
+}
+/* The line itself: a straight gradient rail with a soft glow */
+.ml-journey__line {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: var(--line-y);
+  height: 4px;
+  margin-top: -2px;
+  border-radius: var(--ml-radius-xs);
+  background: linear-gradient(90deg, var(--ml-blue-300), var(--ml-violet-300) 55%, var(--ml-green-300));
+  box-shadow: 0 0 18px rgba(130, 180, 254, 0.45);
+  transform-origin: left center;
+}
+/* Today: the line continues past the last milestone into a pulse */
+.ml-journey__now {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--ml-green-300);
+  box-shadow: 0 0 0 0 rgba(111, 224, 173, 0.6);
+}
+.ml-journey__years li {
+  position: absolute;
+  left: var(--x);
+  top: var(--line-y);
+  font: var(--ml-weight-semibold) 10px var(--ml-font-mono);
+  letter-spacing: var(--ml-tracking-caps);
+  color: color-mix(in srgb, var(--ml-gray-50) 32%, transparent);
+  translate: 4px 0;
+  padding-top: 10px;
+}
+.ml-journey__years li::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 14px;
+  background: color-mix(in srgb, var(--ml-gray-50) 22%, transparent);
+  left: -4px;
+}
+.ml-journey__stop {
+  position: absolute;
+  left: var(--x);
+  top: var(--line-y);
+  width: 0;
+  height: 0;
+  --stem: clamp(18px, 7cqh, 44px);
+}
+.ml-journey__stop[data-far] {
+  --stem: calc(clamp(18px, 7cqh, 44px) + 62px);
+}
+.ml-journey__station {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ml-stage);
+  box-shadow: 0 0 0 3px var(--ml-gray-50);
+  transition: box-shadow var(--ml-duration-fast);
+}
+.ml-journey__stem {
+  position: absolute;
+  left: -0.5px;
+  width: 1px;
+  height: var(--stem);
+  background: linear-gradient(
+    color-mix(in srgb, var(--ml-gray-50) 50%, transparent),
+    color-mix(in srgb, var(--ml-gray-50) 12%, transparent)
+  );
+}
+.ml-journey__stop[data-side='up'] .ml-journey__stem {
+  bottom: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--ml-gray-50) 12%, transparent),
+    color-mix(in srgb, var(--ml-gray-50) 50%, transparent)
+  );
+}
+.ml-journey__stop[data-side='down'] .ml-journey__stem {
+  top: 0;
+}
+.ml-journey__card {
+  position: absolute;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  padding: 8px 12px;
+  border-radius: var(--ml-radius-md);
+  /* centred on its station, but never past the stage's edges (--xn: the station's x in %) */
+  translate: clamp(calc(8px - var(--xn) * 1cqw), -50%, calc(100cqw - 8px - var(--xn) * 1cqw - 100%)) 0;
+  background: rgba(15, 20, 29, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+  color: var(--ml-gray-50);
+  text-align: center;
+  transition:
+    box-shadow var(--ml-duration-fast),
+    transform var(--ml-duration-fast);
+}
+.ml-journey__stop[data-side='up'] .ml-journey__card {
+  bottom: calc(var(--stem) + 4px);
+}
+.ml-journey__stop[data-side='down'] .ml-journey__card {
+  top: calc(var(--stem) + 4px);
+}
+.ml-journey__date {
+  font: var(--ml-weight-semibold) var(--ml-text-micro) var(--ml-font-mono);
+  color: var(--ml-blue-300);
+}
+.ml-journey__title {
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-semibold);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+/* On the horizontal line every label is one line, so a near label never reaches the far one above
+   it; on the vertical line (up to 960 px, where the 2022-23 stations would pile up) labels wrap */
+@media (min-width: 961px) {
+  .ml-journey__title {
+    white-space: nowrap;
+  }
+}
+a.ml-journey__card:hover,
+a.ml-journey__card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1.5px var(--ml-blue-300);
+}
+.ml-journey__stop:has(a.ml-journey__card:hover) .ml-journey__station {
+  box-shadow:
+    0 0 0 3px var(--ml-blue-300),
+    0 0 16px 2px rgba(130, 180, 254, 0.7);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-journey__line {
+    animation: journey-draw 1.8s 200ms var(--ml-ease-in-out) both;
+  }
+  .ml-journey__stop {
+    animation: journey-pop 500ms calc(300ms + var(--i) * 180ms) var(--ml-ease-out) both;
+  }
+  .ml-journey__now {
+    animation: journey-pulse 2.4s 2s ease-out infinite;
+  }
+}
+@keyframes journey-draw {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes journey-pop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes journey-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(111, 224, 173, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(111, 224, 173, 0);
+  }
+}
+/* Up to 960 px: a vertical line with every station listed beside it. The stage takes its height
+   from the list (it no longer fills a fixed share of the screen), so no station is cut off. */
+@media (max-width: 960px) {
+  .ml-ohero:has(.ml-journey) {
+    height: auto;
+  }
+  :is(main:has(> #who), main) .ml-ohero .ml-ohero__stage:has(> .ml-journey) {
+    container-type: normal;
+    flex: none;
+    height: auto;
+    min-height: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .ml-journey {
+    height: auto;
+    container-type: normal;
+  }
+  .ml-journey__line,
+  .ml-journey__years {
+    display: none;
+  }
+  .ml-journey__stops {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 28px 20px 28px 56px;
+    background: linear-gradient(var(--ml-blue-300), var(--ml-violet-300), var(--ml-green-300)) 30px 28px / 3px calc(100% - 56px)
+      no-repeat;
+  }
+  .ml-journey__stop {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+  }
+  .ml-journey__stem {
+    display: none;
+  }
+  .ml-journey__station {
+    left: -33px;
+    top: 10px;
+    width: 12px;
+    height: 12px;
+  }
+  .ml-journey__card,
+  .ml-journey__stop[data-side='up'] .ml-journey__card,
+  .ml-journey__stop[data-side='down'] .ml-journey__card {
+    position: relative;
+    inset: auto;
+    width: fit-content;
+    max-width: 100%;
+    translate: none;
+    text-align: left;
+  }
+}
+/* Stems scale with the stage height, so the line always fits whatever room the hero leaves */
+.ml-journey {
+  min-height: 0;
+}
+/* Year labels sit just right of their tick, clear of the station stems */
+/* Lineup devices size to the stage height (container query), so the family always fits on one screen */
+.ml-ohero__stage {
+  container-type: size;
+}
+.ml-lineup {
+  padding-block: 4cqh 3cqh;
+}
+.ml-lineup__device {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.ml-lineup__browser {
+  max-width: 100%;
+}
+.ml-lineup__phone {
+  height: 76cqh;
+}
+.ml-lineup__tiles {
+  max-width: 100%;
+}
+.ml-lineup__code {
+  max-width: 100%;
+}
+.ml-lineup__term {
+  max-width: 100%;
+}
+/* Far labels clear a two-line near label below them */
+/* The browser leads; the spec, style and server cards stay smaller beside it */
+.ml-lineup {
+  grid-template-columns: 0.7fr 2.9fr 0.8fr 0.85fr 0.85fr;
+}
+.ml-lineup__browser {
+  height: 70cqh;
+  max-height: none;
+}
+.ml-lineup__bar {
+  height: 34px;
+  gap: 7px;
+  padding: 0 14px;
+}
+.ml-lineup__browser .ml-lineup__map {
+  inset: 34px 0 0;
+}
+.ml-lineup__tiles {
+  height: 32cqh;
+}
+.ml-lineup__code {
+  height: 44cqh;
+}
+.ml-lineup__term {
+  height: 40cqh;
+}
+.ml-lineup__tiles {
+  max-height: 100%;
+  flex-shrink: 0;
+}
+.ml-lineup__code {
+  max-height: 100%;
+  flex-shrink: 0;
+}
+.ml-lineup__term {
+  max-height: 100%;
+  flex-shrink: 0;
+}
+
+/* Size every lineup device by width, capped by the stage height, so none can spill into its neighbour */
+.ml-lineup__device > * {
+  height: auto;
+  max-height: none;
+  max-width: 100%;
+}
+.ml-lineup__tiles {
+  width: min(100%, 32cqh);
+}
+.ml-lineup__browser {
+  width: min(100%, 106cqh);
+}
+.ml-lineup__phone {
+  width: min(100%, 36cqh);
+}
+.ml-lineup__code {
+  width: min(100%, 35cqh);
+}
+.ml-lineup__term {
+  width: min(100%, 36cqh);
+}
+/* Every label block is the same height (name + a two-line role), so all devices share one bottom line */
+.ml-lineup__link {
+  grid-template-rows: 1fr auto auto;
+}
+.ml-lineup__role {
+  display: block;
+  white-space: nowrap;
+  height: calc(2 * 1.45em);
+  overflow: hidden;
+}

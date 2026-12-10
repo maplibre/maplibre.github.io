@@ -1,0 +1,382 @@
+/*
+ * MapLibre design tokens. Every global token starts with --ml- and exists once.
+ *
+ * The system is built from the four brand colours on /brand-assets/ (Primary #285DAA, Accent
+ * #95BEFA, White #FFFFFF, Background (dark) #111725) and the brand typeface Alata:
+ *   1. Palette: tonal ramps around each brand colour (blue, navy) plus a cool grey tinted towards navy.
+ *   2. Roles: what a colour is for (--ml-bg, --ml-fg, --ml-accent…). Components use roles, not the
+ *      palette, and [data-theme] swaps the roles for dark and paper sections.
+ * The full rules are on /design-guidelines/ (also /design-guidelines.md).
+ */
+:root {
+  /* ---- Palette: blue, around Primary (500) and Accent (300) ---- */
+  --ml-blue-100: #e8f0fd;
+  --ml-blue-200: #c9dcfb;
+  --ml-blue-300: #95befa; /* brand Accent */
+  --ml-blue-400: #5b8fd8;
+  --ml-blue-500: #285daa; /* brand Primary */
+  --ml-blue-600: #1f4c8f;
+  --ml-blue-700: #173a6e;
+
+  /* ---- Palette: navy, around Background (dark) (900) ---- */
+  --ml-navy-600: #3a4458;
+  --ml-navy-700: #262f43;
+  --ml-navy-800: #1a2233;
+  --ml-navy-900: #111725; /* brand Background (dark) */
+  --ml-navy-950: #0a0e17;
+  /* Dark surfaces (sections, heroes, footer, bars, tooltips): near-black with a trace of blue, as in
+     the 4–5 Nov design. Navy stays the text colour on light. */
+  --ml-dark: #06070b;
+  --ml-dark-subtle: #0f1219; /* one step up: wells and raised panels on dark */
+
+  /* ---- Palette: neutrals ---- */
+  --ml-white: #ffffff; /* brand White */
+  --ml-gray-50: #f5f6f8;
+  --ml-gray-100: #eceef2;
+  --ml-gray-200: #dde1e7;
+  --ml-gray-300: #c4c9d2;
+  --ml-gray-400: #9aa2b0;
+  --ml-gray-500: #626b7b;
+  --ml-gray-600: #474f5e;
+
+  /* ---- Palette: extended hues, for product accents (300, used on dark) and status and data (500, 600) ---- */
+  --ml-violet-300: #b8a4ff; /* Style Spec */
+  --ml-violet-500: #8e6cef;
+  --ml-violet-700: #5b3fc4; /* Important callouts on light */
+  --ml-green-300: #6fe0ad; /* Tile Spec */
+  --ml-green-500: #2eb67d;
+  --ml-green-600: #2b8a5c;
+  --ml-green-700: #17704a; /* badge text on light */
+  --ml-amber-300: #ffb86b; /* Martin */
+  --ml-amber-500: #e9a23b;
+  --ml-amber-700: #7f4b00; /* badge text on light */
+  --ml-red-300: #ff8a8d; /* Error callouts on dark */
+  --ml-red-500: #e5484d;
+  --ml-red-600: #c4383c;
+  --ml-pink-500: #ea4aaa; /* GitHub Sponsors pink */
+
+  /* ---- Metallic finishes, for the sponsor tiers only: a brushed gradient clipped to text and
+     rule. Light stops are dark enough for the label to stay readable on white; dark ones lift. ---- */
+  --ml-metal-gold: linear-gradient(180deg, #c99a3a 0%, #9a6c18 46%, #6b470a 54%, #a97a24 100%);
+  --ml-metal-silver: linear-gradient(180deg, #9aa1aa 0%, #626a74 46%, #454b53 54%, #7f8791 100%);
+  /* Plates for the count badges: lighter metal under dark engraved text (works on any section) */
+  --ml-metal-gold-plate: linear-gradient(180deg, #fbeab0 0%, #e8c46a 48%, #d1a441 52%, #f0d690 100%);
+  --ml-metal-gold-ink: #4a3206;
+  --ml-metal-silver-plate: linear-gradient(180deg, #f6f7f9 0%, #d3d8de 48%, #bcc3cb 52%, #e5e8ec 100%);
+  --ml-metal-silver-ink: #2b3038;
+
+  --ml-hairline-on-light: rgba(17, 23, 37, 0.1);
+  --ml-hairline-on-dark: rgba(255, 255, 255, 0.1);
+
+  /* ---- Roles (light, the default) ---- */
+  --ml-bg: var(--ml-white);
+  --ml-bg-subtle: var(--ml-gray-50);
+  --ml-fg: var(--ml-navy-900);
+  --ml-fg-secondary: var(--ml-gray-600);
+  --ml-fg-muted: var(--ml-gray-500);
+  --ml-border: var(--ml-hairline-on-light);
+  --ml-accent: var(--ml-blue-500);
+  --ml-accent-hover: var(--ml-blue-600);
+  --ml-on-accent: var(--ml-white);
+  --ml-focus: var(--ml-blue-400);
+  --ml-stage: var(--ml-dark); /* behind live maps and device mockups */
+  --ml-success: var(--ml-green-600);
+  --ml-danger: var(--ml-red-500);
+  --ml-danger-strong: var(--ml-red-600); /* danger text on light */
+  --ml-sponsor: var(--ml-pink-500); /* the Sponsor action only */
+
+  /* ---- Surfaces: solid or glass (translucent, blurred), each in light and dark ---- */
+  --ml-surface-default-light: var(--ml-white);
+  --ml-surface-default-dark: var(--ml-dark);
+  /* Glass is see-through enough to read as glass: the map shows, blurred, behind it */
+  --ml-surface-glass-light: rgba(255, 255, 255, 0.58);
+  --ml-surface-glass-dark: rgba(38, 47, 67, 0.5); /* navy-700: lighter than a dark map, so it reads as frosted */
+  --ml-glass-blur: blur(16px) saturate(180%);
+  /* Overlay glass: chrome that stays while the map or imagery under it changes. Dense enough for
+     white text over a white map (navy-900 at 72 %: 7:1), so it never has to change tone. */
+  --ml-surface-glass-overlay: rgba(17, 23, 37, 0.72);
+  /* The glass edge: a light top highlight, so glass reads as glass even over flat areas */
+  --ml-glass-edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ml-glass-edge-dark: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --ml-shadow-1: 0 1px 3px rgba(17, 23, 37, 0.12);
+  --ml-shadow-2: 0 12px 32px -12px rgba(10, 14, 23, 0.5);
+  --ml-shadow-3: 0 40px 80px -40px rgba(10, 14, 23, 0.7);
+
+  /* ---- Type ---- */
+  --ml-font-brand: var(--ml-face-alata), 'Alata', var(--ml-face-inter), system-ui, sans-serif; /* wordmark, display */
+  --ml-font-display: var(--ml-font-brand);
+  --ml-font-text: var(--ml-face-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ml-font-mono: var(--ml-face-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ml-text-hero: clamp(2.75rem, 6.6vw, 6rem);
+  --ml-text-display: clamp(2.25rem, 4.6vw, 4.25rem);
+  --ml-text-title: clamp(2.25rem, 4vw, 3.5rem); /* page H1 */
+  --ml-text-h2: clamp(1.75rem, 3.2vw, 3rem);
+  --ml-text-feature: clamp(1.5rem, 2.2vw, 2rem); /* large card headings */
+  --ml-text-h3: clamp(1.25rem, 1.8vw, 1.625rem);
+  --ml-text-h4: 1.25rem;
+  --ml-text-h5: 1.125rem;
+  --ml-text-lead: clamp(1.0625rem, 1.5vw, 1.375rem);
+  --ml-text-body: 1.0625rem;
+  --ml-text-ui: 0.9375rem; /* buttons, nav, controls */
+  --ml-text-small: 0.875rem;
+  --ml-text-caption: 0.8125rem; /* compact controls, captions */
+  --ml-text-micro: 0.75rem;
+  --ml-text-label: 0.75rem; /* uppercase labels, chips; 12 px is the smallest text on the site */
+
+  /* Weights: Alata has one (regular); Inter uses three. No light, no bold. */
+  --ml-weight-regular: 400;
+  --ml-weight-medium: 500;
+  --ml-weight-semibold: 600;
+
+  --ml-leading-display: 1.02;
+  --ml-leading-title: 1.05;
+  --ml-leading-heading: 1.1;
+  --ml-leading-snug: 1.25; /* headings 3–5, card titles */
+  --ml-leading-lead: 1.45;
+  --ml-leading-body: 1.55;
+
+  --ml-tracking-hero: -0.03em;
+  --ml-tracking-display: -0.025em;
+  --ml-tracking-tight: -0.02em;
+  --ml-tracking-snug: -0.01em;
+  --ml-tracking-caps: 0.06em;
+
+  /* ---- Space (8-point grid) and layout ---- */
+  --ml-space-1: 0.25rem;
+  --ml-space-2: 0.5rem;
+  --ml-space-3: 0.75rem;
+  --ml-space-4: 1rem;
+  --ml-space-5: 1.5rem;
+  --ml-space-6: 2rem;
+  --ml-space-7: 3rem;
+  --ml-space-8: 4rem;
+  --ml-space-9: 6rem;
+  --ml-space-10: 8rem;
+  --ml-space-section: clamp(4rem, 8vw, 7.5rem);
+  --ml-gutter: clamp(1.25rem, 4vw, 3rem);
+  --ml-container: 1240px;
+  --ml-measure: 680px; /* paragraph width */
+  --ml-nav-height: 52px;
+  --ml-bar-height: 48px; /* the section bar under the top menu */
+  --ml-anchor-pad: calc(var(--ml-nav-height) + 16px); /* html scroll-padding-top: anchors clear the top menu */
+  /* a full-screen section clears the top menu and the section bar */
+  /* The browser window's height (svh: the height with the browser's own bars shown, so a mobile
+     toolbar sliding away never resizes a section), and the space a full-screen section keeps clear
+     around its content; both shrink on short windows */
+  --ml-screen: 100svh;
+  --ml-fill-gap: clamp(12px, 3svh, 32px);
+  --ml-bar-space: 0px; /* the section bar's height on pages that have one (base.css), else 0 */
+  --ml-fill-top: calc(var(--ml-nav-height) + var(--ml-bar-space) + var(--ml-fill-gap));
+  --ml-fill-bottom: clamp(16px, 4svh, 40px);
+  /* where a page hero ends on a snapping page; set on <main> before the first paint
+     (src/lib/heroEnd.ts) and kept up to date by SnapPage */
+  --ml-hero-end: 0px;
+  --ml-card-pad: 24px; /* padding of a card (components/ui/Card) */
+  /* The section bar under the top menu is frosted the same way as the scrolled top menu: the
+     section colour at 74 % with a saturating blur, so the page shows through softly */
+  --ml-section-bar-light: color-mix(in srgb, var(--ml-white) 74%, transparent);
+  --ml-section-bar-dark: color-mix(in srgb, var(--ml-dark) 74%, transparent);
+  --ml-section-bar-blur: saturate(180%) blur(20px);
+
+  /* ---- Shape ---- */
+  /* Breakpoints (custom properties cannot be used in @media, so this is the scale to pick from):
+     max-width 560 phones · 760 small tablets · 960 tablets · 1100 laptops, and 480 only for very
+     tight micro-layouts; a min-width query is max + 1 (561, 761, 961, 1101), so the two never
+     overlap. tests/breakpoints.test.ts rejects any other value. Container queries are not on it. */
+  --ml-radius-xs: 4px; /* checkboxes, keyboard keys */
+  --ml-radius-sm: 8px;
+  --ml-radius-md: 14px;
+  --ml-radius-lg: 22px;
+  --ml-radius-xl: 28px;
+  --ml-radius-pill: 999px;
+  /* Underlined links: one weight and one gap from the text everywhere */
+  --ml-underline-thickness: 1px;
+  --ml-underline-offset: 3px;
+
+  /* ---- Motion ---- */
+  --ml-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ml-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ml-duration-fast: 160ms;
+  --ml-duration-medium: 320ms;
+  --ml-duration-slow: 700ms;
+}
+
+/*
+ * Tints of the text colour, for tracks, tags, inline code and hovers. Declared on every element that
+ * sets a theme, so the tint follows that section's --ml-fg.
+ */
+:root,
+[data-theme] {
+  --ml-tint: color-mix(in srgb, var(--ml-fg) 7%, transparent);
+  --ml-tint-strong: color-mix(in srgb, var(--ml-fg) 10%, transparent);
+}
+
+/* Dark sections: the brand dark background, light text, Accent instead of Primary */
+[data-theme='dark'] {
+  --ml-metal-gold: linear-gradient(180deg, #fff0b8 0%, #e6bb58 46%, #b8872a 54%, #f3d27a 100%);
+  --ml-metal-silver: linear-gradient(180deg, #ffffff 0%, #cfd4da 46%, #98a0a9 54%, #e4e7eb 100%);
+  --ml-bg: var(--ml-dark);
+  --ml-bg-subtle: var(--ml-dark-subtle);
+  --ml-fg: var(--ml-gray-50);
+  --ml-fg-secondary: var(--ml-gray-300);
+  --ml-fg-muted: var(--ml-gray-400);
+  --ml-border: var(--ml-hairline-on-dark);
+  --ml-accent: var(--ml-blue-300);
+  --ml-accent-hover: var(--ml-blue-200);
+  --ml-on-accent: var(--ml-navy-900);
+}
+
+/*
+ * Surfaces for floating UI (popups, map controls, menus, tooltips, toolbars). Put data-surface on
+ * the element; it sets the surface fill, text, border and blur together.
+ */
+[data-surface] {
+  background: var(--ml-surface);
+  color: var(--ml-surface-fg);
+  box-shadow:
+    var(--ml-shadow-2),
+    inset 0 0 0 1px var(--ml-surface-border);
+}
+[data-surface='default-light'] {
+  --ml-surface: var(--ml-surface-default-light);
+  --ml-surface-fg: var(--ml-navy-900);
+  --ml-surface-fg-muted: var(--ml-gray-500);
+  --ml-surface-border: var(--ml-hairline-on-light);
+}
+[data-surface='default-dark'] {
+  --ml-surface: var(--ml-surface-default-dark);
+  --ml-surface-fg: var(--ml-gray-50);
+  --ml-surface-fg-muted: var(--ml-gray-400);
+  --ml-surface-border: var(--ml-hairline-on-dark);
+}
+[data-surface='glass-light'] {
+  --ml-surface: var(--ml-surface-glass-light);
+  --ml-surface-fg: var(--ml-navy-900);
+  --ml-surface-fg-muted: var(--ml-gray-600);
+  --ml-surface-border: rgba(255, 255, 255, 0.6);
+  backdrop-filter: var(--ml-glass-blur);
+  -webkit-backdrop-filter: var(--ml-glass-blur);
+  box-shadow:
+    var(--ml-shadow-2),
+    var(--ml-glass-edge-light),
+    inset 0 0 0 1px var(--ml-surface-border);
+}
+[data-surface='glass-dark'] {
+  --ml-surface: var(--ml-surface-glass-dark);
+  --ml-surface-fg: var(--ml-gray-50);
+  --ml-surface-fg-muted: var(--ml-gray-300);
+  --ml-surface-border: rgba(255, 255, 255, 0.14);
+  backdrop-filter: var(--ml-glass-blur);
+  -webkit-backdrop-filter: var(--ml-glass-blur);
+  box-shadow:
+    var(--ml-shadow-2),
+    var(--ml-glass-edge-dark),
+    inset 0 0 0 1px var(--ml-surface-border);
+}
+
+[data-surface='glass-overlay'] {
+  --ml-surface: var(--ml-surface-glass-overlay);
+  --ml-surface-fg: var(--ml-gray-50);
+  --ml-surface-fg-muted: var(--ml-gray-300);
+  --ml-surface-border: rgba(255, 255, 255, 0.14);
+  backdrop-filter: var(--ml-glass-blur);
+  -webkit-backdrop-filter: var(--ml-glass-blur);
+  box-shadow:
+    var(--ml-shadow-2),
+    var(--ml-glass-edge-dark),
+    inset 0 0 0 1px var(--ml-surface-border);
+}
+
+/* Paper sections: a light grey band between white ones */
+[data-theme='paper'] {
+  --ml-bg: var(--ml-gray-50);
+  --ml-bg-subtle: var(--ml-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ml-duration-fast: 0ms;
+    --ml-duration-medium: 0ms;
+    --ml-duration-slow: 0ms;
+  }
+}
+
+/*
+ * Badges (.tag): neutral, Official, MapLibre organisation and third party, in every mode. Text on
+ * its fill is at least 5:1 (light: 5.1, 5.3, 6.4; dark: 6.8, 8.2, 7.6).
+ */
+:root,
+[data-theme='paper'] {
+  --ml-badge-bg: var(--ml-tint);
+  --ml-badge-fg: var(--ml-fg-secondary);
+  --ml-badge-official-bg: color-mix(in srgb, var(--ml-blue-500) 16%, transparent);
+  --ml-badge-official-fg: var(--ml-blue-500);
+  --ml-badge-org-bg: color-mix(in srgb, var(--ml-green-500) 16%, transparent);
+  --ml-badge-org-fg: var(--ml-green-700);
+  --ml-badge-third-bg: color-mix(in srgb, var(--ml-amber-500) 16%, transparent);
+  --ml-badge-third-fg: var(--ml-amber-700);
+}
+[data-theme='dark'] {
+  --ml-badge-bg: var(--ml-tint);
+  --ml-badge-fg: var(--ml-fg-secondary);
+  --ml-badge-official-bg: color-mix(in srgb, var(--ml-blue-300) 16%, transparent);
+  --ml-badge-official-fg: var(--ml-blue-300);
+  --ml-badge-org-bg: color-mix(in srgb, var(--ml-green-500) 18%, transparent);
+  --ml-badge-org-fg: var(--ml-green-300);
+  --ml-badge-third-bg: color-mix(in srgb, var(--ml-amber-500) 18%, transparent);
+  --ml-badge-third-fg: var(--ml-amber-300);
+}
+
+/*
+ * Callouts (Callout component): Note, Tip, Important, Warning, Error, Success. --ml-callout-* is the
+ * kind's colour for its stripe, icon and label; the card itself is neutral (--ml-callout-base).
+ * Every label is at least 5:1 on its card.
+ */
+:root,
+[data-theme='paper'] {
+  --ml-callout-base: var(--ml-bg-subtle);
+  --ml-callout-note: var(--ml-blue-500);
+  --ml-callout-tip: var(--ml-green-700);
+  --ml-callout-important: var(--ml-violet-700);
+  --ml-callout-warning: var(--ml-amber-700);
+  --ml-callout-error: var(--ml-red-600);
+  --ml-callout-success: var(--ml-green-700);
+}
+[data-theme='dark'] {
+  --ml-callout-base: var(--ml-dark);
+  --ml-callout-note: var(--ml-blue-300);
+  --ml-callout-tip: var(--ml-green-300);
+  --ml-callout-important: var(--ml-violet-300);
+  --ml-callout-warning: var(--ml-amber-300);
+  --ml-callout-error: var(--ml-red-300);
+  --ml-callout-success: var(--ml-green-300);
+}
+[data-theme='dark'] {
+  --ml-callout-base: var(--ml-bg-subtle);
+}
+
+/* Depicted things: window controls, the coin metals, the logo transparency grid, pure black */
+:root {
+  --ml-black: #000000;
+  --ml-checker-dark: #b5b5b5;
+  --ml-checker-light: #c2c2c2;
+  --ml-coin-gold-1: #fff3c4;
+  --ml-coin-gold-2: #e2b54e;
+  --ml-coin-gold-3: #a8761c;
+  --ml-coin-gold-4: #f6d77d;
+  --ml-coin-gold-5: #c8962f;
+  --ml-coin-gold-rim: #9a6c18;
+  --ml-coin-silver-1: #c9ced5;
+  --ml-coin-silver-2: #8a929c;
+  --ml-coin-silver-3: #eef0f3;
+  --ml-coin-silver-4: #a9b0b9;
+  --ml-coin-silver-rim: #6b737d;
+  --ml-window-close: #ff5f57;
+  --ml-window-minimise: #febc2e;
+  --ml-window-zoom: #28c840;
+  /* dark surfaces are the brand dark (navy), as before the migration */
+  --ml-ink: var(--ml-dark);
+  --ml-ink-subtle: var(--ml-dark-subtle);
+  --ml-ink-raised: var(--ml-dark-subtle);
+}

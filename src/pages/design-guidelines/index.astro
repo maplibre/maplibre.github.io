@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PageRoot } from '@/views/RootBody';
+import View, { metadata } from '@/views/design-guidelines/Page';
+---
+
+<BaseLayout metadata={metadata}><PageRoot pathname={Astro.url.pathname} view={View} props={{}} /></BaseLayout>
