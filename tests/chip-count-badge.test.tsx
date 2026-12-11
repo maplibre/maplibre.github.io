@@ -1,14 +1,17 @@
-// The count on a filter chip ("2026 13" on News) is a small badge: a circle for one or two digits, a
-// round-ended pill for more, readable on every chip state. One rule (.ml-chip__n, ChipCount) for
-// every chip that shows a count: News categories and years, the ecosystem directory tabs on Products
-// and Plugins & tools, and the Make with MapLibre category pills on Plugins & tools.
+// The count on a filter chip ("2026 13" on News) is a small badge at the chip's rounded end: a circle
+// concentric with it for one or two digits, a round-ended pill for more, readable on every chip
+// state. One rule (.ml-chip__n, ChipCount) for every chip that shows a count: News categories and
+// years, the ecosystem directory tabs on Products and Plugins & tools, and the Make with MapLibre
+// category pills on Plugins & tools.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { CategoryNav, PostList } from '@/components/content/PostList';
 import { DirectoryStats } from '@/components/sections/DirectoryStats';
 import { EcosystemDirectory } from '@/components/sections/EcosystemDirectory';
+import { posts } from '@/content/site';
 import { PathnameContext } from '@/lib/navigation';
 
 const read = (p: string) => readFileSync(p, 'utf8');
@@ -41,10 +44,27 @@ describe('chip count badge', () => {
     expect(decl(badge, 'box-sizing')).toBe('border-box');
     expect(decl(badge, 'padding')).toMatch(/^0 \d+px$/);
     expect(decl(badge, 'line-height')).toBe('1');
-    // two 12 px semibold tabular digits are 16 px wide (measured in Chrome): they fit inside the
+    // two 11 px semibold tabular digits are 16 px wide (measured in Chrome): they fit inside the
     // min-width less the side padding, so "13" is a circle, not a pill
     const side = px(/^0 (\d+px)$/.exec(decl(badge, 'padding'))?.[1] ?? '');
     expect(px(decl(badge, 'min-width')) - 2 * side).toBeGreaterThanOrEqual(16);
+  });
+
+  it('sets its digits one step below the chip name: 11 px, its own token, smaller than every other text size', () => {
+    expect(decl(badge, 'font-size')).toBe('var(--ml-text-badge)');
+    // every text token's smallest value (a clamp's first argument, a rem or a px size), in px
+    const tokens = Object.fromEntries(
+      [...read('src/styles/tokens.css').matchAll(/(--ml-text-[a-z0-9]+):\s*([^;]+);/g)].map((m) => {
+        const v = /^(?:clamp\()?\s*([\d.]+)(rem|px)/.exec(m[2]);
+        return [m[1], v ? Number(v[1]) * (v[2] === 'rem' ? 16 : 1) : NaN];
+      }),
+    );
+    expect(Object.keys(tokens).length).toBeGreaterThan(10);
+    expect(tokens['--ml-text-badge']).toBe(11);
+    for (const [name, size] of Object.entries(tokens)) if (name !== '--ml-text-badge') expect(size).toBeGreaterThanOrEqual(12);
+    // the badge token is for the badge alone
+    const users = [...css.matchAll(/([^{}]*)\{[^}]*var\(--ml-text-badge\)/g)].map((m) => m[1].trim());
+    expect(users).toEqual(['.ml-chip__n']);
   });
 
   it('is centred and fits inside the 36 px chip, so the chip keeps its height', () => {
@@ -54,6 +74,22 @@ describe('chip count badge', () => {
     const chip = px(decl(rule('.ml-chip'), 'height'));
     expect(chip).toBe(36);
     expect(px(decl(badge, 'height'))).toBeLessThan(chip - 8);
+  });
+
+  it('sits at the chip end, concentric with it: the end padding plus border is the same inset as top and bottom', () => {
+    // inset = (chip height - badge height) / 2 on every side of the badge's rounded end
+    const inset = (36 - px(decl(badge, 'height'))) / 2;
+    expect(inset).toBe(5);
+    // News chips (1 px border) and the ecosystem tabs (no border): the badge is the last child
+    expect(px(decl(rule('.ml-chip:has(> .ml-chip__n:last-child)'), 'padding-inline-end')) + 1).toBe(inset);
+    expect(decl(rule('.ml-chip'), 'border')).toMatch(/^1px /);
+    expect(px(decl(rule('.ml-ecodir__tabs button:has(> .ml-chip__n:last-child)'), 'padding-inline-end'))).toBe(inset);
+    expect(decl(rule('.ml-ecodir__tabs button'), 'border')).toBe('');
+    // Make with MapLibre category pills: the badge leads, so the start padding is the inset
+    expect(decl(rule('.ml-dir-cats__item'), 'padding')).toBe(`0 14px 0 ${inset}px`);
+    // a chip with no count keeps its padding on both sides
+    expect(decl(rule('.ml-chip'), 'padding')).toBe('0 14px');
+    expect(decl(rule('.ml-ecodir__tabs button'), 'padding')).toBe('0 14px');
   });
 
   it('is a tint of the chip text colour, so it follows every chip state and section tone with no override', () => {
@@ -67,9 +103,15 @@ describe('chip count badge', () => {
     expect(decl(badge, 'color')).toBe('');
     expect(decl(badge, 'opacity')).toBe('');
     // no state- or context-specific badge rule that could fall out of step: the only selector that
-    // names the badge is the badge itself
-    const selectors = [...css.matchAll(/([^{}]*)\{/g)].map((m) => m[1].trim()).filter((s) => s.includes('ml-chip__n'));
-    expect(selectors).toEqual(['.ml-chip__n']);
+    // styles the badge is the badge itself; the others only move the chip's end padding (:has)
+    const selectors = [...css.matchAll(/([^{}]*)\{([^}]*)\}/g)]
+      .map((m) => [m[1].trim(), m[2]] as const)
+      .filter(([sel]) => sel.includes('ml-chip__n'));
+    expect(selectors.filter(([sel]) => !sel.includes(':has(')).map(([sel]) => sel)).toEqual(['.ml-chip__n']);
+    for (const [sel, body] of selectors.filter(([s]) => s.includes(':has('))) {
+      expect(sel).toMatch(/:has\(> \.ml-chip__n:last-child\)$/);
+      expect(body.trim()).toMatch(/^padding-inline-end:\s*\d+px;?$/);
+    }
   });
 
   it('is the only count style: every chip count is a ChipCount (no ml-ecodir__n or other copy)', () => {
@@ -78,6 +120,25 @@ describe('chip count badge', () => {
       (f) => /\}\s*<span className="ml-[a-z-]+__n">/.test(read(f)) || /<Tag>\{[\w.]*count\}<\/Tag>/i.test(read(f)),
     );
     expect(offenders).toEqual([]);
+  });
+
+  it('the ecosystem directory tabs take their fill from the section tone, so the count reads in paper and dark sections', () => {
+    // a fixed gray-50 fill made the tab (name and count) 1.4:1 in a dark section and invisible in a paper one
+    expect(decl(rule('.ml-ecodir__tabs button'), 'background')).toBe('var(--ml-bg-subtle)');
+  });
+
+  it('on News categories, News years and the ecosystem tabs the count is the last child, so the end padding applies', () => {
+    const wrap = (el: ReturnType<typeof createElement>) =>
+      renderToString(createElement(PathnameContext.Provider, { value: '/about/news/' }, el));
+    const html = [
+      wrap(createElement(CategoryNav, {})),
+      wrap(createElement(PostList, { posts })),
+      wrap(createElement(EcosystemDirectory)),
+    ].join('');
+    const badges = html.match(/class="ml-chip__n"/g)?.length ?? 0;
+    expect(badges).toBeGreaterThan(10);
+    // every badge is followed directly by the chip's closing tag
+    expect(html.match(/<span class="ml-chip__n">\d+<\/span><\/(?:a|button)>/g)?.length).toBe(badges);
   });
 
   it('the ecosystem directory tabs render their counts as ChipCount badges', () => {
@@ -98,6 +159,7 @@ describe('chip count badge', () => {
     );
     const items = html.split('class="ml-dir-cats__item"').slice(1);
     expect(items.length).toBeGreaterThan(1);
-    for (const item of items) expect(item.split('</a>')[0]).toMatch(/^[^]*?<span class="ml-chip__n">\d+<\/span>/);
+    // the count is the pill's first child: its start padding is the badge inset
+    for (const item of items) expect(item.split('</a>')[0]).toMatch(/^[^>]*><span class="ml-chip__n">\d+<\/span>/);
   });
 });

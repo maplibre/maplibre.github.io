@@ -149,6 +149,10 @@ export const SECTIONS: GuideSection[] = [
         level: 'should',
         text: 'Use chips (Inter Regular 13 px, 32 px tall, hairline outline) for lists of names; make them links only when each has its own page.',
       },
+      {
+        level: 'must',
+        text: 'A filter or tab chip that shows a count ends in a count badge (ChipCount): a 26 px circle, a pill for three or more digits, concentric with the chip’s rounded end and 5 px from its edge, in Inter Semibold --ml-text-badge (11 px) on the chip’s text colour at 16 %. A chip without a count keeps its padding on both sides.',
+      },
       { level: 'avoid', text: 'More than three tags on one item, and tags used as decoration.' },
     ],
     table: {

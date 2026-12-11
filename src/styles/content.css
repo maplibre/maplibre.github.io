@@ -225,22 +225,28 @@
   background: transparent;
   cursor: default;
 }
-/* The count after a chip's name (components/ui/Chip ChipCount): a circle for one or two digits, a
-   round-ended pill for more. It is a tint of the chip's own text colour, so it reads on the plain,
-   pressed, current and disabled chips and in dark sections with no per-state rule (text 5.2:1 or more
-   on every one of them). Two digits are 16 px wide, so 22 px less the side padding holds them: one or
-   two digits are a true circle. 22 px tall inside the 36 px chip: the chip keeps its height. */
+/* The count after a chip's name (components/ui/Chip ChipCount) sits at the chip's rounded end: a
+   26 px circle concentric with it, inset 5 px from the chip's outer edge on top, bottom and side
+   ((36 - 26) / 2), so the chip's end padding is that inset less its 1 px border. Three or more digits
+   are a round-ended pill anchored at the same end. The name keeps the normal 14 px padding and the
+   6 px gap before the badge; a chip with no count keeps 14 px both sides. The digits are 11 px
+   (--ml-text-badge), one step below the name. The fill is a tint of the chip's own text colour, so the
+   count reads on the plain, hovered, pressed, current and disabled chips in light, paper and dark
+   sections with no per-state rule (5.2:1 or more on every one). Every state keeps this size. */
+.ml-chip:has(> .ml-chip__n:last-child) {
+  padding-inline-end: 4px; /* without :has() support the chip keeps 14 px: the badge just sits further in */
+}
 .ml-chip__n {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 3px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
   border-radius: var(--ml-radius-pill);
   background: color-mix(in srgb, currentColor 16%, transparent);
-  font-size: var(--ml-text-micro);
+  font-size: var(--ml-text-badge);
   font-weight: var(--ml-weight-semibold);
   font-variant-numeric: tabular-nums;
   line-height: 1;

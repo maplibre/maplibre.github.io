@@ -108,6 +108,11 @@ export const SECTIONS: GuideSection[] = [
       head: ['Version', 'Date', 'Change'],
       rows: [
         [
+          '1.4',
+          '2026-12-11',
+          'Chip counts: a 26 px badge at the chip’s rounded end, concentric with it (a pill for three or more digits), in 11 px digits (--ml-text-badge, the one size below 12 px).',
+        ],
+        [
           '1.3',
           '2026-11-12',
           'One page per part; breadcrumbs on every page two or more levels deep; a five-group footer with a licence line; 12 px as the smallest text; 32 px touch targets; metallic sponsor tiers.',

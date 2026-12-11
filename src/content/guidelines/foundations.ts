@@ -473,7 +473,7 @@ export const SECTIONS: GuideSection[] = [
           [
             'Inter',
             'Chosen for the system',
-            'Alata has one weight and is too wide for small sizes. Inter is built for screens, has the weights the UI needs, reads well from 12 px up, the smallest size on the site and is neutral beside Alata. System fonts would change the look on every platform.',
+            'Alata has one weight and is too wide for small sizes. Inter is built for screens, has the weights the UI needs, reads well from 12 px up, the smallest running text on the site (only the digits of a chip count go to 11 px), and is neutral beside Alata. System fonts would change the look on every platform.',
           ],
           [
             'JetBrains Mono',
@@ -601,6 +601,7 @@ export const SECTIONS: GuideSection[] = [
             'none',
           ],
           ['Label (uppercase)', 'Inter', 'Semibold 600', '--ml-text-label', '12 px', '1.2', '--ml-tracking-caps'],
+          ['Chip count (digits only)', 'Inter', 'Semibold 600, tabular', '--ml-text-badge', '11 px', '1', 'none'],
           ['Code', 'JetBrains Mono', 'Regular 400', '--ml-text-small', '13–14 px', '1.6', 'none'],
         ],
       },

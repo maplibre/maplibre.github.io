@@ -119,7 +119,7 @@
   align-items: center;
   gap: 8px;
   height: 36px;
-  padding: 0 14px 0 6px;
+  padding: 0 14px 0 5px; /* the count badge leads: 5 px inset, concentric with the start (no border) */
   border-radius: var(--ml-radius-pill);
   font-size: var(--ml-text-small);
   font-weight: var(--ml-weight-medium);
@@ -1080,13 +1080,17 @@
   height: 36px;
   padding: 0 14px;
   border-radius: var(--ml-radius-pill);
-  background: var(--ml-gray-50);
+  background: var(--ml-bg-subtle); /* gray-50 in light sections; follows paper and dark ones */
   color: var(--ml-fg-secondary);
   font-size: var(--ml-text-small);
   font-weight: var(--ml-weight-semibold);
   transition:
     background-color var(--ml-duration-fast),
     color var(--ml-duration-fast);
+}
+/* the count badge at the tab's end (content.css .ml-chip__n): the end padding is the 5 px inset (no border) */
+.ml-ecodir__tabs button:has(> .ml-chip__n:last-child) {
+  padding-inline-end: 5px;
 }
 .ml-ecodir__tabs button:hover {
   color: var(--ml-fg);
