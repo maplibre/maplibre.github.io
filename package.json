@@ -34,7 +34,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
-    "astro-broken-links-checker": "^1.1.0",
+    "astro-broken-links-checker": "^1.1.1",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.0.1",
     "schema-dts": "^2.1.0"
