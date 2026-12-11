@@ -170,7 +170,7 @@ describe('satellite imagery: EOX Sentinel-2 cloudless 2016, CC BY 4.0', () => {
       expect(loaders).toEqual(['src/lib/maplibre.ts']);
     });
 
-    it('every map sets the compact control, or none (the off-screen capture map; the Studio adds its own)', () => {
+    it('every map sets the compact control, or none (the Home hero, the off-screen capture map; the Studio adds its own)', () => {
       const settings = files('src')
         .filter((f) => /\.tsx?$/.test(f))
         .flatMap((f) => [...read(f).matchAll(/attributionControl: ([^,\n]+(?:\})?)/g)].map((m) => `${f}: ${m[1].trim()}`))
@@ -178,10 +178,88 @@ describe('satellite imagery: EOX Sentinel-2 cloudless 2016, CC BY 4.0', () => {
         .filter((s) => !/gallery\/pages\.ts|studio\/codegen\/|^src\/lib\/maplibre\.ts/.test(s));
       expect(settings.length).toBeGreaterThan(12);
       for (const s of settings)
-        expect(s, s).toMatch(/: \{ compact: true \}$|^src\/components\/(exploded\/capture\.ts|studio\/useStudioMap\.ts): false$/);
-      expect(settings.filter((s) => s.endsWith(': false'))).toHaveLength(2);
+        expect(s, s).toMatch(
+          /: \{ compact: true \}$|^src\/components\/(exploded\/capture\.ts|studio\/useStudioMap\.ts|sections\/Hero\.tsx): false$/,
+        );
+      expect(settings.filter((s) => s.endsWith(': false'))).toHaveLength(3);
       // the Studio's own control takes the visitor's settings, compact by default
       expect(read('src/components/studio/config.ts')).toMatch(/attribution: \{ compact: true \}/);
+    });
+
+    // The site's rule: the Home hero map has no attribution control at any width; each tour step has its own
+    // footnote naming the sources that step shows, numbered right after the step's bold name
+    // ("3D terrain¹ · Matterhorn, Swiss Alps")
+    it('the Home hero has no attribution control, and each tour step has its own footnote', async () => {
+      expect(read('src/components/sections/Hero.tsx')).toMatch(/^\s*attributionControl: false,$/m);
+      expect(read('src/styles/home.css')).not.toMatch(/\.ml-hero \.maplibregl-ctrl/);
+      const { FOOTNOTES } = await import('@/content/footnotes');
+      const { STOPS } = await import('@/components/sections/heroTour');
+      const notes = STOPS.map((s) => (s as { note?: string }).note);
+      // one note per step, all different, all real footnotes, all listed (in tour order, first) on the Home page
+      expect(notes.every((n) => n && n in FOOTNOTES)).toBe(true);
+      expect(new Set(notes).size).toBe(STOPS.length);
+      const home = /const NOTES = \[([^\]]*)\]/.exec(read('src/views/Page.tsx'))![1];
+      expect(home.replace(/\s/g, '')).toMatch(new RegExp(`^${notes.map((n) => `'${n}'`).join(',')},`));
+      // each step's note names what that step shows (a source several steps show is named in each)
+      const src = read('src/content/footnotes.tsx');
+      const entry = (k: string) => {
+        const at = src.indexOf(`'${k}': (`);
+        return at < 0 ? '' : src.slice(at, src.indexOf('\n  ),', at)).replace(/\s+/g, ' ');
+      };
+      // every source the hero loads (augment() adds them; a new one fails here until it is credited) ...
+      const { augment } = await import('@/components/sections/heroStyle');
+      const base = {
+        version: 8,
+        sources: { openmaptiles: { type: 'vector' }, ne2_shaded: { type: 'raster' } },
+        layers: [],
+      } as never;
+      const CREDITS: Record<string, string[]> = {
+        openmaptiles: ['https://www.openstreetmap.org/copyright', 'https://www.openmaptiles.org/', 'https://openfreemap.org'],
+        ne2_shaded: ['Natural Earth shaded relief'],
+        'ml-terrain': ['Mapzen Terrain Tiles'],
+        'ml-hillshade': ['Mapzen Terrain Tiles'],
+        'ml-lights': ['Natural Earth populated places'],
+        'ml-earth': ['NASA Blue Marble', 'NASA Black Marble'],
+        'ml-vehicles': [],
+        'ml-route': [],
+      };
+      for (const mode of ['day', 'night'] as const)
+        expect(Object.keys(augment(base, mode).sources).sort(), mode).toEqual(Object.keys(CREDITS).sort());
+      // ... is named in every step's note: the caption switches at take-off and the previous stop's look (any stop: the
+      // tour can be played out of order) stays on screen until mid-flight, so any source can show under any caption
+      for (const s of STOPS)
+        for (const [k, cs] of Object.entries(CREDITS))
+          for (const c of cs) expect(entry((s as { note: string }).note), `${s.id} / ${k}: ${c}`).toContain(c);
+      // and each note leads with its own step, and names what is drawn only there
+      const OWN: Record<string, string[]> = {
+        globe: ['Globe projection:', 'A realistic globe'],
+        alps: ['3D terrain:', 'Lion ridge'],
+        nyc: ['3D buildings:', 'West Street'],
+        tokyo: ['Data-driven styling:', 'simulated'],
+      };
+      expect(Object.keys(OWN).sort()).toEqual(STOPS.map((s) => s.id).sort());
+      for (const s of STOPS) for (const c of OWN[s.id]) expect(entry((s as { note: string }).note), `${s.id}: ${c}`).toContain(c);
+      // the caption's number follows the stop: each stop's note is a different footnote
+      expect(STOPS.map((s) => `#fn-${(s as { note: string }).note}`)).toEqual(notes.map((n) => `#fn-${n}`));
+
+      // the caption: the bold step name, then (the very next element) its footnote number, then the place; the
+      // number's link names the step
+      const { createElement } = await import('react');
+      const { render, cleanup } = await import('@testing-library/react');
+      const { FootnoteScope } = await import('@/components/footnotes');
+      const { Hero } = await import('@/components/sections/Hero');
+      const { container } = render(createElement(FootnoteScope, { keys: notes as never, children: createElement(Hero) }));
+      const place = container.querySelector('.ml-hero__place')!;
+      const [name, ref] = [...place.children];
+      expect(name.tagName).toBe('SPAN');
+      expect(name.textContent).toBe(STOPS[0].feature);
+      expect(ref.matches('sup.ml-fnref')).toBe(true);
+      expect(place.children).toHaveLength(2);
+      const a = ref.querySelector('a')!;
+      expect(a.getAttribute('href')).toBe(`#fn-${notes[0]}`);
+      expect(a.getAttribute('aria-label')).toBe(`Note 1: sources for ${STOPS[0].feature}`);
+      expect(place.textContent).toBe(`${STOPS[0].feature}1 · ${STOPS[0].place}`);
+      cleanup();
     });
 
     it('nothing on the site opens a credit itself: no satellite step, demo or style rule does', () => {

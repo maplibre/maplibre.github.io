@@ -972,15 +972,23 @@ a.ml-stat-strip__item:hover .ml-stat-strip__k {
   grid-template-columns: 18px minmax(0, 1fr);
   scroll-margin-top: calc(var(--ml-nav-height) + 24px);
 }
-.ml-footnotes__list li:target p {
-  color: var(--ml-fg);
+/* One colour and one size for every part of every note (text, numbers, links, bold), set on the strip above; links are
+   told apart by their underline, which thickens on hover */
+.ml-footnotes__list :is(li, p, a, span, strong, b, em, i, small, abbr, code, sup) {
+  color: inherit;
+  font-size: inherit;
 }
 .ml-footnotes__list a {
-  color: var(--ml-fg-secondary);
   text-decoration-line: underline;
 }
 .ml-footnotes__list a:hover {
-  color: var(--ml-fg);
+  text-decoration-thickness: 2px;
+}
+/* The note a footnote number jumped to is outlined (no change of colour or size) */
+.ml-footnotes__list li:target {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 /* The footnote mark sits right after its figure, level with its top. The note is laid over the item
    (same grid cell, same padding) with invisible copies of the figure and label, so the mark follows

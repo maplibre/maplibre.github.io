@@ -12,6 +12,7 @@ import { easeInOutQuad, easeOutCubic, lerp } from '@/lib/ease';
 import { subsolarPoint } from '@/lib/sun';
 import { lengths, profileAt, railHeading, routeTo, smoothPath, smoothProfile } from '@/lib/trail';
 import { TRAILS, type Trail } from './heroTrails';
+import type { FootnoteKey } from '@/content/footnotes';
 
 export type Mode = 'night' | 'day';
 
@@ -38,6 +39,8 @@ export interface Stop {
   id: string;
   feature: string;
   place: string;
+  /** The page footnote naming the sources this stop shows; the caption's footnote number links to it. */
+  note: FootnoteKey;
   mode: Mode;
   hold: number;
   camera: { center: [number, number]; zoom: number; pitch: number; bearing: number };
@@ -48,6 +51,7 @@ export interface Stop {
 export const STOPS: Stop[] = [
   {
     id: 'globe',
+    note: 'hero-globe',
     feature: 'Globe projection',
     place: 'Earth, lit as it is right now',
     // Dark style: the night side's city lights glow on it, the day side reads as lit by the Sun.
@@ -58,6 +62,7 @@ export const STOPS: Stop[] = [
   },
   {
     id: 'alps',
+    note: 'hero-terrain',
     feature: '3D terrain',
     place: 'Matterhorn, Swiss Alps',
     mode: 'day',
@@ -67,6 +72,7 @@ export const STOPS: Stop[] = [
   },
   {
     id: 'nyc',
+    note: 'hero-buildings',
     feature: '3D buildings',
     place: 'Lower Manhattan, New York',
     mode: 'day',
@@ -76,6 +82,7 @@ export const STOPS: Stop[] = [
   },
   {
     id: 'tokyo',
+    note: 'hero-data',
     feature: 'Data-driven styling',
     place: 'Shinjuku, Tokyo',
     mode: 'night',

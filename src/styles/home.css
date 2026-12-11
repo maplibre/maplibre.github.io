@@ -232,10 +232,6 @@
   color: var(--ml-white);
   font-weight: var(--ml-weight-semibold);
 }
-/* The credits (the ⓘ control): above the dock, which is up to 69 px tall from 28 px up, so an opened panel clears it */
-.ml-hero .maplibregl-ctrl-bottom-right {
-  bottom: 92px;
-}
 @media (max-width: 760px) {
   .ml-hero {
     --hero-copy-bottom: 120px;
@@ -250,11 +246,6 @@
     min-width: 32px;
   }
   .ml-hero__place {
-    display: none;
-  }
-  /* No room for the credits panel here: opened, it would cover the dock or the copy above it, so the hero map's
-     credits are the page footnote's alone at this width */
-  .ml-hero .maplibregl-ctrl-bottom-right {
     display: none;
   }
 }
@@ -2183,6 +2174,16 @@
 }
 .ml-hero__placewrap .ml-hero__place {
   margin-right: 0;
+}
+/* The stop's footnote number, right after its bold name: white, with a larger hit area */
+.ml-hero__place .ml-fnref {
+  margin: 0 0 0 1px;
+}
+.ml-hero__place .ml-fnref a {
+  display: inline-block;
+  padding: 6px;
+  margin: -6px;
+  color: var(--ml-white);
 }
 /* Hero: the "use ⌘ + scroll to zoom" hint sits at the bottom as a small pill, without dimming the globe */
 .ml-hero .maplibregl-cooperative-gesture-screen {

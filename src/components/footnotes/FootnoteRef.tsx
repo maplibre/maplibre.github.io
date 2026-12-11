@@ -13,14 +13,14 @@ export function FootnoteScope({ keys, children }: { keys: readonly FootnoteKey[]
 }
 
 /** Small superscript number linking to the note at the bottom of the page. Renders nothing outside a scope. */
-export function FootnoteRef({ k }: { k: FootnoteKey }) {
+export function FootnoteRef({ k, label }: { k: FootnoteKey; label?: string }) {
   const keys = useContext(Scope);
   const i = keys.indexOf(k);
   if (i === -1) return null;
   const n = i + 1;
   return (
     <sup className="ml-fnref">
-      <a href={`#fn-${k}`} aria-label={`Note ${n}: sources and details`}>
+      <a href={`#fn-${k}`} aria-label={label ? `Note ${n}: ${label}` : `Note ${n}: sources and details`}>
         {n}
       </a>
     </sup>

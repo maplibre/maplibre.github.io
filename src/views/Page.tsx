@@ -18,7 +18,16 @@ import { FootnoteRef, FootnoteScope, Footnotes } from '@/components/footnotes';
 /** Homepage footnotes cover data credits and logo use only; other asides belong in captions. */
 const STYLE_DARK = STYLE.dark;
 
-const NOTES = ['hero-map', 'trusted', 'github-live', 'gallery-imagery', 'sponsor-logos'] as const;
+const NOTES = [
+  'hero-globe',
+  'hero-terrain',
+  'hero-buildings',
+  'hero-data',
+  'trusted',
+  'github-live',
+  'gallery-imagery',
+  'sponsor-logos',
+] as const;
 
 export const metadata = {
   alternates: { canonical: '/' },

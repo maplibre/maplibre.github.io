@@ -16,13 +16,71 @@ export const FOOTNOTES = {
       <SmartLink href="https://www.openmaptiles.org/">OpenMapTiles</SmartLink>; vector tiles by{' '}
       <SmartLink href="https://openfreemap.org">OpenFreeMap</SmartLink>; terrain from{' '}
       <SmartLink href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</SmartLink> on AWS
-      Open Data; city lights derived from Natural Earth populated places. On the globe, the Sun is placed where it is at the
-      moment you open the page. Globe imagery:{' '}
+      Open Data; Natural Earth shaded relief; city lights derived from Natural Earth populated places. On the globe, the Sun is
+      placed where it is at the moment you open the page. Globe imagery:{' '}
       <SmartLink href="https://earthobservatory.nasa.gov/features/BlueMarble">NASA Blue Marble</SmartLink> by day and{' '}
       <SmartLink href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble</SmartLink> city lights (2016) by
       night, via NASA GIBS. The day-and-night globe is inspired by and adapted from{' '}
       <SmartLink href="https://makewithmaplibre.com/globe/">“A realistic globe”</SmartLink> by Birk Skyum, Make with MapLibre (CC
       BY 4.0). Vehicles shown on the data-driven styling stop are simulated and do not represent live traffic.
+    </>
+  ),
+  // The Home hero's tour, one note per stop (heroTour.ts STOPS[].note): what that stop shows, then what can still be on
+  // screen from the flight in (the caption switches at take-off; the previous stop's look stays until mid-flight).
+  'hero-globe': (
+    <>
+      Globe projection: a live MapLibre GL JS map, not a video. The Earth is{' '}
+      <SmartLink href="https://earthobservatory.nasa.gov/features/BlueMarble">NASA Blue Marble</SmartLink> by day and{' '}
+      <SmartLink href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble</SmartLink> city lights (2016) by
+      night, via NASA GIBS; the Sun is placed where it is at the moment you open the page. The day-and-night globe is inspired by
+      and adapted from <SmartLink href="https://makewithmaplibre.com/globe/">“A realistic globe”</SmartLink> by Birk Skyum, Make
+      with MapLibre (CC BY 4.0). Map data ©{' '}
+      <SmartLink href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</SmartLink> (ODbL), ©{' '}
+      <SmartLink href="https://www.openmaptiles.org/">OpenMapTiles</SmartLink>; vector tiles by{' '}
+      <SmartLink href="https://openfreemap.org">OpenFreeMap</SmartLink>. On the flight in, what the previous stop showed can stay
+      on screen for a few seconds: its terrain and relief (Mapzen Terrain Tiles), Natural Earth shaded relief, or city lights
+      derived from Natural Earth populated places.
+    </>
+  ),
+  'hero-terrain': (
+    <>
+      3D terrain: elevation and relief shading from{' '}
+      <SmartLink href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</SmartLink> on AWS
+      Open Data; Natural Earth shaded relief on the way down. Map data ©{' '}
+      <SmartLink href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</SmartLink> (ODbL), ©{' '}
+      <SmartLink href="https://www.openmaptiles.org/">OpenMapTiles</SmartLink>; vector tiles by{' '}
+      <SmartLink href="https://openfreemap.org">OpenFreeMap</SmartLink>. The red trail follows the Lion ridge, traced from the
+      Swiss–Italian border in OpenStreetMap and simplified. On the flight in, the Earth is{' '}
+      <SmartLink href="https://earthobservatory.nasa.gov/features/BlueMarble">NASA Blue Marble</SmartLink> by day and{' '}
+      <SmartLink href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble</SmartLink> city lights (2016) by
+      night, via NASA GIBS, and what the previous stop showed can stay on screen for a few seconds: its terrain and relief (Mapzen
+      Terrain Tiles), Natural Earth shaded relief, or city lights derived from Natural Earth populated places.
+    </>
+  ),
+  'hero-buildings': (
+    <>
+      3D buildings: building shapes and heights from OpenStreetMap via OpenMapTiles; Natural Earth shaded relief on the way down.
+      Map data © <SmartLink href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</SmartLink> (ODbL), ©{' '}
+      <SmartLink href="https://www.openmaptiles.org/">OpenMapTiles</SmartLink>; vector tiles by{' '}
+      <SmartLink href="https://openfreemap.org">OpenFreeMap</SmartLink>. The route up West Street is an OSRM driving route over
+      OpenStreetMap, computed once. On the flight in, the Earth is{' '}
+      <SmartLink href="https://earthobservatory.nasa.gov/features/BlueMarble">NASA Blue Marble</SmartLink> by day and{' '}
+      <SmartLink href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble</SmartLink> city lights (2016) by
+      night, via NASA GIBS, and what the previous stop showed can stay on screen for a few seconds: its terrain and relief (Mapzen
+      Terrain Tiles), Natural Earth shaded relief, or city lights derived from Natural Earth populated places.
+    </>
+  ),
+  'hero-data': (
+    <>
+      Data-driven styling: roads coloured by their OpenStreetMap class, and city lights derived from Natural Earth populated
+      places. Map data © <SmartLink href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</SmartLink> (ODbL),
+      © <SmartLink href="https://www.openmaptiles.org/">OpenMapTiles</SmartLink>; vector tiles by{' '}
+      <SmartLink href="https://openfreemap.org">OpenFreeMap</SmartLink>. The vehicles are simulated and do not represent live
+      traffic. On the flight in, the Earth is{' '}
+      <SmartLink href="https://earthobservatory.nasa.gov/features/BlueMarble">NASA Blue Marble</SmartLink> by day and{' '}
+      <SmartLink href="https://earthobservatory.nasa.gov/features/NightLights">NASA Black Marble</SmartLink> city lights (2016) by
+      night, via NASA GIBS, and what the previous stop showed can stay on screen for a few seconds: its terrain and relief (Mapzen
+      Terrain Tiles), Natural Earth shaded relief, or city lights derived from Natural Earth populated places.
     </>
   ),
   'github-live': (

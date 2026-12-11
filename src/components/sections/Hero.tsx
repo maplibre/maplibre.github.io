@@ -66,6 +66,7 @@ import {
   summitFlag,
 } from './heroStyle';
 import { MapFrame } from '@/components/maps/MapFrame';
+import { FootnoteRef } from '@/components/footnotes';
 import { Pause, Play, Reset } from '@/components/site/Icons';
 
 export function Hero() {
@@ -117,8 +118,8 @@ export function Hero() {
       cooperativeGestures: true,
       // Arrow keys and space scroll the page here (the hero is a showcase, not a map tool).
       keyboard: false,
-      // The credits: the ⓘ control (folded until the visitor opens it) and the page footnotes (content/footnotes.tsx).
-      attributionControl: { compact: true },
+      // No credits control on the hero map at any width: its credits are the page footnote (content/footnotes.tsx).
+      attributionControl: false,
       transformStyle: (_prev, next) => augment(next, modeRef.current, tour),
     });
     // Keep the globe clear of the headline: above it on phones, to the right of it on wider screens.
@@ -665,8 +666,11 @@ export function Hero() {
           </button>
         </div>
         <div className="ml-hero__placewrap">
+          {/* The hero map has no attribution control: each stop's credits are its own footnote, numbered right after
+              the stop's bold name; the number's link names the stop */}
           <p className="ml-hero__place" aria-live={playing ? 'off' : 'polite'}>
-            <span>{stop.feature}</span> · {stop.place}
+            <span>{stop.feature}</span>
+            <FootnoteRef k={stop.note} label={`sources for ${stop.feature}`} /> · {stop.place}
           </p>
         </div>
       </div>
