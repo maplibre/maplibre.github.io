@@ -1,0 +1,48 @@
+{
+  "sargunv": {
+    "login": "sargunv",
+    "name": "Sargun Vohra",
+    "company": null,
+    "location": "Seattle, occupied Duwamish territory",
+    "bio": "Free Palestine 🇵🇸",
+    "readme": "## Hi there 👋\n\n### I maintain\n\n- [MapLibre Compose](https://github.com/maplibre/maplibre-compose): Interactive vector maps for Compose Multiplatform\n- [Spatial-K](https://github.com/maplibre/spatial-k): Kotlin Multiplatform utilities for geospatial data\n- [PokeKotlin](https://github.com/pokeapi/pokekotlin): Kotlin Multiplatform client for PokeApi\n- [BTW Community Infra](https://github.com/BTW-Community/Infrastructure): Forum, wiki, and core web infrastructure for the Better Than Wolves community\n"
+  },
+  "nyurik": {
+    "login": "nyurik",
+    "name": "Yuri Astrakhan",
+    "company": "Rivian",
+    "location": "NYC",
+    "bio": "MapLibre & OxiBUS founder. Focus on FOSS maps, Rust, OSM, dataviz, Wikipedia. Principal engineer at RivianVW-Tech building EV cars"
+  },
+  "stefankarschti": {
+    "login": "stefankarschti",
+    "name": "Stefan Karschti",
+    "company": "Idevtm Software",
+    "location": "Romania",
+    "bio": "Geospatial Software Architect | Graphics Engineer"
+  },
+  "louwers": {
+    "login": "louwers",
+    "name": "Bart Louwers",
+    "company": null,
+    "location": "Germany, Europe",
+    "bio": "Maintainer @Maplibre Native",
+    "readme": "\n![louwers](https://github.com/user-attachments/assets/35699b9a-8c74-4837-9216-7490fb09a735)\n\n<!--\n**louwers/louwers** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.\n\nHere are some ideas to get you started:\n\n- 🔭 I’m currently working on ...\n- 🌱 I’m currently learning ...\n- 👯 I’m looking to collaborate on ...\n- 🤔 I’m looking for help with ...\n- 💬 Ask me about ...\n- 📫 How to reach me: ...\n- 😄 Pronouns: ...\n- ⚡ Fun fact: ...\n-->\n"
+  },
+  "HarelM": {
+    "login": "HarelM",
+    "name": "Harel M",
+    "company": "Mapeak",
+    "location": null,
+    "bio": "Mapeak co-founder, entrepreneur and open source advocate",
+    "readme": "## Hi there 👋\n\nMy name is Harel Mazor,\nIf you are reading this it might mean you would like to know more about me, my past experience and what I'm currently working on.\nThat's great!\n\nI ❤️ open source, and I try to contribute back to every open source library I use.\nEither by opening a PRs to fix things, improve stuff, add a feature or at least report issues I find when I'm using these great pieces of software.\n\nI try to keep [my Linked In profile](https://www.linkedin.com/in/harel-mazor-1298b139/) up-to-date, so I enocouraghe you to take a look there.\nIt has my current job, the projects I do, videos of lectures I did and other cool stuff.\nDM me there if you'd like to talk more!\n\nI also write from time to time on Medium, so you can check [my articles there](https://medium.com/@harel.mazor).\n"
+  },
+  "birkskyum": {
+    "login": "birkskyum",
+    "name": "Birk Skyum",
+    "company": null,
+    "location": "Zürich, Switzerland 🇨🇭",
+    "bio": "@maplibre Co-founder and 3D Graphics Engineer | WebGPU/WAsm | @TanStack Start/Router Maintainer | @solidjs Maintainer",
+    "readme": "  \n"
+  }
+}

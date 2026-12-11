@@ -1,14 +1,23 @@
 import { SectionBar } from '@/components/site/SectionNav';
 import type { PageMetadata as Metadata } from '@/lib/seo';
-import Link from '@/components/ui/Link';
 import { notFound } from '@/lib/navigation';
 import { formatDate, people, personSlugs, postsByAuthor } from '@/content/site';
 import { Prose } from '@/components/content/Prose';
 import { PeopleGrid } from '@/components/content/PeopleGrid';
 import { avatarSrc } from '@/lib/avatars';
-import { ArrowRight, ArrowUpRight } from '@/components/site/Icons';
+import { ArrowUpRight } from '@/components/site/Icons';
 import { SmartLink, ArrowLink } from '@/components/ui';
 import { newsPostHref } from '@/content/links';
+import { LEADER_COPY, bioParagraphs } from '@/content/leadership';
+import { WritingList } from '@/components/content/WritingList';
+
+/** The profile links with the election post placed right after Slack (or last, without Slack). */
+function withElectionPost(links: { label: string; href: string }[], href?: string) {
+  if (!href) return links;
+  const post = { label: 'Election post', href };
+  const at = links.findIndex((l) => l.label === 'Slack');
+  return at < 0 ? [...links, post] : [...links.slice(0, at + 1), post, ...links.slice(at + 1)];
+}
 
 export function generateStaticParams() {
   return personSlugs.map((person) => ({ person }));
@@ -34,7 +43,11 @@ export default function PersonPage({ params }: { params: { person: string } }) {
   const isBoardAccount = person === 'maplibre-board';
   const { role } = isBoardAccount ? { role: 'Posts published by the Governing Board' } : roleOf(person);
   const articles = postsByAuthor(person);
-  const bio = p.html.includes('<h2>Articles</h2>') ? '' : p.html;
+  // Board and Team pages show their curated write-up (content/leadership.ts) and election post;
+  // everyone else keeps the profile as imported from maplibre.org
+  const leader = [...people.board, ...people.team].some((x) => x.slug === person) ? LEADER_COPY[person] : undefined;
+  const bio = leader ? '' : p.html.includes('<h2>Articles</h2>') ? '' : p.html;
+  const links = withElectionPost(p.links, leader?.electionPost?.href);
   const others = [
     ...people.board.map((b) => ({ ...b, position: b.position || people.profiles[b.slug]?.position || 'Governing Board' })),
     ...people.team,
@@ -63,9 +76,9 @@ export default function PersonPage({ params }: { params: { person: string } }) {
             <div className="ml-bio-hero__text">
               <h1 className="ml-bio-hero__name">{p.name}</h1>
               <p className="ml-bio-hero__role">{role}</p>
-              {p.links.length > 0 && (
+              {links.length > 0 && (
                 <ul className="ml-bio-hero__links">
-                  {p.links.map((l) => (
+                  {links.map((l) => (
                     <li key={l.href}>
                       <SmartLink href={l.href}>
                         {l.label} <ArrowUpRight size={12} />
@@ -79,6 +92,18 @@ export default function PersonPage({ params }: { params: { person: string } }) {
         </div>
       </section>
 
+      {leader && leader.bio.length > 0 && (
+        <section className="ml-section ml-bio-body" data-nav-theme="light">
+          <div className="ml-container ml-container--text">
+            <div className="ml-bio-writeup">
+              {bioParagraphs(leader).map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {bio && (
         <section className="ml-section ml-bio-body" data-nav-theme="light">
           <div className="ml-container ml-container--text">
@@ -88,42 +113,15 @@ export default function PersonPage({ params }: { params: { person: string } }) {
       )}
 
       {articles.length > 0 && (
-        <section className="ml-section" data-theme="paper" data-nav-theme="light">
+        <section className="ml-section ml-writing" data-theme="paper" data-nav-theme="light" aria-labelledby="writing-heading">
           <div className="ml-container ml-container--text">
-            <h2 className="ml-h3" style={{ marginBottom: 16 }}>
+            <h2 className="ml-h3" id="writing-heading" style={{ marginBottom: 16 }}>
               Writing · {articles.length}
             </h2>
-            <ul className="ml-list-rows">
-              {articles.slice(0, 12).map((a) => (
-                <li key={a.slug}>
-                  <Link href={newsPostHref(a.slug)} className="ml-list-row">
-                    <span className="ml-muted ml-small">{formatDate(a.date)}</span>
-                    <span className="ml-list-row__title">{a.title}</span>
-                    <span className="ml-list-row__meta">
-                      <ArrowRight size={14} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            {articles.length > 12 && (
-              <details className="ml-more-rows">
-                <summary>Show {articles.length - 12} more</summary>
-                <ul className="ml-list-rows">
-                  {articles.slice(12).map((a) => (
-                    <li key={a.slug}>
-                      <Link href={newsPostHref(a.slug)} className="ml-list-row">
-                        <span className="ml-muted ml-small">{formatDate(a.date)}</span>
-                        <span className="ml-list-row__title">{a.title}</span>
-                        <span className="ml-list-row__meta">
-                          <ArrowRight size={14} />
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
+            <WritingList
+              label={`Writing by ${p.name}`}
+              rows={articles.map((a) => ({ slug: a.slug, href: newsPostHref(a.slug), date: formatDate(a.date), title: a.title }))}
+            />
           </div>
         </section>
       )}

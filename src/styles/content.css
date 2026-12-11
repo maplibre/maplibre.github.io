@@ -1007,6 +1007,86 @@
   line-height: 1.55;
   color: var(--ml-fg);
 }
+/* Board and Team bios (content/leadership.ts): the body face in two sizes, a larger lead (h3, larger
+   than the body size at every width) and the rest at the body size */
+.ml-bio-writeup {
+  font-size: var(--ml-text-body);
+  line-height: 1.75;
+  color: var(--ml-fg-secondary);
+}
+.ml-bio-writeup > p:first-child {
+  font-size: var(--ml-text-h3);
+  line-height: 1.55;
+  color: var(--ml-fg);
+}
+.ml-bio-writeup p + p {
+  margin-top: 1em;
+}
+/* A person's Writing list, five posts a page (components/content/WritingList.tsx) */
+.ml-writing-list {
+  scroll-margin-top: calc(var(--ml-nav-height) + 64px);
+}
+.ml-writing-list > li[hidden] {
+  display: none;
+}
+.ml-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+.ml-pager ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ml-pager button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--ml-radius-pill);
+  border: 1px solid var(--ml-border);
+  background: var(--ml-bg);
+  color: var(--ml-fg);
+  font: inherit;
+  font-size: var(--ml-text-small);
+  font-weight: var(--ml-weight-medium);
+  cursor: pointer;
+}
+.ml-pager button:hover:not([aria-disabled='true']) {
+  background: var(--ml-gray-50);
+}
+.ml-pager button:focus-visible {
+  outline: 2px solid var(--ml-accent);
+  outline-offset: 2px;
+}
+.ml-pager button[aria-current='page'] {
+  background: var(--ml-fg);
+  border-color: var(--ml-fg);
+  color: var(--ml-bg);
+}
+.ml-pager button[aria-disabled='true'] {
+  color: var(--ml-fg-muted);
+  cursor: default;
+}
+@media (max-width: 480px) {
+  .ml-pager [data-dir] {
+    flex: 1 1 calc(50% - 4px);
+  }
+  .ml-pager ol {
+    order: -1;
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
 .ml-bio-more__head {
   display: flex;
   justify-content: space-between;
