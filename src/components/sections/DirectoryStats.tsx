@@ -1,5 +1,6 @@
 import { makewith } from '@/content/makewith';
-import { Section, SectionHeader, SmartLink, StatStrip, Tag } from '@/components/ui';
+import { Section, SectionHeader, SmartLink, StatStrip } from '@/components/ui';
+import { ChipCount } from '@/components/ui/Chip';
 import { links } from '@/content/links';
 import { FootnoteRef } from '@/components/footnotes';
 import { ArrowUpRight } from '@/components/site/Icons';
@@ -35,7 +36,7 @@ export function DirectoryStats({ theme = 'light' }: { theme?: 'light' | 'paper' 
       <div className="ml-dir-cats">
         {makewith.categories.slice(0, 10).map((cat) => (
           <SmartLink key={cat.slug} href={`${MW}/products/category/${cat.slug}/`} className="ml-dir-cats__item">
-            <Tag>{cat.count}</Tag> {cat.name} <ArrowUpRight size={12} />
+            <ChipCount>{cat.count}</ChipCount> {cat.name} <ArrowUpRight size={12} />
           </SmartLink>
         ))}
       </div>

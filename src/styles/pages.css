@@ -1095,10 +1095,6 @@
   background: var(--ml-fg);
   color: var(--ml-bg);
 }
-.ml-ecodir__n {
-  font-weight: var(--ml-weight-medium);
-  opacity: 0.8;
-}
 .ml-ecodir__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

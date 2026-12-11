@@ -225,9 +225,25 @@
   background: transparent;
   cursor: default;
 }
+/* The count after a chip's name (components/ui/Chip ChipCount): a circle for one or two digits, a
+   round-ended pill for more. It is a tint of the chip's own text colour, so it reads on the plain,
+   pressed, current and disabled chips and in dark sections with no per-state rule (text 5.2:1 or more
+   on every one of them). Two digits are 16 px wide, so 22 px less the side padding holds them: one or
+   two digits are a true circle. 22 px tall inside the 36 px chip: the chip keeps its height. */
 .ml-chip__n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border-radius: var(--ml-radius-pill);
+  background: color-mix(in srgb, currentColor 16%, transparent);
   font-size: var(--ml-text-micro);
   font-weight: var(--ml-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 .ml-postrow {
   display: grid;

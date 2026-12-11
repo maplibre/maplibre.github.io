@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ecosystem, maintainerLabel } from '@/content/projects';
 import { Tag, ArrowLink, Card } from '@/components/ui';
 import { ArrowUpRight } from '@/components/site/Icons';
+import { ChipCount } from '@/components/ui/Chip';
 
 const ORDER = ['Mobile', 'Web', 'Desktop', 'Tools', 'Directory', 'Research'];
 const CATEGORIES = ['All', ...ORDER.filter((c) => ecosystem.some((e) => e.category === c))];
@@ -26,7 +27,7 @@ export function EcosystemDirectory({ limit, more }: { limit?: number; more?: { h
           const n = c === 'All' ? ecosystem.length : ecosystem.filter((e) => e.category === c).length;
           return (
             <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>
-              {c} <span className="ml-ecodir__n">{n}</span>
+              {c} <ChipCount>{n}</ChipCount>
             </button>
           );
         })}
