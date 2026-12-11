@@ -77,6 +77,15 @@ jobs:
           name: dist
           path: dist
 
+      # Cloudflare Pages rejects the whole deploy if any file exceeds 25 MiB.
+      # The preview omits such files instead; GitHub Pages still serves them.
+      - name: Drop files over the Cloudflare Pages size limit
+        run: |
+          find dist -type f -size +25M -print -delete | while read -r file; do
+            echo "::warning file=$file::Preview omits $file (over 25 MiB)"
+            echo "- Preview omits \`$file\` (over 25 MiB)" >> "$GITHUB_STEP_SUMMARY"
+          done
+
       - name: Deploy to Cloudflare Pages
         id: deploy
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
