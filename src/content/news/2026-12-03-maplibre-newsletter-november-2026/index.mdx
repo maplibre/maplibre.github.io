@@ -1,0 +1,555 @@
+---
+title: "MapLibre Newsletter November 2026"
+date: "2026-12-03"
+categories: ["newsletter"]
+authors:
+  [
+    ramya-ragupathy,
+    bart-louwers,
+    harel-mazor,
+    joscha-eckert,
+    frank-elsinga,
+    birk-skyum,
+    nikko-vellios,
+  ]
+draft: false
+---
+
+import { Image } from "astro:assets";
+import Announcement from "../../../components/Announcement.astro";
+import ContributorGrid from "../../../components/ContributorGrid.astro";
+import fillRoundedCornerVideo from "./fill-rounded-corner.mp4";
+import fillRoundedCornerInterpolation from "./fill-rounded-corner-interpolation.png";
+import terrainBanner from "./maplibre-3d-terrain-banner.png";
+import terrainVideo from "./terrain-3d-app.mp4";
+import blendModes from "./blend-modes.png";
+import martinCatalog from "./martin-tiles-catalog.png";
+import martinStyleEditor from "./martin-style-editor.jpg";
+import martinStaticImageEditor from "./martin-static-image-editor.jpg";
+import martinMonaco from "./martin-monaco.jpg";
+import mltHamburg from "./mlt-hamburg-city-model.png";
+
+Welcome to the November 2026 edition of the MapLibre newsletter!
+
+One theme that ran through this month was 3D. MapLibre Native's 3D terrain took big steps forward, MapLibre Tiles can now carry entire 3D city models, and the Style Spec has a full slate of immersive 3D proposals open for input. GL JS shipped blend modes, letting layers mix into the map like in design tools. And we welcomed two new projects to the MapLibre family: mln-rs and flutter-maplibre.
+
+Read on for more updates!
+
+## 📱 MapLibre Native
+
+### 3D Terrain
+
+<div style={{ maxWidth: "760px", margin: "1rem auto", padding: "0 0.75rem" }}>
+  <Image
+    src={terrainBanner}
+    width={1500}
+    alt="MapLibre Native 3D terrain: a terrain mesh turning into a rendered map"
+    style={{
+      width: "100%",
+      height: "auto",
+      display: "block",
+      borderRadius: "6px",
+    }}
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
+3D terrain is one of the most requested features for MapLibre Native, and it's a complex one: the [terrain branch](https://github.com/maplibre/maplibre-native/pull/4190) is now over 40,000 lines of code and 300+ commits. The effort is led by [Nikko Vellios](https://github.com/nickvellios) of VectorTopo, with 105 PRs merged into the branch in November alone.
+
+The branch has come a long way this month. Crashes and hangs are fixed, and most layer types now drape onto terrain across Metal, OpenGL, Vulkan and WebGPU. Rendering is much faster too: one test on an iPhone went from about 31-34 fps to 119 fps. Several of these fixes also landed in `main`, so every MapLibre Native map benefits.
+
+It's already in real use. Nikko's team has removed MapLibre GL JS from their mobile app entirely, so beta testers in their app now use native 3D terrain only:
+
+<div style={{ maxWidth: "360px", margin: "1rem auto", padding: "0 0.75rem" }}>
+  <video
+    src={terrainVideo}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
+    aria-label="MapLibre Native 3D terrain running in a mobile app"
+    style={{
+      width: "100%",
+      height: "auto",
+      display: "block",
+      borderRadius: "6px",
+      border: "1px solid #30363d",
+    }}
+  />
+</div>
+
+<Announcement>
+  Nikko will share the full story in an upcoming blog post: how the work got
+  here, what changed, and what's next. Stay tuned! In the meantime, testing and
+  contributions are very welcome. Follow along on the [terrain
+  PR](https://github.com/maplibre/maplibre-native/pull/4190).
+</Announcement>
+
+### Other highlights
+
+- Support for `fill-rounded-corner-distance` landed this month, which rounds the corners of fill polygons. Thanks to [Alex Cristici](https://github.com/alexcristici) for implementing it. Alex is now bringing the same idea to line intersections in [#5105](https://github.com/maplibre/maplibre-native/pull/5105), which will introduce a new `line-intersection-rounded-corner-distance` property (proposal coming soon).
+
+<div
+  style={{
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "1rem",
+    justifyContent: "center",
+    margin: "1rem auto",
+    padding: "0 0.75rem",
+    maxWidth: "760px",
+  }}
+>
+  <figure style={{ flex: "1 1 280px", maxWidth: "360px", margin: 0, textAlign: "center" }}>
+    <video
+      src={fillRoundedCornerVideo}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      aria-label="fill-rounded-corner-distance in action"
+      style={{ width: "100%", height: "auto", display: "block", borderRadius: "6px", border: "1px solid #30363d" }}
+    />
+    <figcaption style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#8b949e", fontStyle: "italic" }}>
+      <code>fill-rounded-corner-distance</code> in action
+    </figcaption>
+  </figure>
+
+  <figure style={{ flex: "1 1 280px", maxWidth: "360px", margin: 0, textAlign: "center" }}>
+    <Image
+      src={fillRoundedCornerInterpolation}
+      width={720}
+      alt="Street map with rounded corners where streets meet"
+      style={{ width: "100%", height: "auto", display: "block", borderRadius: "6px", border: "1px solid #30363d" }}
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#8b949e", fontStyle: "italic" }}>
+      Rounded corners for intersection
+    </figcaption>
+  </figure>
+</div>
+
+- MapLibre iOS [7.1.0](https://github.com/maplibre/maplibre-native/releases/tag/ios-v7.1.0) and MapLibre Android [13.8.0](https://github.com/maplibre/maplibre-native/releases/tag/android-v13.8.0) were released.
+
+- We've been collecting [benchmark results](https://maplibre-native-benchmarks.bart-louwers.workers.dev/#platform=android&range=6m&metric=fps&mode=async) for Android for a while now. The results are in the public MapLibre Native S3 bucket. We have [started](https://github.com/maplibre/maplibre-native/pull/5068) to collect benchmark results for iOS as well this month.
+
+- The plugin API is taking shape. [Volodymyr Mykhailiuk](https://github.com/vmykha) from Lyft contributed a PR that lets plugins load resources [asynchronously](https://github.com/maplibre/maplibre-native/pull/5060), reusing MapLibre Native's resource loading machinery. This enables use cases such as the [glTF layer plugin](https://github.com/maplibre/maplibre-native/pull/5063).
+
+- [Zarechnyy](https://github.com/zarechnyy), also from Lyft, opened a [PR](https://github.com/maplibre/maplibre-native/pull/4909) that adds ambient occlusion to the walls of fill extrusions. This contribution ties well into the [ongoing discussion](https://github.com/maplibre/maplibre/discussions/555) about bringing immersive 3D maps to MapLibre renderers. A style spec change for this change is pending.
+
+- [mln-rs](https://github.com/maplibre/mln-rs) was onboarded this month. The project started out as a vibe coded Rust port of MapLibre Native, built in an afternoon. Since then, the project has seen over [1,000 commits](https://github.com/maplibre/mln-rs/commits/main/) that hack and slice it into shape; it can thus hardly be called a port at this point.
+  MapLibre Native has an emphasis on stability, (human) PR reviews and understanding. mln-rs on the other hand leans heavily on LLMs and can thus develop a lot faster. Whether this is a feasible strategy for open source or software development in general is an open question. As you can read in the [onboarding discussion](https://github.com/maplibre/maplibre/issues/557), it is very much an experiment.
+
+  We have not settled on a definitive name yet, the project is very much in flux and platform support is still scarce at this point. That said, you can [try it in your browser](https://maplibre.org/mln-rs) and some [brave souls](https://github.com/maplibre/martin/pull/3951) have already started to integrate it. If you have played around with it, be sure to [tell us about it](https://github.com/maplibre/mln-rs/discussions).
+
+## 🌐 MapLibre GL JS
+
+We released [v6.17.0](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.17.0), [v6.18.0](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.18.0), [v6.19.0](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.19.0) and [v6.20.0](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.20.0) this month, plus [v5.24.1](https://github.com/maplibre/maplibre-gl-js/releases/tag/v5.24.1) with backported security fixes.
+
+### Blend modes
+
+Highlight of this month: Layers can now blend into the map beneath them, just like in CSS and design tools. Since v6.20, `fill`, `line` and `raster` layers support the same blend modes as CSS `mix-blend-mode`. Multiply a hillshade into a map without graying it out, make city streets glow, or spot what changed between two aerial photos. Explore the [live examples and their code](https://makewithmaplibre.com/blend-modes/).
+
+Thanks to [@CommanderStorm](https://github.com/CommanderStorm), [@jo-chemla](https://github.com/jo-chemla) and [@birkskyum](https://github.com/birkskyum)!
+
+<div style={{ maxWidth: "560px", margin: "1rem auto", padding: "0 0.75rem" }}>
+  <Image
+    src={blendModes}
+    width={1128}
+    alt="Map examples showing different layer blend modes in MapLibre GL JS"
+    style={{
+      width: "100%",
+      height: "auto",
+      display: "block",
+      borderRadius: "6px",
+      border: "1px solid #30363d",
+    }}
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
+### Other new features
+
+- `oklch()` and `oklab()` colors are now supported, thanks [John Carmack](https://github.com/johncarmack1984).
+- An experimental `sparse` option for vector sources: a missing tile is sliced from its parent tile instead of leaving a hole in the map.
+- Rotation inertia now matches MapLibre Native, and you can pan with Ctrl + drag when `dragRotate` is disabled.
+
+### Camera refactoring
+
+We finished a major refactoring of the camera. Its state now lives in one place, a [Zustand](https://zustand-demo.pmnd.rs/) store, and the internal `Transform` classes are gone. This makes the code much easier to work with going forward, and along the way we fixed several bugs where the camera jumped while moving.
+
+### Bug fixes
+
+There were a lot of bug fixes this month, mainly in these areas:
+
+- **Text and labels:** line labels that double back, cursive scripts halo, icons fitted to their text, tiles with more than 65,535 glyphs, and `localIdeographFontFamily` with custom font stacks.
+- **Globe and projections:** `vertical-perspective` going blank above zoom 16, labels showing through the globe, and `queryRenderedFeatures` missing 3D buildings on the globe.
+- **Browsers and GPUs:** symbols not rendering on iOS 15, clicks not firing on iOS, glitches on some Intel GPUs, and loading the map from a file or a sandboxed iframe.
+
+Upgrade to the latest version to enjoy all these fixes.
+
+🤝 Thanks to everyone who contributed this month!
+
+<ContributorGrid
+  contributors={[
+    "0xKirisame",
+    "birkskyum",
+    "cherenkov",
+    "CommanderStorm",
+    "DoFabien",
+    "gravitystorm",
+    "Harshinit01312",
+    "igor-suhorukov",
+    "JBurkinshaw",
+    "jo-chemla",
+    "johncarmack1984",
+    "JROtto5",
+    "KhadeerBasha1232",
+    "kkokkojeong",
+    "kubapelc",
+    "lazerg",
+    "lucamussari",
+    "mfaeezshabbir",
+    "michal-pomirski-airspace-intelligence",
+    "mizmay",
+    "peter-alexander",
+    "rowmanempire",
+    "safwat-halaby",
+    "sx4im",
+    "Syogo-Suganoya",
+    "zfonsi",
+  ]}
+/>
+
+## 🎨 Style Spec
+
+This month we approved:
+
+- `raster-layer-blend` and the remaining W3C blend modes, completing the `*-layer-blend` family.
+- New color spaces: `oklch()`, `oklab()` and `color(display-p3)`, with the matching `interpolate-oklch` and `interpolate-oklab` expressions.
+- `pitch` and `bearing` in filters, so a style can show or hide features depending on the camera.
+- `fill-rounded-corner-distance` for rounding polygon corners.
+- Data-driven styling for `fill-extrusion-opacity`.
+- An experimental `sparse` vector source property, which replaces last month's `emptyResponse`.
+
+Much of the current design work focuses on immersive 3D, and these proposals are still open for input:
+
+- [Shadows](https://github.com/maplibre/maplibre-style-spec/issues/1797) and [ambient occlusion](https://github.com/maplibre/maplibre-style-spec/issues/1796) for `fill-extrusion`, both with spec PRs under review.
+- [Roof properties for `fill-extrusion`](https://github.com/maplibre/maplibre-style-spec/issues/2013) to render roofs directly from OSM roof tags in vector tiles.
+- [Line elevation](https://github.com/maplibre/maplibre-style-spec/issues/1993) for flight tracks, power lines and ski lifts that need to sit above the ground.
+- [Styling by distance from the camera](https://github.com/maplibre/maplibre-style-spec/issues/161), to hide labels that are too far away to read in a pitched map.
+
+<Announcement>
+  These are part of the broader [cartographic immersive 3D
+  initiative](https://github.com/maplibre/maplibre/discussions/555). The best
+  way to move a spec design proposal forward is to join the monthly meetings and
+  present it there so we can all help shape it. You're also welcome to join the
+  discussion on GitHub!
+</Announcement>
+
+## 🧩 MapLibre Tiles (MLT)
+
+### 3D landmarks in the same tiles as the map
+
+MLT v2 now has a `Mesh` geometry type, so detailed 3D models of stadiums, airports or even entire cities can live in the same tiles as the rest of the map. Once the renderers support it, you'll be able to style these models just like any other layer. Heights are stored relative to the ground, so meshes sit correctly on any terrain, and values can be stored per triangle (a roof, a window) or per vertex.
+
+- **Spec** by [Markus Tremmel](https://github.com/mactrem) in ([PR #2026](https://github.com/maplibre/maplibre-tile-spec/pull/2026)), with the [Rust encoder and decoder](https://github.com/maplibre/maplibre-tile-spec/pull/2079) by [thurnbauermatthi](https://github.com/thurnbauermatthi).
+- **Conversion:** `mlt convert` turns [CityGML 2.0/3.0](https://github.com/maplibre/maplibre-tile-spec/pull/2087) and [CityJSON](https://github.com/maplibre/maplibre-tile-spec/pull/2089) into multi-zoom mesh layers, with simplified levels of detail at low zooms.
+- **Decoding and viewing:** [`@maplibre/mlt-wasm`](https://github.com/maplibre/maplibre-tile-spec/pull/2086) decodes meshes, and the [inspector](https://github.com/maplibre/maplibre-tile-spec/pull/2090) shows them in 3D.
+
+The [live demo](https://thurnbauermatthi.github.io/maplibre-tile-spec/) streams all 566,121 LoD3 buildings in Hamburg (71.9 million triangles, zooms 11 to 16) from a single `.pmtiles` file, right in the browser.
+
+<figure
+  style={{
+    maxWidth: "640px",
+    margin: "1rem auto",
+    padding: "0 0.75rem",
+    textAlign: "center",
+  }}
+>
+  <Image
+    src={mltHamburg}
+    width={1280}
+    alt="Hamburg 3D city model rendered from MLT mesh tiles in a MapLibre GL JS prototype"
+    style={{
+      width: "100%",
+      height: "auto",
+      display: "block",
+      borderRadius: "6px",
+      border: "1px solid #30363d",
+    }}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption
+    style={{
+      marginTop: "0.4rem",
+      fontSize: "0.8rem",
+      color: "#8b949e",
+      fontStyle: "italic",
+      lineHeight: "1.4",
+    }}
+  >
+    The Hamburg city model in a MapLibre GL JS proof of concept. Rendering
+    meshes in GL JS and Native is the next step, discussed in{" "}
+    <a href="https://github.com/maplibre/maplibre/discussions/555">
+      maplibre#555
+    </a>
+    Data: Freie und Hansestadt Hamburg, LGV,{" "}
+    <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>.
+  </figcaption>
+</figure>
+
+### Predicted vertices: 13% smaller v2 tiles
+
+Geometry makes up a large share of tile data. Instead of storing each vertex the way v1 does, MLT v2 predicts where the next vertex will be and stores only a small correction to that guess.
+
+On planet samples with the default profile:
+
+- **Raw size:** −13% (OpenMapTiles), −14% (Protomaps)
+- **Gzipped size:** −10% (OpenMapTiles), −11% (Protomaps)
+- **Decode time (with gunzip):** unchanged
+
+It works on 3D `(x, y, z)` lines too: contour lines are 41% smaller raw and 25% smaller gzipped.
+
+This also leaves v2 with a single vertex encoding. rANS, componentwise delta and the Hilbert dictionary are gone, so decoders have less to implement.
+
+The pipeline comes from [Benedikt Vogl's thesis](https://turtelll.github.io/Thesis/) and the byte layout from [Markus Tremmel's proposal](https://github.com/maplibre/maplibre-tile-spec/discussions/1921#discussioncomment-19862670). See the [encodings page](https://maplibre.org/maplibre-tile-spec/encodings/#predicted-vertices) for details.
+
+### Faster Java and TypeScript encoders, a fuzzed C++ decoder
+
+- **Java:** the encoder is 2 to 3× faster, and its tiles are now as small as the Rust encoder's ([#2042](https://github.com/maplibre/maplibre-tile-spec/pull/2042) by [Michael Barry](https://github.com/msbarry)).
+- **TypeScript:** `encodeTile` is 2.8× faster, produces identical output, and can now write string columns as dictionaries ([#2119](https://github.com/maplibre/maplibre-tile-spec/pull/2119), [#2122](https://github.com/maplibre/maplibre-tile-spec/pull/2122) by [DoFabien](https://github.com/DoFabien)). This lays the groundwork for GL JS, which encodes GeoJSON and overzoomed tiles in its workers and currently always writes MVT.
+- **C++:** the decoder no longer trusts the lengths, counts and offsets inside a tile. Fuzzing the old decoder found over a thousand crashing inputs in five minutes. Integers now go through a bounds-checked FastPFOR decoder with no loss in speed ([#2003](https://github.com/maplibre/maplibre-tile-spec/pull/2003) by [Bart Louwers](https://github.com/louwers)).
+
+**Releases this month:** `mlt-core` 0.24.0, `mlt` CLI 0.8.0, `@maplibre/mlt-wasm` 0.3.0, Python 0.4.4, Java 0.0.13 and JS 1.4.0.
+
+## 🦀 Martin
+
+<Announcement>
+  [Martin](https://maplibre.org/martin/), the MapLibre tile server, shipped four
+  2.0 betas this month: beta.5 to beta.8
+  ([changelog](https://github.com/maplibre/martin/blob/main/crates/martin/CHANGELOG.md)).
+  Please try the beta and [tell us](https://github.com/maplibre/martin/issues)
+  what breaks!
+</Announcement>
+
+**Generate basemaps straight from OpenStreetMap or postgres:** `martin cp --mode bulk` can now read OpenStreetMap extracts and shapefiles.
+This includes [Shortbread](https://maplibre.org/martin/recipe-osm-basemap/) and [OpenMapTiles](https://maplibre.org/martin/recipe-osm-openmaptiles/) configurations 🎉
+
+<figure
+  style={{
+    maxWidth: "640px",
+    margin: "1rem auto",
+    padding: "0 0.75rem",
+    textAlign: "center",
+  }}
+>
+  <Image
+    src={martinMonaco}
+    width={1280}
+    alt="Monaco, built by martin cp from a single OSM extract, in Shortbread and OpenMapTiles"
+    style={{
+      width: "100%",
+      height: "auto",
+      display: "block",
+      borderRadius: "6px",
+      border: "1px solid #30363d",
+    }}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption
+    style={{
+      marginTop: "0.4rem",
+      fontSize: "0.8rem",
+      color: "#8b949e",
+      fontStyle: "italic",
+    }}
+  >
+    Monaco from a single OSM extract, in Shortbread and OpenMapTiles
+  </figcaption>
+</figure>
+
+**A new web UI**, with a redesigned catalog and a built-in style editor
+replacing the Maputnik iframe.
+
+<div
+  style={{
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "1rem",
+    justifyContent: "center",
+    margin: "1rem auto",
+    padding: "0 0.75rem",
+    maxWidth: "760px",
+  }}
+>
+  <figure style={{ flex: "1 1 280px", maxWidth: "360px", margin: 0, textAlign: "center" }}>
+    <div
+      style={{
+        aspectRatio: "16 / 10",
+        overflow: "hidden",
+        borderRadius: "6px",
+        border: "1px solid #30363d",
+      }}
+    >
+      <Image
+        src={martinCatalog}
+        width={720}
+        alt="Martin tile catalog"
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "top left",
+          display: "block",
+        }}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <figcaption style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#8b949e", fontStyle: "italic" }}>
+      Catalog
+    </figcaption>
+  </figure>
+
+  <figure style={{ flex: "1 1 280px", maxWidth: "360px", margin: 0, textAlign: "center" }}>
+    <div
+      style={{
+        aspectRatio: "16 / 10",
+        overflow: "hidden",
+        borderRadius: "6px",
+        border: "1px solid #30363d",
+      }}
+    >
+      <Image
+        src={martinStyleEditor}
+        width={720}
+        alt="Martin built-in style editor"
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "top left",
+          display: "block",
+        }}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <figcaption style={{ marginTop: "0.4rem", fontSize: "0.8rem", color: "#8b949e", fontStyle: "italic" }}>
+      Style editor
+    </figcaption>
+  </figure>
+</div>
+
+**A static image editor** that allows you to frame a map, draw on it, and copy the image URL.
+
+<figure
+  style={{
+    maxWidth: "560px",
+    margin: "1rem auto",
+    padding: "0 0.75rem",
+    textAlign: "center",
+  }}
+>
+  <Image
+    src={martinStaticImageEditor}
+    width={1120}
+    alt="Martin static image editor"
+    style={{
+      width: "100%",
+      height: "auto",
+      display: "block",
+      borderRadius: "6px",
+      border: "1px solid #30363d",
+    }}
+    loading="lazy"
+    decoding="async"
+  />
+</figure>
+
+Also new:
+
+- **Faster PMTiles:** 11,000 tiles/s on OpenFreeMap's 87 GB planet file, up from 5,500 in 1.16.
+- **Server-side rendering** on macOS and Windows.
+- **Smaller Docker images** that run as a non-root user. Check your volume permissions when upgrading.
+- **Contours** fill gaps in variable-depth elevation sources from the nearest zoom that has data.
+- DuckDB 2.0 support.
+- **MBTiles** `diff` and `apply` are faster and support zstd patches.
+
+<Announcement>
+  ⚠️ Security: This month's releases include fixes for three `actix-http`
+  security advisories. Please update.
+</Announcement>
+
+🙏 Thanks to all the contributors this month:
+
+<ContributorGrid
+  contributors={[
+    "CommanderStorm",
+    "johncarmack1984",
+    "Itz-Agasta",
+    "ManuelLR",
+    "luipir",
+    "Ishou",
+    "nyurik",
+  ]}
+/>
+
+## 🪶 MapLibre Flutter
+
+### flutter-maplibre
+
+[flutter-maplibre](https://github.com/maplibre/flutter-maplibre) has been onboarded to the MapLibre organization this month. The package is built around direct native interoperability, which became [stable in the latest Flutter 3.50 release](https://flutter.dev/blog/whats-new-in-flutter-3-50#direct-native-interoperability).
+
+Version [0.4.0](https://pub.dev/packages/maplibre/changelog#040) of the [MapLibre](https://pub.dev/packages/maplibre) flutter package is out. As shared in last month's newsletter, it's now built on [maplibre-native-ffi](https://github.com/maplibre/maplibre-native-ffi) for all platforms but web.
+
+- One of the highlights in this release is the better platform support with Linux, macOS and Windows now officially supported.
+- We enhanced the capabilities of our declarative Plugin API. Plugins now have access to event callbacks and can inject their own layers to the map style.
+- Furthermore, style expressions can now be written with a static typed Dart syntax.
+
+See the [v0.4.0 changelog](https://pub.dev/packages/maplibre/changelog#040) for every user-facing change.
+
+Many developers now use AI tools to some degree, so we've made the package easier for AI agents to work with through the following improvements:
+
+- Every documentation page can be viewed as plain Markdown.
+- A plain-text file summarizes the current syntax and package information.
+- An agent skill makes upgrading the package easier.
+
+## ✨ Community Spotlight
+
+- **[frolicmap](https://frolicmap.app)**: an open-source map of family-friendly places like parks, libraries and trails in 15 U.S. metro areas, built with MapLibre GL JS ([code](https://github.com/chuofringer/frolicmap)).
+
+- **[CoMaps web app](https://codeberg.org/comaps/webapp)**: a recent rewrite built on MapLibre that lets you open a shared CoMaps link in any map app.
+
+<Announcement>
+  Built something open source with MapLibre? [Tell us about
+  it](https://github.com/maplibre/maplibre.github.io/issues?q=is%3Aissue+state%3Aopen+label%3Anewsletter)
+  for a future spotlight.
+</Announcement>
+
+## 🗓️ Monthly meetings
+
+We continue our regular community calls on the _**second Wednesday**_ of each month, with an additional session on the last Wednesday to better accommodate Asia/Oceania time zones.
+
+#### Upcoming Calls
+
+- MapLibre Native: Dec 09, 2026 – 7:00–8:00 PM Berlin Time (UTC+1)
+- MapLibre GL JS: Dec 09, 2026 – 8:00–9:00 PM Berlin Time (UTC+1)
+
+#### 🌏 MapLibre Eastern Call
+
+Held on the last Wednesday of the month at an Asia/Oceania-friendly hour:
+
+- Dec 30, 2026 – 9:00–10:00 AM UTC
+
+All calls are open to everyone. Zoom links are shared in the MapLibre Slack.
+Not yet a member? Request an invite via the [OpenStreetMap US Slack](https://slack.openstreetmap.us/) and join the `#maplibre` channel.
+We’d love to see you there!
