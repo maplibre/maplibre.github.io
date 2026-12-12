@@ -1,0 +1,490 @@
+---
+title: "Native 3D Terrain: From a Proposal to Something You Can Feel"
+date: "2026-12-14" # PLACEHOLDER: owner sets the publish date (and renames this folder to match)
+categories: ["community-post"]
+authors: [nikko-vellios]
+draft: false
+description: "What native 3D terrain is, how MapLibre Native went from a 2022 proposal to a tested branch on iOS and Android, what it means for every MapLibre Native app, and how we can bring it to a release together."
+---
+
+import { Image } from "astro:assets";
+import maplibre_3d_terrain_banner from "./maplibre-3d-terrain-banner.png";
+import timeline from "./timeline.svg";
+import monthly_prs from "./monthly-prs.svg";
+import weekly_all from "./weekly-all.svg";
+import fps_turning from "./fps-turning.svg";
+import perf_tile_card_v5_1 from "./perf-tile-card-v5-1.png";
+import perf_tile_card_v5_2 from "./perf-tile-card-v5-2.png";
+import perf_tile_card_v6_3 from "./perf-tile-card-v6-3.png";
+import memory_peaks from "./memory-peaks.svg";
+import work_counts_linear from "./work-counts-linear.svg";
+import layer_grouping_linear from "./layer-grouping-linear.svg";
+import hillshade from "./hillshade.svg";
+import tests_over_time from "./tests-over-time.svg";
+import platform_matrix from "./platform-matrix.svg";
+import render_04 from "./render-04.png";
+import checklist from "./checklist.svg";
+import render_02b from "./render-02b.mp4";
+import app_401_owner_v2 from "./app-401-owner-v2.mp4";
+import app_403b from "./app-403b.mp4";
+
+export const figureStyle = { margin: "1.5rem auto", textAlign: "center" };
+export const imgStyle = {
+  width: "100%",
+  height: "auto",
+  display: "block",
+  borderRadius: "6px",
+  marginBottom: "0.75rem",
+};
+export const videoStyle = {
+  width: "100%",
+  height: "auto",
+  display: "block",
+  borderRadius: "6px",
+};
+export const bannerStyle = {
+  width: "100%",
+  height: "auto",
+  display: "block",
+  borderRadius: "6px",
+  margin: "0 0 1.5rem",
+};
+export const sideBySide = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+  gap: "0.75rem",
+  margin: "1.5rem auto",
+  textAlign: "center",
+};
+export const bylineStyle = {
+  display: "flex",
+  alignItems: "center",
+  gap: "0.75rem",
+  margin: "0 0 1.5rem",
+};
+
+<div style={bylineStyle}>
+  <img
+    src="https://avatars.githubusercontent.com/u/1988592?v=4"
+    width="38"
+    height="38"
+    alt="Nikko Vellios"
+    style={{ borderRadius: "50%", margin: 0 }}
+  />
+  <div style={{ margin: 0, lineHeight: 1.3 }}>
+    <a
+      href="https://github.com/nickvellios"
+      target="_blank"
+      rel="noopener"
+      style={{ margin: 0 }}
+    >
+      Nikko Vellios
+    </a>
+    <div style={{ margin: 0, opacity: 0.7 }}>VectorTopo</div>
+  </div>
+</div>
+
+{/* CONFIRM: publish date and folder name. Suggested folder: src/content/news/2026-12-14-native-3d-terrain/. The date above is a placeholder. */}
+
+<Image
+  src={maplibre_3d_terrain_banner}
+  width={1500}
+  alt="MapLibre 3D Terrain for MapLibre Native: a wireframe terrain mesh turning into a topographic map with lakes and a marked route."
+  style={bannerStyle}
+/>
+
+<figure style={figureStyle}>
+  <video
+    src={render_02b}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
+    aria-label="The Matterhorn and Zermatt in 3D terrain, shown side by side as satellite, topographic and relief-shaded maps along one camera path."
+    style={videoStyle}
+  ></video>
+  <figcaption className="figure-caption">
+    The Matterhorn and Zermatt in three panels on one camera path: satellite,
+    topographic and relief shading. Trails are labeled along the line, peaks and
+    huts carry their names and elevations, Zermatt's buildings stand in 3D, and
+    glaciers, lakes and streams are painted in. Rendered with MapLibre Native on
+    Metal.
+  </figcaption>
+</figure>
+
+> **TL;DR:**
+> 3D terrain for **MapLibre Native**, first proposed in 2022, now runs on iOS and Android across every graphics backend MapLibre Native supports.
+> It is hardened with automated tests that check rendering and behavior against MapLibre GL JS, the 3D terrain developers and map users already know and trust.
+> It is not in a release yet. The last gaps are a short checklist, and **we would love your help** closing them.
+
+## What native 3D terrain is
+
+A flat map tells you where things are. A 3D map tells you what it will feel like to get there: the climb, the ridge you will crest, the valley that hides the lake until the last switchback.
+
+3D terrain starts from elevation tiles, map tiles that store a height for every pixel instead of a color. The map engine turns those heights into a ground surface, then lays the normal map over it. Labels, pins and buildings stand on that surface, and things behind a hill are hidden by it.
+
+The web version of MapLibre, <a href="https://github.com/maplibre/maplibre-gl-js" target="_blank" rel="noopener">MapLibre GL JS</a>, has had 3D terrain since August 2022. <a href="https://github.com/maplibre/maplibre-native" target="_blank" rel="noopener">MapLibre Native</a>, the C++ engine behind MapLibre maps in iPhone, Android and desktop apps, has not. If you build a mobile app on MapLibre and want mountains that look like mountains, you have had to wait, or embed a web view and accept the cost.
+
+That wait is ending. This post covers how it happened, what changed, what it means for every MapLibre Native app, and what is left before a release.
+
+## Four years of hoping
+
+<figure style={figureStyle}>
+  <Image
+    src={timeline}
+    width={1500}
+    alt="Vertical timeline of native 3D terrain from the GL JS terrain PR in June 2021 and the native proposal in March 2022, through the proofs of concept in 2025 and early 2026, to the hardening work of October to December 2026, the last gap fixes of December 8 to 10, and the goal of a release, aiming for late winter 2027."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    From first proposal to today.
+  </figcaption>
+</figure>
+
+The web got there first. <a href="https://github.com/prozessor13" target="_blank" rel="noopener">Max Demmelbauer</a> of Toursprung opened the GL JS <a href="https://github.com/maplibre/maplibre-gl-js/pull/165" target="_blank" rel="noopener">"Terrain 3D" pull request</a> on June 2, 2021. A pull request, or PR, is a proposed change to the code. <a href="https://github.com/wipfli" target="_blank" rel="noopener">Oliver Wipfli</a> carried it to merge in May 2022, and GL JS <a href="https://github.com/maplibre/maplibre-gl-js/releases/tag/v2.2.0" target="_blank" rel="noopener">shipped it on August 10, 2022</a>.
+
+On **March 10, 2022**, Oliver opened <a href="https://github.com/maplibre/maplibre-native/issues/252" target="_blank" rel="noopener">the first proposal</a> to bring terrain to MapLibre Native. It is still open today, with 32 comments of people asking, hoping and offering help. (An <a href="https://github.com/maplibre/maplibre-native/issues/223" target="_blank" rel="noopener">earlier question</a> asked about it in January 2022. The answer then was that nobody was working on it.)
+
+The idea had plenty of friends. MapLibre made 3D terrain and web/native parity a <a href="https://github.com/maplibre/maplibre/issues/189" target="_blank" rel="noopener">bounty direction</a> in January 2023, after it led the community vote. <a href="https://github.com/sjg-wdw" target="_blank" rel="noopener">Wet Dog Weather</a> wrote a <a href="https://github.com/maplibre/maplibre/discussions/326" target="_blank" rel="noopener">native terrain design proposal</a> in September 2023. Funding was discussed more than once, most recently in a <a href="https://maplibre.org/news/2026-04-01-maplibre-newsletter-march-2026/" target="_blank" rel="noopener">call for funding</a> in the March 2026 newsletter. But terrain is a big feature in a big C++ codebase, and for a long time nobody had the room to start.
+
+## The handoffs
+
+What changed was not one big push. It was a relay.
+
+**Showing it could be done.** On October 15, 2025, <a href="https://github.com/JesseCrocker" target="_blank" rel="noopener">Jesse Crocker</a> made the first commits of the work that became today's branch: an iOS proof of concept on Metal (Apple's graphics interface for iPhone, iPad and Mac) with a terrain renderer, shaders (small programs that run on the graphics chip) and elevation lookups. It lived in <a href="https://github.com/JesseCrocker/maplibre-native/pull/1" target="_blank" rel="noopener">his fork</a>, a copy of the code under his own account.
+
+**Making it portable.** From late December 2025, <a href="https://github.com/NathanMOlson" target="_blank" rel="noopener">Nathan Olson</a> built on Jesse's work. He added <a href="https://github.com/JesseCrocker/maplibre-native/pull/2" target="_blank" rel="noopener">OpenGL support</a> (OpenGL is the older, widely supported graphics interface used on Android, Linux and Windows) and then <a href="https://github.com/NathanMOlson/maplibre-native/pull/1" target="_blank" rel="noopener">**render-to-texture draping**</a>: the flat map is drawn into an offscreen picture, which is laid over the 3D ground like a cloth. On March 26, 2026, Nathan created <a href="https://github.com/maplibre/maplibre-native/tree/feature/terrain-3d" target="_blank" rel="noopener">a terrain branch</a> in the main repo and opened the <a href="https://github.com/maplibre/maplibre-native/pull/4190" target="_blank" rel="noopener">umbrella pull request</a>, which gathers all the terrain work in one place. A branch is a separate line of work that has not yet joined the main code, called `main`. Terrain finally had a home.
+
+**Keeping it building.** On April 4, 2026, <a href="https://github.com/stefankarschti" target="_blank" rel="noopener">Stefan Karschti</a> landed the <a href="https://github.com/maplibre/maplibre-native/pull/4205" target="_blank" rel="noopener">first PR into the branch</a>, fixing compile errors against current `main`.
+
+**Carrying it through summer.** When Nathan stepped back in July, <a href="https://github.com/acalcutt" target="_blank" rel="noopener">Andrew Calcutt</a> picked it up. His work, <a href="https://github.com/maplibre/maplibre-native/pull/4389" target="_blank" rel="noopener">merged August 18, 2026</a>, brought the Android terrain API and all four graphics backends. He also wrote the branch's <a href="https://github.com/maplibre/maplibre-native/blob/feature/terrain-3d/TERRAIN.md" target="_blank" rel="noopener">design notes</a>, added render tests graded against GL JS, and kept the branch current with `main`.
+
+**App builders jumped in.** In September, <a href="https://github.com/AndrewN81" target="_blank" rel="noopener">AndrewN81</a>, who builds the TerraADV app, <a href="https://github.com/maplibre/maplibre-native/pull/4558" target="_blank" rel="noopener">put labels and annotations on the terrain surface and added terrain picking</a> (finding the spot on the ground under a tap) on iOS and Android, and <a href="https://github.com/maplibre/maplibre-native/pull/4559" target="_blank" rel="noopener">made labels hide behind hills</a> on every backend. <a href="https://github.com/pdrhlik" target="_blank" rel="noopener">Patrik Drhlik</a> posted a <a href="https://github.com/maplibre/maplibre-native/pull/4190#issuecomment-5782583773" target="_blank" rel="noopener">replay-flight video</a> from his hiking app MapRiot, built on his <a href="https://github.com/mapriot/maplibre-native" target="_blank" rel="noopener">public terrain fork</a>. <a href="https://github.com/bryson-glassline" target="_blank" rel="noopener">Bryson from Glassline</a> <a href="https://github.com/maplibre/maplibre-native/pull/4190#issuecomment-5914857711" target="_blank" rel="noopener">shipped an app</a> on the MapRiot fork. <a href="https://github.com/daviani" target="_blank" rel="noopener">Daviani</a> confirmed it <a href="https://github.com/maplibre/maplibre-native/pull/4190#issuecomment-5491176380" target="_blank" rel="noopener">ran on an iPhone 16 Pro Max</a>, and <a href="https://github.com/julianjc84" target="_blank" rel="noopener">julian</a> <a href="https://github.com/maplibre/maplibre-native/pull/4190#issuecomment-5429048652" target="_blank" rel="noopener">caught a height bug</a> at zoom 0.
+
+Every one of these steps mattered. Without Jesse there is no branch, without Nathan no drape, without Andrew no Android, and without the app teams nobody would have felt it on a real phone.
+
+## Hardening, together
+
+By October the branch worked, but it was not yet something an app could rely on. Turning it into one took many hands at once.
+
+VectorTopo, a mapping app built for land, mining-claim and mineral research professionals (and used by plenty of hikers too), had carried a patched terrain branch in its own repo since last summer: other people's unmerged PRs plus its own fixes. In mid-October that work moved to a <a href="https://github.com/calibermaps/maplibre-native" target="_blank" rel="noopener">public fork</a>, and fixes began going upstream.
+
+On October 19, a MapLibre Native maintainer, <a href="https://github.com/louwers" target="_blank" rel="noopener">Bart Louwers</a>, <a href="https://github.com/maplibre/maplibre-native/pull/4190#issuecomment-6271079156" target="_blank" rel="noopener">reviewed every outstanding terrain PR</a> and merged `main` into the branch. A week later a <a href="https://github.com/maplibre/maplibre-native/pull/4190#issuecomment-6432615274" target="_blank" rel="noopener">plan went up</a> to merge every open terrain PR, each on its own and in order, and on October 27 Bart gave <a href="https://github.com/nickvellios" target="_blank" rel="noopener">Nikko Vellios</a> of VectorTopo <a href="https://github.com/maplibre/maplibre-native/pull/4190#issuecomment-6450901363" target="_blank" rel="noopener">merge access</a> to carry it out.
+
+On November 11, the branch passed its full CI (continuous integration, the automatic build and test run on every change) for the first time: 54 of 54 checks green, as <a href="https://github.com/maplibre/maplibre-native/pull/4190#issuecomment-6808941677" target="_blank" rel="noopener">Andrew Calcutt reported</a>.
+
+## Big gaps first, then the careful part
+
+<figure style={figureStyle}>
+  <Image
+    src={monthly_prs}
+    width={1500}
+    alt="Bar chart of pull requests merged into the terrain branch per month in 2026: one in April, one in July, two in August, none in September, 29 in October, 106 in November and 32 in the first ten days of December."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    Merged PRs into the terrain branch per month.
+  </figcaption>
+</figure>
+
+October saw 29 PRs merged into the branch. November saw over 100. The branch is now 352 commits, about 45,000 added lines, across 808 files.
+
+<figure style={figureStyle}>
+  <Image
+    src={weekly_all}
+    width={1500}
+    alt="Bar chart of pull requests merged and opened per week on the terrain branch, from October 19 to December 7, 2026. Merged: 10, 19, 11, 32, 29, 34, 5 and 27. Opened: 11, 18, 3, 31, 29, 35, 9 and 28. A dashed line marks November 29, when the gap checklist was filed."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    Pull requests merged and opened per week on the terrain branch.
+  </figcaption>
+</figure>
+
+Early on, the gaps were big and easy to spot: when terrain does not draw, anyone can see what to fix. Once it mostly worked, the remaining problems hid in corners: a camera that dips under a hill, a layer that fades at the wrong distance. Those are hard to find unless someone writes them down.
+
+So they were written down, as a checklist. More on that at the end.
+
+## What you can feel
+
+Here is what changed, in numbers anyone can check. Every number below comes from a merged pull request, and most name the device they were measured on.
+
+**It is smooth.** Metal used to wait for the graphics chip to finish every offscreen drawing step before starting the next. <a href="https://github.com/maplibre/maplibre-native/pull/4988" target="_blank" rel="noopener">Removing those waits</a>, an idea <a href="https://github.com/maplibre/maplibre-native/pull/4750" target="_blank" rel="noopener">AndrewN81 started</a>, took a camera turning over 3D terrain on an iPhone 15 Pro Max from 31 to 34 frames per second (fps) to 119 fps, on a 120 Hz screen.
+
+<figure style={figureStyle}>
+  <Image
+    src={fps_turning}
+    width={1500}
+    alt="Bar chart: frames per second while turning the camera over 3D terrain on an iPhone 15 Pro Max went from 31.4 to 34.2 before to 119.2 to 119.4 after."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    One phone, one scene: iPhone 15 Pro Max, zoom 14, tilted 60 degrees, one
+    full turn in 10 seconds.
+  </figcaption>
+</figure>
+
+<figure style={figureStyle}>
+  <Image
+    src={perf_tile_card_v5_1}
+    width={1500}
+    alt="Time the app spent on each tile in one moment of a camera turn: mostly red before, all blue after. Averages over the turn: 8.0 ms per frame before, 0.8 ms after."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <Image
+    src={perf_tile_card_v5_2}
+    width={1500}
+    alt="Data sent to the graphics chip per tile in the same moment: much less after. Averages over the turn: 417 KB per frame before, 270 KB after."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <Image
+    src={perf_tile_card_v6_3}
+    width={1500}
+    alt="The same moment of the turn in both builds, both drawing 15.5 million points, so the two heat maps match; the result line reads: same work, done faster, about 93 to 150 frames per second."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    Each map shows one moment of a camera turn over 3D terrain near Innsbruck on
+    an Apple M1 Max, with tiles colored by how much they used. The first two
+    cards show averages over the whole turn. The third shows one moment where
+    both builds drew exactly the same amount. Map © OpenFreeMap © OpenMapTiles ©
+    OpenStreetMap contributors. Terrain: AW3D30 (JAXA).
+  </figcaption>
+</figure>
+
+**It is lighter.** <a href="https://github.com/maplibre/maplibre-native/pull/4828" target="_blank" rel="noopener">Freeing memory the app no longer needed</a>, and <a href="https://github.com/maplibre/maplibre-native/pull/4827" target="_blank" rel="noopener">loading fewer far-away tiles</a>, cut peak memory in a heavy app test from 2.6 GB to 1.6 GB, and from 5.6 GB to 2.5 GB.
+
+<figure style={figureStyle}>
+  <Image
+    src={memory_peaks}
+    width={1500}
+    alt="Bar chart of peak app memory: 2,572 MB to 1,628 MB after freeing the CPU copy of geometry, and 5,638 MB to 2,538 MB after loading only the nearest tiles per source."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    Peak memory in a heavy app test with several data layers at high tilt.
+  </figcaption>
+</figure>
+
+**It does less work.** Some of the biggest wins are work the engine simply stopped doing. At a steep tilt it used to make <a href="https://github.com/maplibre/maplibre-native/pull/4877" target="_blank" rel="noopener">8.4 million tile lookups</a> where about 7,000 now do the same job; on a phone that had frozen the app for over a minute. One map source viewed at a steep tilt <a href="https://github.com/maplibre/maplibre-native/pull/4827" target="_blank" rel="noopener">asked for 10,070 tiles</a>; now it asks for 256 at most. A camera at ground level <a href="https://github.com/maplibre/maplibre-native/pull/5165" target="_blank" rel="noopener">needs 48 elevation tiles instead of 463</a>, and redrawing the ground under a large filled area <a href="https://github.com/maplibre/maplibre-native/pull/4824" target="_blank" rel="noopener">takes 55 masks instead of 864</a>.
+
+<figure style={figureStyle}>
+  <Image
+    src={work_counts_linear}
+    width={1500}
+    alt="Bar chart of work the engine no longer does: tile lookups at a steep tilt 8,391,680 to 7,168; tiles one map source asks for tilted 80 degrees, 10,070 to 256 at most; elevation tiles for a camera at ground level, 463 to 48 at most; masks to redraw ground under a large filled area, 864 to 55."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    The biggest drop, from 8.4 million to about 7,000, is more than a
+    thousandfold.
+  </figcaption>
+</figure>
+
+Styles with many layers benefit too. Layers that share a source layer and filter are now <a href="https://github.com/maplibre/maplibre-native/pull/5158" target="_blank" rel="noopener">grouped by their content</a>, so grouping 500 such layers takes 0.1 ms instead of 29 ms.
+
+<figure style={figureStyle}>
+  <Image
+    src={layer_grouping_linear}
+    width={1500}
+    alt="Bar chart of the time to group layers that share a source layer: 100 layers 1.18 to 0.021 ms, 250 layers 7.2 to 0.056 ms, 500 layers 29 to 0.104 ms."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    Time to group layers that share a source layer.
+  </figcaption>
+</figure>
+
+**It helps every map, not only 3D ones.** Some fixes went straight to `main`. Hillshade (the shading that makes relief visible) used to redo its preparation work every frame. <a href="https://github.com/maplibre/maplibre-native/pull/5052" target="_blank" rel="noopener">Now it does it once</a>. On an M1 Max, a still map after a pan went from 133 ms to 2.7 ms a frame, and from 557 MB to 123 MB of memory. The <a href="https://github.com/maplibre/maplibre-native/pull/5054" target="_blank" rel="noopener">same waiting fix</a>, copied to `main`, cut a frame during a pan from 59 ms to 18 ms.
+
+<figure style={figureStyle}>
+  <Image
+    src={hillshade}
+    width={1500}
+    alt="Bar charts for hillshade on an Apple M1 Max: still map after a pan 133 to 2.7 ms, during a pan 59 to 18 ms, still map 8.1 to 2.7 ms; process memory 557 to 123 MB; GPU texture memory 287.5 to 50.6 MB."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    Hillshade frame time and memory on an Apple M1 Max. Both fixes are on main.
+  </figcaption>
+</figure>
+
+**It looks right.** Background, fill, line, raster, hillshade and color-relief (coloring by height) layers drape onto the ground. Labels, circles, heatmaps and 3D buildings stand on it, and buildings, circles and heatmaps hide behind hills. Gestures turn around the ground under the center of the screen. Far ridges fade into a distance haze. Over terrain, the <a href="https://github.com/maplibre/maplibre-native/pull/5246" target="_blank" rel="noopener">background colors only the ground</a>, so ground that has not loaded yet shows the background color, not the sky. In a fast turn, a far tile still waiting for its heights <a href="https://github.com/maplibre/maplibre-native/pull/5250" target="_blank" rel="noopener">stands on the ground around it</a> instead of lying flat at sea level. <a href="https://github.com/maplibre/maplibre-native/pull/5252" target="_blank" rel="noopener">Ground below sea level</a>, like the Dead Sea rift, draws all the way to the horizon.
+
+## What you can trust
+
+Smooth is nice. Trustworthy is what lets you ship.
+
+A render test draws a scene and compares it to a reference picture. In mid-November the branch had 8 terrain render tests; GL JS has 39. Today native has 48 cases. 21 run on every backend, and 23 on OpenGL and Metal. The rest are skipped with a written reason, such as a known difference from GL JS on tilted views. Since December 8, <a href="https://github.com/maplibre/maplibre-native/pull/5249" target="_blank" rel="noopener">color-relief on terrain has its own test</a>, terrain extrusion tests <a href="https://github.com/maplibre/maplibre-native/pull/5248" target="_blank" rel="noopener">run on Android again</a>, and seven GL JS tests were <a href="https://github.com/maplibre/maplibre-native/pull/5254" target="_blank" rel="noopener">ported again with GL JS's own camera and tile rule</a>.
+
+Unit tests, small checks of one piece of code at a time, grew from 29 terrain tests in mid-October to 241 today. On Linux, 175 terrain unit tests and 40 render tests ran under memory sanitizers (tools that catch memory mistakes as they happen) with no memory errors, leaks or undefined behavior.
+
+<figure style={figureStyle}>
+  <Image
+    src={tests_over_time}
+    width={1500}
+    alt="Two step charts. Terrain render test cases: 6 on October 19, 8 until November 17, 42 on November 22, 47 from November 28 and 48 on December 10, above the GL JS count of 39. Terrain unit test cases: 29 on October 19 rising to 241 on December 10."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    Terrain tests on the branch, counted from its git history.
+  </figcaption>
+</figure>
+
+On November 29 the full CI ran green on every platform: Android, iOS, Linux, macOS, Node, OpenHarmony, Qt, Rust, plugins and scripts, 57 of 57 checks.
+
+## What it means for every MapLibre Native app
+
+MapLibre Native talks to the graphics chip through four "backends." **OpenGL** is the old, everywhere option. **Vulkan** is its modern successor on Android, Linux and Windows. **Metal** is Apple's. **WebGPU** is a newer interface designed for the web that native apps can also use through libraries such as Dawn and wgpu.
+
+Before this work, none of them drew terrain. Now all four do.
+
+On iOS and Android, an app can turn terrain on from its style or at runtime, ask for the ground height at any point, place an eye-level camera with its own field of view, add distance haze, and pick features on the ground. Custom layers, which apps draw themselves, get the terrain's depth so they can sit correctly in the scene. Android reached parity with iOS on these on November 25.
+
+<figure style={figureStyle}>
+  <Image
+    src={platform_matrix}
+    width={1500}
+    alt="Matrix of graphics backends and platforms, before and now. Before: no terrain anywhere. Now: Metal and OpenGL render and are tested; Vulkan and WebGPU render with named gaps; iOS and Android render with a terrain API; macOS renders without its API wired; Linux runs terrain tests in CI; Windows, Qt, Node, Rust and OpenHarmony build and pass their tests."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    Backend and platform support, before the work and on the branch today.
+  </figcaption>
+</figure>
+
+macOS draws terrain from a style but does not expose the terrain API yet. On Windows, Qt, Node, Rust and OpenHarmony, the branch builds and passes its tests, but there is no terrain API there yet.
+
+<figure style={figureStyle}>
+  <Image
+    src={render_04}
+    width={1500}
+    alt="The same Alps scene near Innsbruck rendered on Metal, OpenGL and Vulkan, side by side with each panel labeled."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    One style, one camera, three backends: Metal (macOS), OpenGL (Linux) and
+    Vulkan (macOS, through MoltenVK), looking across the Alps near Innsbruck. A
+    WebGPU panel is still to come. Heights exaggerated 1.5 times.
+  </figcaption>
+</figure>
+
+{/* Android clip (render 11) is not made yet. Add the video and its figure here once it exists, and name the phone in the caption. */}
+
+## Real-world use
+
+Apps are already building on terrain branches. MapRiot, TerraADV and Glassline have all built on them, and their bug reports and fixes are part of everything above.
+
+VectorTopo is one more example. On its iPhone app, MapLibre GL JS is gone, not hidden behind a switch. Since late November its iPhone beta testers see only native 3D. The drop back to 2D if 3D fails is now considered a legacy failsafe.
+
+<figure style={sideBySide}>
+  <video
+    src={app_401_owner_v2}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
+    aria-label="Claim staking in VectorTopo on an iPhone: outlined claim cells over 3D hills, then the ground score fills them green to red, the camera tilts to look straight down, and four cells are tapped as the acres count up."
+    style={videoStyle}
+  ></video>
+  <video
+    src={app_403b}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="metadata"
+    aria-label="Stalk and Shot in VectorTopo at Carson Pass: a short sheet with one line of numbers, a drag on the map's wind button switching live wind to dialed wind, the shot arc landing on the target with holdover, then landing low at a red dot with holdover off, then a shot preview."
+    style={videoStyle}
+  ></video>
+  <figcaption className="figure-caption">
+    VectorTopo on iPhone, native 3D. Left: claim staking over the Mother Lode,
+    cells colored by ground score, then tapped as the acres count up. Right:
+    Stalk &amp; Shot at Carson Pass, dialing the wind, the arc landing on the
+    target with holdover, then low with it off, then the shot preview.
+  </figcaption>
+</figure>
+
+## Thank you
+
+This would not exist without the people who proposed it, prototyped it, carried it and reviewed it.
+
+Thank you to <a href="https://github.com/wipfli" target="_blank" rel="noopener">Oliver Wipfli</a> for the proposal and the GL JS work, and to <a href="https://github.com/prozessor13" target="_blank" rel="noopener">Max Demmelbauer</a> for the web design native follows. Thank you to <a href="https://github.com/JesseCrocker" target="_blank" rel="noopener">Jesse Crocker</a> for proving it, <a href="https://github.com/NathanMOlson" target="_blank" rel="noopener">Nathan Olson</a> for the drape and the branch, <a href="https://github.com/stefankarschti" target="_blank" rel="noopener">Stefan Karschti</a> for keeping it building, and <a href="https://github.com/acalcutt" target="_blank" rel="noopener">Andrew Calcutt</a> for carrying it through summer and beyond.
+
+Thank you to <a href="https://github.com/louwers" target="_blank" rel="noopener">Bart Louwers</a> for reviews, merges and a great deal of patience, and to <a href="https://github.com/sargunv" target="_blank" rel="noopener">Sargun Vohra</a> for reviews and the documentation sign-off. Thank you to <a href="https://github.com/HarelM" target="_blank" rel="noopener">Harel Mazor</a> for <a href="https://github.com/maplibre/maplibre-native/issues/5036#issuecomment-7040046544" target="_blank" rel="noopener">the list of GL JS terrain pitfalls</a> we are now watching for.
+
+And thank you to everyone who sent code or test reports: <a href="https://github.com/pdrhlik" target="_blank" rel="noopener">Patrik Drhlik</a>, <a href="https://github.com/AndrewN81" target="_blank" rel="noopener">AndrewN81</a>, <a href="https://github.com/johncarmack1984" target="_blank" rel="noopener">John Carmack</a>, <a href="https://github.com/robertopinotti" target="_blank" rel="noopener">Roberto Pinotti</a>, <a href="https://github.com/halset" target="_blank" rel="noopener">Tore Halset</a>, <a href="https://github.com/georgbachmann" target="_blank" rel="noopener">Georg Bachmann</a>, <a href="https://github.com/bryson-glassline" target="_blank" rel="noopener">Bryson</a>, <a href="https://github.com/koekiedaf" target="_blank" rel="noopener">koekiedaf</a>, <a href="https://github.com/daviani" target="_blank" rel="noopener">Daviani</a>, <a href="https://github.com/julianjc84" target="_blank" rel="noopener">julian</a>, <a href="https://github.com/JohnDr" target="_blank" rel="noopener">JohnDr</a>, <a href="https://github.com/birkskyum" target="_blank" rel="noopener">Birk Skyum</a> and <a href="https://github.com/sjg-wdw" target="_blank" rel="noopener">Wet Dog Weather</a>.
+
+## The goal we share: a release
+
+Everything above lives on a branch. The goal now is the one <a href="https://github.com/maplibre/maplibre-native/issues/252" target="_blank" rel="noopener">proposed back in 2022</a>: native 3D terrain in a MapLibre Native release, so every app gets it without patches or forks.
+
+We are aiming for late winter 2027, date still to be set. {/* CONFIRM: release aim. The aim is VectorTopo's own commitment, not a date the project has set; nothing on GitHub states it. Confirm the "we" wording, and that the date is set together with the maintainers. */} VectorTopo has committed to helping carry it there, and from the November 11 Technical Steering Committee meeting came word that the AWS-sponsored MapLibre Native Rendering Team will refine terrain next year, including tile loading and gestures.
+
+## What's left, and how to help
+
+The big gaps closed fast. The remaining ones are smaller and clearer, and they fit on one page.
+
+On November 29 they were filed as <a href="https://github.com/maplibre/maplibre-native/issues/5174" target="_blank" rel="noopener">a checklist of remaining known gaps</a>: seven items that each stand alone (nine today), plus eight focused issues filed the same afternoon. Within a week, three people had picked items from it.
+
+<figure style={figureStyle}>
+  <Image
+    src={checklist}
+    width={1500}
+    alt="Progress bars: main terrain PR checklist 67 of 80 ticked; test and measurement plan 11 of 14 ticked; remaining known gaps 0 of 9 done with 5 picked up; gap issues 6 of 8 closed and 1 half done."
+    style={imgStyle}
+    loading="lazy"
+  />
+  <figcaption className="figure-caption">
+    The road to merge, counted on December 10, 2026.
+  </figcaption>
+</figure>
+
+Within eleven days, six of the eight focused issues were closed and a seventh was half done. Pick one of what's left. Each issue says what is wrong and what done looks like:
+
+- <a
+    href="https://github.com/maplibre/maplibre-native/issues/5174"
+    target="_blank"
+    rel="noopener"
+  >
+    Remaining known gaps
+  </a>
+  (stand-alone items)
+- <a
+    href="https://github.com/maplibre/maplibre-native/issues/5172"
+    target="_blank"
+    rel="noopener"
+  >
+    Extrusion wall pattern shifted
+  </a>
+- <a
+    href="https://github.com/maplibre/maplibre-native/issues/5036"
+    target="_blank"
+    rel="noopener"
+  >
+    The test and measurement plan
+  </a>
+
+Closed since the checklist went up: <a href="https://github.com/maplibre/maplibre-native/issues/5166" target="_blank" rel="noopener">drapes keeping stale paint</a>, <a href="https://github.com/maplibre/maplibre-native/issues/5167" target="_blank" rel="noopener">an OpenGL depth pass past 64 tiles</a>, <a href="https://github.com/maplibre/maplibre-native/issues/5168" target="_blank" rel="noopener">terrain with a missing elevation source</a>, <a href="https://github.com/maplibre/maplibre-native/issues/5169" target="_blank" rel="noopener">the camera after terrain is removed</a>, <a href="https://github.com/maplibre/maplibre-native/issues/5171" target="_blank" rel="noopener">label height anchoring</a>, <a href="https://github.com/maplibre/maplibre-native/issues/5173" target="_blank" rel="noopener">very large exaggeration values</a>, and <a href="https://github.com/maplibre/maplibre-native/issues/5170" target="_blank" rel="noopener">tile zoom on tilted views</a>.
+
+Also fixed along the way: <a href="https://github.com/maplibre/maplibre-native/pull/5256" target="_blank" rel="noopener">tile zoom on tilted views now starts from the same zoom as GL JS</a>, so tiles no longer load one zoom too fine from half way between two zooms; <a href="https://github.com/maplibre/maplibre-native/pull/5228" target="_blank" rel="noopener">streaks near the horizon</a> where the elevation source missed a tile the ground draws; <a href="https://github.com/maplibre/maplibre-native/pull/5235" target="_blank" rel="noopener">ridges hiding labels and circles after a switch to a higher quality mode</a> on OpenGL; <a href="https://github.com/maplibre/maplibre-native/pull/5234" target="_blank" rel="noopener">labels sinking into ground</a> that is more detailed than their tiles; <a href="https://github.com/maplibre/maplibre-native/pull/5142" target="_blank" rel="noopener">labels missing a triangle on Metal</a> after a custom layer; <a href="https://github.com/maplibre/maplibre-native/pull/5230" target="_blank" rel="noopener">cheaper layer grouping</a> and a <a href="https://github.com/maplibre/maplibre-native/pull/5236" target="_blank" rel="noopener">cheaper tile cover</a> on real styles; and <a href="https://github.com/maplibre/maplibre-native/pull/5238" target="_blank" rel="noopener">smaller builds</a> from compiling the shader, <a href="https://github.com/maplibre/maplibre-native/pull/5232" target="_blank" rel="noopener">texture pool</a> and <a href="https://github.com/maplibre/maplibre-native/pull/5239" target="_blank" rel="noopener">tile update</a> code once.
+
+Not ready to write code? Build the branch, point it at your own style and your own mountains, and tell us what breaks on <a href="https://github.com/maplibre/maplibre-native/pull/4190" target="_blank" rel="noopener">the terrain pull request</a> or in the terrain 3D channel on the <a href="https://osmus.slack.com" target="_blank" rel="noopener">OSM US Slack</a>.
+
+What is left is the careful part, and it goes faster with more hands. Let's bring it home together.
