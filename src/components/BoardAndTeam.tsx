@@ -1,8 +1,8 @@
-import { onMount } from "solid-js";
+import { onSettled } from "solid-js";
 import { shuffleList } from "../utils/shuffleList";
 
 export const BoardAndTeam = (props: { board: any[]; team: any[] }) => {
-  onMount(() => {
+  onSettled(() => {
     shuffleList(".board-list");
     shuffleList(".team-list");
   });
