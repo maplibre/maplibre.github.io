@@ -1,0 +1,127 @@
+{
+  "_maplibre-gl-worker.u8LV9Bgr.js": {
+    "file": "_astro/maplibre-gl-worker.u8LV9Bgr.js",
+    "name": "maplibre-gl-worker",
+    "assets": [
+      "_astro/maplibre-gl-worker-C6xj8iGO.js"
+    ]
+  },
+  "_prefetch.Dr31lufI.js": {
+    "file": "_astro/prefetch.Dr31lufI.js",
+    "name": "prefetch"
+  },
+  "_shuffleList.DOBlvJWM.js": {
+    "file": "_astro/shuffleList.DOBlvJWM.js",
+    "name": "shuffleList"
+  },
+  "_web.D3Ib_ysv.js": {
+    "file": "_astro/web.D3Ib_ysv.js",
+    "name": "web"
+  },
+  "astro:scripts/page.js": {
+    "file": "_astro/page.CZpLv-iH.js",
+    "name": "page",
+    "src": "astro:scripts/page.js",
+    "isEntry": true,
+    "imports": [
+      "_prefetch.Dr31lufI.js"
+    ]
+  },
+  "node_modules/@astrojs/solid-js/dist/client.js": {
+    "file": "_astro/client.Bfuc5_EV.js",
+    "name": "client",
+    "src": "node_modules/@astrojs/solid-js/dist/client.js",
+    "isEntry": true,
+    "imports": [
+      "_web.D3Ib_ysv.js"
+    ]
+  },
+  "node_modules/astro/components/ClientRouter.astro?astro&type=script&index=0&lang.ts": {
+    "file": "_astro/ClientRouter.astro_astro_type_script_index_0_lang.D4D63INt.js",
+    "name": "ClientRouter.astro_astro_type_script_index_0_lang",
+    "src": "node_modules/astro/components/ClientRouter.astro?astro&type=script&index=0&lang.ts",
+    "isEntry": true,
+    "imports": [
+      "_prefetch.Dr31lufI.js"
+    ]
+  },
+  "node_modules/photoswipe/dist/photoswipe.esm.js": {
+    "file": "_astro/photoswipe.esm.D8hKJaD8.js",
+    "name": "photoswipe.esm",
+    "src": "node_modules/photoswipe/dist/photoswipe.esm.js",
+    "isDynamicEntry": true
+  },
+  "src/components/BoardAndTeam.tsx": {
+    "file": "_astro/BoardAndTeam.B5QJ2hvc.js",
+    "name": "BoardAndTeam",
+    "src": "src/components/BoardAndTeam.tsx",
+    "isEntry": true,
+    "imports": [
+      "_web.D3Ib_ysv.js",
+      "_shuffleList.DOBlvJWM.js"
+    ]
+  },
+  "src/components/CommunityMap.tsx": {
+    "file": "_astro/CommunityMap.E5yuta8H.js",
+    "name": "CommunityMap",
+    "src": "src/components/CommunityMap.tsx",
+    "isEntry": true,
+    "imports": [
+      "_web.D3Ib_ysv.js",
+      "_maplibre-gl-worker.u8LV9Bgr.js"
+    ]
+  },
+  "src/components/LandingPageMap.tsx": {
+    "file": "_astro/LandingPageMap.ByMOEPa3.js",
+    "name": "LandingPageMap",
+    "src": "src/components/LandingPageMap.tsx",
+    "isEntry": true,
+    "imports": [
+      "_web.D3Ib_ysv.js",
+      "_maplibre-gl-worker.u8LV9Bgr.js"
+    ]
+  },
+  "src/components/Sponsors.tsx": {
+    "file": "_astro/Sponsors.BkvvzuG2.js",
+    "name": "Sponsors",
+    "src": "src/components/Sponsors.tsx",
+    "isEntry": true,
+    "imports": [
+      "_web.D3Ib_ysv.js",
+      "_shuffleList.DOBlvJWM.js"
+    ]
+  },
+  "src/components/ZoomableImage.astro?astro&type=script&index=0&lang.ts": {
+    "file": "_astro/ZoomableImage.astro_astro_type_script_index_0_lang.AHntKw3R.js",
+    "name": "ZoomableImage.astro_astro_type_script_index_0_lang",
+    "src": "src/components/ZoomableImage.astro?astro&type=script&index=0&lang.ts",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/photoswipe/dist/photoswipe.esm.js"
+    ]
+  },
+  "src/content/news/2022-05-20-terrain3d/TerrainMap.tsx": {
+    "file": "_astro/TerrainMap.CuENiNZF.js",
+    "name": "TerrainMap",
+    "src": "src/content/news/2022-05-20-terrain3d/TerrainMap.tsx",
+    "isEntry": true,
+    "imports": [
+      "_web.D3Ib_ysv.js",
+      "_maplibre-gl-worker.u8LV9Bgr.js"
+    ]
+  },
+  "src/pages/community.astro?astro&type=script&index=0&lang.ts": {
+    "file": "_astro/community.astro_astro_type_script_index_0_lang.BvRk9kiK.js",
+    "name": "community.astro_astro_type_script_index_0_lang",
+    "src": "src/pages/community.astro?astro&type=script&index=0&lang.ts",
+    "isEntry": true
+  },
+  "_worker__astro/maplibre-gl-worker-C6xj8iGO.js": {
+    "src": "node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs",
+    "file": "_astro/maplibre-gl-worker-C6xj8iGO.js",
+    "isWorkerEntry": true,
+    "name": "maplibre-gl-worker",
+    "isDynamicEntry": false,
+    "isWorker": true
+  }
+}
