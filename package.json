@@ -16,9 +16,10 @@
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@astrojs/solid-js": "^7.1.6",
+    "@astrojs/solid-js": "^8.0.0",
     "@fontsource/alata": "^5.3.1",
     "@igor.dvlpr/astro-post-excerpt": "4.1.1-alpha.0",
+    "@solidjs/web": "^2.0.5",
     "astro": "^7.5.1",
     "astro-icon": "^1.2.0",
     "bootstrap": "^5.3.9",
@@ -29,7 +30,7 @@
     "sass": "1.109.0",
     "satori": "^0.65.0",
     "sharp": "^0.35.6",
-    "solid-js": "^1.9.19",
+    "solid-js": "^2.0.5",
     "ultrahtml": "^1.7.0"
   },
   "devDependencies": {

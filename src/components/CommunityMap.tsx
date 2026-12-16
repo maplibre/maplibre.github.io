@@ -8,7 +8,7 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker?worker&url";
 setWorkerUrl(workerUrl);
-import { onMount } from "solid-js";
+import { onSettled } from "solid-js";
 
 function shuffle(array) {
   let currentIndex = array.length;
@@ -26,7 +26,7 @@ function shuffle(array) {
 }
 
 export const CommunityMap = (props: any) => {
-  onMount(() => {
+  onSettled(() => {
     const map = new Map({
       container: "community-map",
       style: "https://demotiles.maplibre.org/style.json",

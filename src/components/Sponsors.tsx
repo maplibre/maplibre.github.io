@@ -1,9 +1,9 @@
-import { onMount } from "solid-js";
+import { onSettled } from "solid-js";
 import { goldSponsors, silverSponsors } from "../data/sponsors";
 import { shuffleList } from "../utils/shuffleList";
 
 export const Sponsors = (props: any) => {
-  onMount(() => {
+  onSettled(() => {
     shuffleList(".gold-list");
     shuffleList(".silver-list");
   });
