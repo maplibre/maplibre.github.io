@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-labelledby="title desc">
+<title id="title">Pull requests merged into the terrain branch, per month</title>
+<desc id="desc">2026. 171 merged in all; December counts Dec 1 to 10 only. Counted on December 10, 2026. Includes merges of main into the branch. Direct pushes without a PR (e.g. Sept) are not counted.</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+.bg{fill:#fcfcfb;stroke:#dddcd7;}
+.t1{fill:#0b0b0b;} .t2{fill:#52514e;} .t3{fill:#6f6e68;}
+.grid{stroke:#e6e5e1;stroke-width:1;} .axis{stroke:#b9b8b1;stroke-width:1;}
+.before{fill:#a7a59d;} .after{fill:#2a78d6;} .vt{fill:#2a78d6;} .oth{fill:#eb6834;}
+.othline{fill:none;stroke:#eb6834;stroke-width:2;}
+.after-l{fill:#86b6ef;} .none{fill:#d9d8d2;}
+.line1{fill:none;stroke:#2a78d6;stroke-width:2;} .line2{fill:none;stroke:#eb6834;stroke-width:2;}
+.dot1{fill:#2a78d6;stroke:#fcfcfb;stroke-width:2;} .dot2{fill:#eb6834;stroke:#fcfcfb;stroke-width:2;}
+.ref{stroke:#6f6e68;stroke-width:1.5;stroke-dasharray:5 4;fill:none;}
+.spine{stroke:#c9c8c1;stroke-width:2;}
+.chip-full{fill:#2a78d6;} .chip-part{fill:#86b6ef;} .chip-build{fill:#c9c8c1;} .chip-none{fill:#e6e5e1;}
+.hollow{fill:#fcfcfb;stroke:#2a78d6;stroke-width:2;stroke-dasharray:3 2;}
+.rowband{fill:#f3f2ef;}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19;stroke:#3a3a36;}
+.t1{fill:#f0efec;} .t2{fill:#c3c2b7;} .t3{fill:#9d9c93;}
+.grid{stroke:#2e2e2b;} .axis{stroke:#55544f;}
+.before{fill:#6b6a64;} .after{fill:#3987e5;} .vt{fill:#3987e5;} .oth{fill:#d95926;}
+.othline{stroke:#d95926;}
+.after-l{fill:#1c5cab;} .none{fill:#3a3a36;}
+.line1{stroke:#3987e5;} .line2{stroke:#d95926;}
+.dot1{fill:#3987e5;stroke:#1a1a19;} .dot2{fill:#d95926;stroke:#1a1a19;}
+.ref{stroke:#9d9c93;}
+.spine{stroke:#4a4a45;}
+.chip-full{fill:#3987e5;} .chip-part{fill:#1c5cab;} .chip-build{fill:#55544f;} .chip-none{fill:#2e2e2b;}
+.hollow{fill:#1a1a19;stroke:#3987e5;}
+.rowband{fill:#222220;}
+}
+</style>
+<rect x="0.5" y="0.5" width="759.0" height="419.0" rx="10" class="bg" />
+<text x="24.0" y="34.0" class="t1" font-size="17" font-weight="600">Pull requests merged into the terrain branch, per month</text>
+<text x="24.0" y="54.0" class="t2" font-size="12.5">2026. 171 merged in all; December counts Dec 1 to 10 only.</text>
+<line x1="96" y1="330.0" x2="726" y2="330.0" class="grid"/>
+<text x="88.0" y="334.0" class="t3" font-size="11" text-anchor="end">0</text>
+<line x1="96" y1="273.2" x2="726" y2="273.2" class="grid"/>
+<text x="88.0" y="277.2" class="t3" font-size="11" text-anchor="end">25</text>
+<line x1="96" y1="216.4" x2="726" y2="216.4" class="grid"/>
+<text x="88.0" y="220.4" class="t3" font-size="11" text-anchor="end">50</text>
+<line x1="96" y1="159.5" x2="726" y2="159.5" class="grid"/>
+<text x="88.0" y="163.5" class="t3" font-size="11" text-anchor="end">75</text>
+<line x1="96" y1="102.7" x2="726" y2="102.7" class="grid"/>
+<text x="88.0" y="106.7" class="t3" font-size="11" text-anchor="end">100</text>
+<text x="127.5" y="322.0" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+<text x="127.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Mar</text>
+<rect x="173.5" y="327.7" width="34.0" height="2.3" rx="3" class="vt" />
+<text x="190.5" y="319.7" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+<text x="190.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Apr</text>
+<text x="253.5" y="322.0" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+<text x="253.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">May</text>
+<text x="316.5" y="322.0" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+<text x="316.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Jun</text>
+<rect x="362.5" y="327.7" width="34.0" height="2.3" rx="3" class="vt" />
+<text x="379.5" y="319.7" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+<text x="379.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Jul</text>
+<rect x="425.5" y="325.5" width="34.0" height="4.5" rx="3" class="vt" />
+<text x="442.5" y="317.5" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">2</text>
+<text x="442.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Aug</text>
+<text x="505.5" y="322.0" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">0</text>
+<text x="505.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Sep</text>
+<rect x="551.5" y="264.1" width="34.0" height="65.9" rx="3" class="vt" />
+<text x="568.5" y="256.1" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">29</text>
+<text x="568.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Oct</text>
+<rect x="614.5" y="89.1" width="34.0" height="240.9" rx="3" class="vt" />
+<text x="631.5" y="81.1" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">106</text>
+<text x="631.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Nov</text>
+<rect x="677.5" y="257.3" width="34.0" height="72.7" rx="3" class="vt" />
+<text x="694.5" y="249.3" class="t1" font-size="12.5" font-weight="600" text-anchor="middle">32</text>
+<text x="694.5" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Dec 1–10</text>
+<line x1="96" y1="330" x2="726" y2="330" class="axis"/>
+<text x="24.0" y="390.0" class="t3" font-size="11.5">Counted on December 10, 2026.</text><text x="24.0" y="406.0" class="t3" font-size="11.5">Includes merges of main into the branch. Direct pushes without a PR (e.g. Sept) are not counted.</text>
+</svg>

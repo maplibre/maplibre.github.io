@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 744" width="760" height="744" role="img" aria-labelledby="title desc">
+<title id="title">Where native 3D terrain runs: before the work and now</title>
+<desc id="desc">Before: every release so far (no terrain). Now: the terrain branch, not yet released. ● renders, with API (platforms) or device tests (backends)   ◐ renders or runs tests, with a named gap   ○ builds and tests pass; no terrain API. Source: the branch&#x27;s design notes and CI on 2026-12-10.</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+.bg{fill:#fcfcfb;stroke:#dddcd7;}
+.t1{fill:#0b0b0b;} .t2{fill:#52514e;} .t3{fill:#6f6e68;}
+.grid{stroke:#e6e5e1;stroke-width:1;} .axis{stroke:#b9b8b1;stroke-width:1;}
+.before{fill:#a7a59d;} .after{fill:#2a78d6;} .vt{fill:#2a78d6;} .oth{fill:#eb6834;}
+.othline{fill:none;stroke:#eb6834;stroke-width:2;}
+.after-l{fill:#86b6ef;} .none{fill:#d9d8d2;}
+.line1{fill:none;stroke:#2a78d6;stroke-width:2;} .line2{fill:none;stroke:#eb6834;stroke-width:2;}
+.dot1{fill:#2a78d6;stroke:#fcfcfb;stroke-width:2;} .dot2{fill:#eb6834;stroke:#fcfcfb;stroke-width:2;}
+.ref{stroke:#6f6e68;stroke-width:1.5;stroke-dasharray:5 4;fill:none;}
+.spine{stroke:#c9c8c1;stroke-width:2;}
+.chip-full{fill:#2a78d6;} .chip-part{fill:#86b6ef;} .chip-build{fill:#c9c8c1;} .chip-none{fill:#e6e5e1;}
+.hollow{fill:#fcfcfb;stroke:#2a78d6;stroke-width:2;stroke-dasharray:3 2;}
+.rowband{fill:#f3f2ef;}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19;stroke:#3a3a36;}
+.t1{fill:#f0efec;} .t2{fill:#c3c2b7;} .t3{fill:#9d9c93;}
+.grid{stroke:#2e2e2b;} .axis{stroke:#55544f;}
+.before{fill:#6b6a64;} .after{fill:#3987e5;} .vt{fill:#3987e5;} .oth{fill:#d95926;}
+.othline{stroke:#d95926;}
+.after-l{fill:#1c5cab;} .none{fill:#3a3a36;}
+.line1{stroke:#3987e5;} .line2{stroke:#d95926;}
+.dot1{fill:#3987e5;stroke:#1a1a19;} .dot2{fill:#d95926;stroke:#1a1a19;}
+.ref{stroke:#9d9c93;}
+.spine{stroke:#4a4a45;}
+.chip-full{fill:#3987e5;} .chip-part{fill:#1c5cab;} .chip-build{fill:#55544f;} .chip-none{fill:#2e2e2b;}
+.hollow{fill:#1a1a19;stroke:#3987e5;}
+.rowband{fill:#222220;}
+}
+</style>
+<rect x="0.5" y="0.5" width="759.0" height="743.0" rx="10" class="bg" />
+<text x="24.0" y="34.0" class="t1" font-size="17" font-weight="600">Where native 3D terrain runs: before the work and now</text>
+<text x="24.0" y="54.0" class="t2" font-size="12.5">Before: every release so far (no terrain). Now: the terrain branch, not yet released.</text>
+
+
+<text x="150.0" y="92.0" class="t2" font-size="12" font-weight="600">Before</text>
+<text x="250.0" y="92.0" class="t2" font-size="12" font-weight="600">Now</text>
+<text x="24.0" y="132.0" class="t3" font-size="11" font-weight="600">GRAPHICS BACKENDS</text>
+<text x="24.0" y="157.0" class="t1" font-size="13" font-weight="600">Metal</text>
+<rect x="150.0" y="144.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="157.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="144.0" width="126.0" height="18.0" rx="9" class="chip-full" />
+<text x="258.0" y="157.0" class="t1" font-size="11">●</text>
+<text x="272.0" y="157.0" class="t1" font-size="11" font-weight="600">Renders, tested</text>
+<text x="386.0" y="157.0" class="t2" font-size="11.5">Drapes, ground layers, hides behind hills. Device-tested on</text>
+<text x="386.0" y="171.0" class="t2" font-size="11.5">iPhone 15 Pro Max and 16 Pro Max.</text>
+<rect x="14.0" y="182.0" width="732.0" height="44.0" rx="4" class="rowband" />
+<text x="24.0" y="201.0" class="t1" font-size="13" font-weight="600">OpenGL</text>
+<rect x="150.0" y="188.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="201.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="188.0" width="126.0" height="18.0" rx="9" class="chip-full" />
+<text x="258.0" y="201.0" class="t1" font-size="11">●</text>
+<text x="272.0" y="201.0" class="t1" font-size="11" font-weight="600">Renders, tested</text>
+<text x="386.0" y="201.0" class="t2" font-size="11.5">Drapes, ground layers, hides behind hills. The most tested</text>
+<text x="386.0" y="215.0" class="t2" font-size="11.5">backend (Android).</text>
+<text x="24.0" y="245.0" class="t1" font-size="13" font-weight="600">Vulkan</text>
+<rect x="150.0" y="232.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="245.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="232.0" width="126.0" height="18.0" rx="9" class="chip-part" />
+<text x="258.0" y="245.0" class="t1" font-size="11">◐</text>
+<text x="272.0" y="245.0" class="t1" font-size="11" font-weight="600">Renders, partial</text>
+<text x="386.0" y="245.0" class="t2" font-size="11.5">Drapes, ground layers, hides behind hills. Open gap: drape</text>
+<text x="386.0" y="259.0" class="t2" font-size="11.5">mip chain.</text>
+<rect x="14.0" y="270.0" width="732.0" height="44.0" rx="4" class="rowband" />
+<text x="24.0" y="289.0" class="t1" font-size="13" font-weight="600">WebGPU</text>
+<rect x="150.0" y="276.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="289.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="276.0" width="126.0" height="18.0" rx="9" class="chip-part" />
+<text x="258.0" y="289.0" class="t1" font-size="11">◐</text>
+<text x="272.0" y="289.0" class="t1" font-size="11" font-weight="600">Renders, partial</text>
+<text x="386.0" y="289.0" class="t2" font-size="11.5">The full terrain render-test folder runs in CI on macOS</text>
+<text x="386.0" y="303.0" class="t2" font-size="11.5">(Dawn and wgpu).</text>
+<text x="24.0" y="338.0" class="t3" font-size="11" font-weight="600">PLATFORMS</text>
+<text x="24.0" y="363.0" class="t1" font-size="13" font-weight="600">iOS</text>
+<rect x="150.0" y="350.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="363.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="350.0" width="126.0" height="18.0" rx="9" class="chip-full" />
+<text x="258.0" y="363.0" class="t1" font-size="11">●</text>
+<text x="272.0" y="363.0" class="t1" font-size="11" font-weight="600">Renders + API</text>
+<text x="386.0" y="363.0" class="t2" font-size="11.5">Runtime terrain, ground height, eye camera and field of view,</text>
+<text x="386.0" y="377.0" class="t2" font-size="11.5">haze, picking, gestures.</text>
+<rect x="14.0" y="388.0" width="732.0" height="44.0" rx="4" class="rowband" />
+<text x="24.0" y="407.0" class="t1" font-size="13" font-weight="600">Android</text>
+<rect x="150.0" y="394.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="407.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="394.0" width="126.0" height="18.0" rx="9" class="chip-full" />
+<text x="258.0" y="407.0" class="t1" font-size="11">●</text>
+<text x="272.0" y="407.0" class="t1" font-size="11" font-weight="600">Renders + API</text>
+<text x="386.0" y="407.0" class="t2" font-size="11.5">Terrain API, ground height, eye camera and field of view,</text>
+<text x="386.0" y="421.0" class="t2" font-size="11.5">haze, picking, gestures.</text>
+<text x="24.0" y="451.0" class="t1" font-size="13" font-weight="600">macOS</text>
+<rect x="150.0" y="438.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="451.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="438.0" width="126.0" height="18.0" rx="9" class="chip-part" />
+<text x="258.0" y="451.0" class="t1" font-size="11">◐</text>
+<text x="272.0" y="451.0" class="t1" font-size="11" font-weight="600">Renders, partial</text>
+<text x="386.0" y="451.0" class="t2" font-size="11.5">Renders terrain from style JSON on Metal; MLNMapView terrain</text>
+<text x="386.0" y="465.0" class="t2" font-size="11.5">API not wired yet.</text>
+<rect x="14.0" y="476.0" width="732.0" height="30.0" rx="4" class="rowband" />
+<text x="24.0" y="495.0" class="t1" font-size="13" font-weight="600">Linux</text>
+<rect x="150.0" y="482.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="495.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="482.0" width="126.0" height="18.0" rx="9" class="chip-part" />
+<text x="258.0" y="495.0" class="t1" font-size="11">◐</text>
+<text x="272.0" y="495.0" class="t1" font-size="11" font-weight="600">Tests run in CI</text>
+<text x="386.0" y="495.0" class="t2" font-size="11.5">Terrain unit and render tests run in CI on OpenGL and Vulkan.</text>
+<text x="24.0" y="525.0" class="t1" font-size="13" font-weight="600">Windows</text>
+<rect x="150.0" y="512.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="525.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="512.0" width="126.0" height="18.0" rx="9" class="chip-build" />
+<text x="258.0" y="525.0" class="t1" font-size="11">○</text>
+<text x="272.0" y="525.0" class="t1" font-size="11" font-weight="600">Build and test pass</text>
+<text x="386.0" y="525.0" class="t2" font-size="11.5">Build and test pass in CI (Qt and Node jobs). No terrain API</text>
+<text x="386.0" y="539.0" class="t2" font-size="11.5">yet.</text>
+<rect x="14.0" y="550.0" width="732.0" height="30.0" rx="4" class="rowband" />
+<text x="24.0" y="569.0" class="t1" font-size="13" font-weight="600">Qt</text>
+<rect x="150.0" y="556.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="569.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="556.0" width="126.0" height="18.0" rx="9" class="chip-build" />
+<text x="258.0" y="569.0" class="t1" font-size="11">○</text>
+<text x="272.0" y="569.0" class="t1" font-size="11" font-weight="600">Build and test pass</text>
+<text x="386.0" y="569.0" class="t2" font-size="11.5">Build and test pass in CI. No terrain API yet.</text>
+<text x="24.0" y="599.0" class="t1" font-size="13" font-weight="600">Node</text>
+<rect x="150.0" y="586.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="599.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="586.0" width="126.0" height="18.0" rx="9" class="chip-build" />
+<text x="258.0" y="599.0" class="t1" font-size="11">○</text>
+<text x="272.0" y="599.0" class="t1" font-size="11" font-weight="600">Build and test pass</text>
+<text x="386.0" y="599.0" class="t2" font-size="11.5">Build and test pass in CI. No terrain API yet.</text>
+<rect x="14.0" y="610.0" width="732.0" height="30.0" rx="4" class="rowband" />
+<text x="24.0" y="629.0" class="t1" font-size="13" font-weight="600">Rust</text>
+<rect x="150.0" y="616.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="629.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="616.0" width="126.0" height="18.0" rx="9" class="chip-build" />
+<text x="258.0" y="629.0" class="t1" font-size="11">○</text>
+<text x="272.0" y="629.0" class="t1" font-size="11" font-weight="600">Build and test pass</text>
+<text x="386.0" y="629.0" class="t2" font-size="11.5">Build and test pass in CI. No terrain API yet.</text>
+<text x="24.0" y="659.0" class="t1" font-size="13" font-weight="600">OpenHarmony</text>
+<rect x="150.0" y="646.0" width="84.0" height="18.0" rx="9" class="chip-none" />
+<text x="192.0" y="659.0" class="t3" font-size="11" text-anchor="middle">No terrain</text>
+<rect x="250.0" y="646.0" width="126.0" height="18.0" rx="9" class="chip-build" />
+<text x="258.0" y="659.0" class="t1" font-size="11">○</text>
+<text x="272.0" y="659.0" class="t1" font-size="11" font-weight="600">Build and test pass</text>
+<text x="386.0" y="659.0" class="t2" font-size="11.5">Build and test pass in CI. No terrain API yet.</text>
+<text x="24.0" y="714.0" class="t3" font-size="11.5">● renders, with API (platforms) or device tests (backends)   ◐ renders or runs tests, with a named gap   ○ builds and tests pass; no terrain API.</text><text x="24.0" y="730.0" class="t3" font-size="11.5">Source: the branch&#x27;s design notes and CI on 2026-12-10.</text>
+</svg>

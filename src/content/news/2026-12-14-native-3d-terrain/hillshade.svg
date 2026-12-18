@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 690" width="760" height="690" role="img" aria-labelledby="title desc">
+<title id="title">Hillshade: prepare passes run once instead of every frame</title>
+<desc id="desc">Lower is better. Both fixes landed on main, so they help every native map, with or without terrain. Device: Apple M1 Max, Metal, release, headless 1536 × 1536, 16 visible hillshade tiles. Offscreen passes per frame 520 to 16.</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+.bg{fill:#fcfcfb;stroke:#dddcd7;}
+.t1{fill:#0b0b0b;} .t2{fill:#52514e;} .t3{fill:#6f6e68;}
+.grid{stroke:#e6e5e1;stroke-width:1;} .axis{stroke:#b9b8b1;stroke-width:1;}
+.before{fill:#a7a59d;} .after{fill:#2a78d6;} .vt{fill:#2a78d6;} .oth{fill:#eb6834;}
+.othline{fill:none;stroke:#eb6834;stroke-width:2;}
+.after-l{fill:#86b6ef;} .none{fill:#d9d8d2;}
+.line1{fill:none;stroke:#2a78d6;stroke-width:2;} .line2{fill:none;stroke:#eb6834;stroke-width:2;}
+.dot1{fill:#2a78d6;stroke:#fcfcfb;stroke-width:2;} .dot2{fill:#eb6834;stroke:#fcfcfb;stroke-width:2;}
+.ref{stroke:#6f6e68;stroke-width:1.5;stroke-dasharray:5 4;fill:none;}
+.spine{stroke:#c9c8c1;stroke-width:2;}
+.chip-full{fill:#2a78d6;} .chip-part{fill:#86b6ef;} .chip-build{fill:#c9c8c1;} .chip-none{fill:#e6e5e1;}
+.hollow{fill:#fcfcfb;stroke:#2a78d6;stroke-width:2;stroke-dasharray:3 2;}
+.rowband{fill:#f3f2ef;}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19;stroke:#3a3a36;}
+.t1{fill:#f0efec;} .t2{fill:#c3c2b7;} .t3{fill:#9d9c93;}
+.grid{stroke:#2e2e2b;} .axis{stroke:#55544f;}
+.before{fill:#6b6a64;} .after{fill:#3987e5;} .vt{fill:#3987e5;} .oth{fill:#d95926;}
+.othline{stroke:#d95926;}
+.after-l{fill:#1c5cab;} .none{fill:#3a3a36;}
+.line1{stroke:#3987e5;} .line2{stroke:#d95926;}
+.dot1{fill:#3987e5;stroke:#1a1a19;} .dot2{fill:#d95926;stroke:#1a1a19;}
+.ref{stroke:#9d9c93;}
+.spine{stroke:#4a4a45;}
+.chip-full{fill:#3987e5;} .chip-part{fill:#1c5cab;} .chip-build{fill:#55544f;} .chip-none{fill:#2e2e2b;}
+.hollow{fill:#1a1a19;stroke:#3987e5;}
+.rowband{fill:#222220;}
+}
+</style>
+<rect x="0.5" y="0.5" width="759.0" height="689.0" rx="10" class="bg" />
+<text x="24.0" y="34.0" class="t1" font-size="17" font-weight="600">Hillshade: prepare passes run once instead of every frame</text>
+<text x="24.0" y="54.0" class="t2" font-size="12.5">Lower is better. Both fixes landed on main, so they help every native map, with or without terrain.</text>
+<rect x="24.0" y="70.0" width="12.0" height="12.0" rx="2" class="before" />
+<text x="42.0" y="80.0" class="t2" font-size="12">Before</text>
+<rect x="104.0" y="70.0" width="12.0" height="12.0" rx="2" class="after" />
+<text x="122.0" y="80.0" class="t2" font-size="12">After</text><text x="24.0" y="108.0" class="t2" font-size="12.5" font-weight="600">Frame time</text><line x1="118.0" y1="133.0" x2="118.0" y2="182.0" class="grid"/>
+<line x1="118.0" y1="211.0" x2="118.0" y2="260.0" class="grid"/>
+<line x1="118.0" y1="289.0" x2="118.0" y2="338.0" class="grid"/>
+<text x="118.0" y="356.0" class="t3" font-size="11" text-anchor="middle">0</text>
+<line x1="204.0" y1="133.0" x2="204.0" y2="182.0" class="grid"/>
+<line x1="204.0" y1="211.0" x2="204.0" y2="260.0" class="grid"/>
+<line x1="204.0" y1="289.0" x2="204.0" y2="338.0" class="grid"/>
+<text x="204.0" y="356.0" class="t3" font-size="11" text-anchor="middle">30</text>
+<line x1="290.0" y1="133.0" x2="290.0" y2="182.0" class="grid"/>
+<line x1="290.0" y1="211.0" x2="290.0" y2="260.0" class="grid"/>
+<line x1="290.0" y1="289.0" x2="290.0" y2="338.0" class="grid"/>
+<text x="290.0" y="356.0" class="t3" font-size="11" text-anchor="middle">60</text>
+<line x1="376.0" y1="133.0" x2="376.0" y2="182.0" class="grid"/>
+<line x1="376.0" y1="211.0" x2="376.0" y2="260.0" class="grid"/>
+<line x1="376.0" y1="289.0" x2="376.0" y2="338.0" class="grid"/>
+<text x="376.0" y="356.0" class="t3" font-size="11" text-anchor="middle">90</text>
+<line x1="462.0" y1="133.0" x2="462.0" y2="182.0" class="grid"/>
+<line x1="462.0" y1="211.0" x2="462.0" y2="260.0" class="grid"/>
+<line x1="462.0" y1="289.0" x2="462.0" y2="338.0" class="grid"/>
+<text x="462.0" y="356.0" class="t3" font-size="11" text-anchor="middle">120</text>
+<line x1="548.0" y1="133.0" x2="548.0" y2="182.0" class="grid"/>
+<line x1="548.0" y1="211.0" x2="548.0" y2="260.0" class="grid"/>
+<line x1="548.0" y1="289.0" x2="548.0" y2="338.0" class="grid"/>
+<text x="548.0" y="356.0" class="t3" font-size="11" text-anchor="middle">150</text>
+<text x="548.0" y="372.0" class="t3" font-size="11" text-anchor="end">wall time per frame, ms</text>
+<text x="24.0" y="128.0" class="t1" font-size="13" font-weight="600">Still map after a pan</text>
+<text x="108.0" y="149.0" class="t2" font-size="12" text-anchor="end">Before</text>
+<rect x="118.0" y="136.0" width="381.3" height="16.0" rx="3" class="before" />
+<text x="507.3" y="149.0" class="t2" font-size="12.5">133 ms</text>
+<text x="108.0" y="171.0" class="t2" font-size="12" text-anchor="end">After</text>
+<rect x="118.0" y="158.0" width="7.7" height="16.0" rx="3" class="after" />
+<text x="133.7" y="171.0" class="t1" font-size="12.5" font-weight="600">2.7 ms</text>
+<text x="24.0" y="206.0" class="t1" font-size="13" font-weight="600">During a pan</text>
+<text x="108.0" y="227.0" class="t2" font-size="12" text-anchor="end">Before</text>
+<rect x="118.0" y="214.0" width="169.1" height="16.0" rx="3" class="before" />
+<text x="295.1" y="227.0" class="t2" font-size="12.5">59 ms</text>
+<text x="108.0" y="249.0" class="t2" font-size="12" text-anchor="end">After</text>
+<rect x="118.0" y="236.0" width="51.6" height="16.0" rx="3" class="after" />
+<text x="177.6" y="249.0" class="t1" font-size="12.5" font-weight="600">18 ms</text>
+<text x="24.0" y="284.0" class="t1" font-size="13" font-weight="600">Still map</text>
+<text x="108.0" y="305.0" class="t2" font-size="12" text-anchor="end">Before</text>
+<rect x="118.0" y="292.0" width="23.2" height="16.0" rx="3" class="before" />
+<text x="149.2" y="305.0" class="t2" font-size="12.5">8.1 ms</text>
+<text x="108.0" y="327.0" class="t2" font-size="12" text-anchor="end">After</text>
+<rect x="118.0" y="314.0" width="7.7" height="16.0" rx="3" class="after" />
+<text x="133.7" y="327.0" class="t1" font-size="12.5" font-weight="600">2.7 ms</text>
+<line x1="118.0" y1="133.0" x2="118.0" y2="182.0" class="axis"/>
+<line x1="118.0" y1="211.0" x2="118.0" y2="260.0" class="axis"/>
+<line x1="118.0" y1="289.0" x2="118.0" y2="338.0" class="axis"/><text x="24.0" y="426.0" class="t2" font-size="12.5" font-weight="600">Memory</text><line x1="118.0" y1="451.0" x2="118.0" y2="500.0" class="grid"/>
+<line x1="118.0" y1="529.0" x2="118.0" y2="578.0" class="grid"/>
+<text x="118.0" y="596.0" class="t3" font-size="11" text-anchor="middle">0</text>
+<line x1="204.0" y1="451.0" x2="204.0" y2="500.0" class="grid"/>
+<line x1="204.0" y1="529.0" x2="204.0" y2="578.0" class="grid"/>
+<text x="204.0" y="596.0" class="t3" font-size="11" text-anchor="middle">120</text>
+<line x1="290.0" y1="451.0" x2="290.0" y2="500.0" class="grid"/>
+<line x1="290.0" y1="529.0" x2="290.0" y2="578.0" class="grid"/>
+<text x="290.0" y="596.0" class="t3" font-size="11" text-anchor="middle">240</text>
+<line x1="376.0" y1="451.0" x2="376.0" y2="500.0" class="grid"/>
+<line x1="376.0" y1="529.0" x2="376.0" y2="578.0" class="grid"/>
+<text x="376.0" y="596.0" class="t3" font-size="11" text-anchor="middle">360</text>
+<line x1="462.0" y1="451.0" x2="462.0" y2="500.0" class="grid"/>
+<line x1="462.0" y1="529.0" x2="462.0" y2="578.0" class="grid"/>
+<text x="462.0" y="596.0" class="t3" font-size="11" text-anchor="middle">480</text>
+<line x1="548.0" y1="451.0" x2="548.0" y2="500.0" class="grid"/>
+<line x1="548.0" y1="529.0" x2="548.0" y2="578.0" class="grid"/>
+<text x="548.0" y="596.0" class="t3" font-size="11" text-anchor="middle">600</text>
+<text x="548.0" y="612.0" class="t3" font-size="11" text-anchor="end">memory, MB</text>
+<text x="24.0" y="446.0" class="t1" font-size="13" font-weight="600">Process memory after a pan</text>
+<text x="108.0" y="467.0" class="t2" font-size="12" text-anchor="end">Before</text>
+<rect x="118.0" y="454.0" width="399.2" height="16.0" rx="3" class="before" />
+<text x="525.2" y="467.0" class="t2" font-size="12.5">557 MB</text>
+<text x="108.0" y="489.0" class="t2" font-size="12" text-anchor="end">After</text>
+<rect x="118.0" y="476.0" width="88.2" height="16.0" rx="3" class="after" />
+<text x="214.2" y="489.0" class="t1" font-size="12.5" font-weight="600">123 MB</text>
+<text x="24.0" y="524.0" class="t1" font-size="13" font-weight="600">GPU texture memory after a pan</text>
+<text x="108.0" y="545.0" class="t2" font-size="12" text-anchor="end">Before</text>
+<rect x="118.0" y="532.0" width="206.0" height="16.0" rx="3" class="before" />
+<text x="332.0" y="545.0" class="t2" font-size="12.5">287.5 MB</text>
+<text x="108.0" y="567.0" class="t2" font-size="12" text-anchor="end">After</text>
+<rect x="118.0" y="554.0" width="36.3" height="16.0" rx="3" class="after" />
+<text x="162.3" y="567.0" class="t1" font-size="12.5" font-weight="600">50.6 MB</text>
+<line x1="118.0" y1="451.0" x2="118.0" y2="500.0" class="axis"/>
+<line x1="118.0" y1="529.0" x2="118.0" y2="578.0" class="axis"/>
+<text x="24.0" y="660.0" class="t3" font-size="11.5">Device: Apple M1 Max, Metal, release, headless 1536 × 1536, 16 visible hillshade tiles. Offscreen passes per frame 520 to 16.</text>
+</svg>
