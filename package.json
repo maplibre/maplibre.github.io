@@ -19,7 +19,7 @@
     "@astrojs/solid-js": "^8.0.1",
     "@fontsource/alata": "^5.3.1",
     "@igor.dvlpr/astro-post-excerpt": "4.1.1-alpha.0",
-    "@solidjs/web": "^2.0.5",
+    "@solidjs/web": "^2.0.6",
     "astro": "^7.5.2",
     "astro-icon": "^1.2.0",
     "bootstrap": "^5.3.9",
@@ -30,7 +30,7 @@
     "sass": "1.109.0",
     "satori": "^0.67.1",
     "sharp": "^0.35.6",
-    "solid-js": "^2.0.5",
+    "solid-js": "^2.0.6",
     "ultrahtml": "^1.7.0"
   },
   "devDependencies": {
