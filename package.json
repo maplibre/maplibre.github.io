@@ -13,7 +13,7 @@
     "postinstall": "cp -r node_modules/@fontsource/alata/files public/"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/solid-js": "^8.0.1",
