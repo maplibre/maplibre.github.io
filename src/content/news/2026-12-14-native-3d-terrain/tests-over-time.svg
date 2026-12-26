@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" width="760" height="450" role="img" aria-labelledby="title desc">
+<title id="title">Terrain tests on the branch over time</title>
+<desc id="desc">Counted from the branch&#x27;s git history at each date. Render tests: 27 of the 48 are ignored on every backend, each with a written reason, so 21 run on every backend. Unit tests: TEST and TEST_F cases in files named terrain* (other files also test terrain). Source: the terrain branch&#x27;s git history.</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+.bg{fill:#fcfcfb;stroke:#dddcd7;}
+.t1{fill:#0b0b0b;} .t2{fill:#52514e;} .t3{fill:#6f6e68;}
+.grid{stroke:#e6e5e1;stroke-width:1;} .axis{stroke:#b9b8b1;stroke-width:1;}
+.before{fill:#a7a59d;} .after{fill:#2a78d6;} .vt{fill:#2a78d6;} .oth{fill:#eb6834;}
+.othline{fill:none;stroke:#eb6834;stroke-width:2;}
+.after-l{fill:#86b6ef;} .none{fill:#d9d8d2;}
+.line1{fill:none;stroke:#2a78d6;stroke-width:2;} .line2{fill:none;stroke:#eb6834;stroke-width:2;}
+.dot1{fill:#2a78d6;stroke:#fcfcfb;stroke-width:2;} .dot2{fill:#eb6834;stroke:#fcfcfb;stroke-width:2;}
+.ref{stroke:#6f6e68;stroke-width:1.5;stroke-dasharray:5 4;fill:none;}
+.spine{stroke:#c9c8c1;stroke-width:2;}
+.chip-full{fill:#2a78d6;} .chip-part{fill:#86b6ef;} .chip-build{fill:#c9c8c1;} .chip-none{fill:#e6e5e1;}
+.hollow{fill:#fcfcfb;stroke:#2a78d6;stroke-width:2;stroke-dasharray:3 2;}
+.rowband{fill:#f3f2ef;}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19;stroke:#3a3a36;}
+.t1{fill:#f0efec;} .t2{fill:#c3c2b7;} .t3{fill:#9d9c93;}
+.grid{stroke:#2e2e2b;} .axis{stroke:#55544f;}
+.before{fill:#6b6a64;} .after{fill:#3987e5;} .vt{fill:#3987e5;} .oth{fill:#d95926;}
+.othline{stroke:#d95926;}
+.after-l{fill:#1c5cab;} .none{fill:#3a3a36;}
+.line1{stroke:#3987e5;} .line2{stroke:#d95926;}
+.dot1{fill:#3987e5;stroke:#1a1a19;} .dot2{fill:#d95926;stroke:#1a1a19;}
+.ref{stroke:#9d9c93;}
+.spine{stroke:#4a4a45;}
+.chip-full{fill:#3987e5;} .chip-part{fill:#1c5cab;} .chip-build{fill:#55544f;} .chip-none{fill:#2e2e2b;}
+.hollow{fill:#1a1a19;stroke:#3987e5;}
+.rowband{fill:#222220;}
+}
+</style>
+<rect x="0.5" y="0.5" width="759.0" height="449.0" rx="10" class="bg" />
+<text x="24.0" y="34.0" class="t1" font-size="17" font-weight="600">Terrain tests on the branch over time</text>
+<text x="24.0" y="54.0" class="t2" font-size="12.5">Counted from the branch&#x27;s git history at each date.</text>
+<text x="64.0" y="92.0" class="t1" font-size="13" font-weight="600">Terrain render test cases</text>
+<line x1="64" y1="330.0" x2="364" y2="330.0" class="grid"/>
+<text x="58.0" y="334.0" class="t3" font-size="11" text-anchor="end">0</text>
+<line x1="64" y1="264.0" x2="364" y2="264.0" class="grid"/>
+<text x="58.0" y="268.0" class="t3" font-size="11" text-anchor="end">15</text>
+<line x1="64" y1="198.0" x2="364" y2="198.0" class="grid"/>
+<text x="58.0" y="202.0" class="t3" font-size="11" text-anchor="end">30</text>
+<line x1="64" y1="132.0" x2="364" y2="132.0" class="grid"/>
+<text x="58.0" y="136.0" class="t3" font-size="11" text-anchor="end">45</text>
+<line x1="64" y1="158.4" x2="364" y2="158.4" class="ref"/>
+<text x="68.0" y="152.4" class="t2" font-size="11">GL JS: 39</text>
+<path d="M64.0 303.6 H104.4 V303.6 H150.5 V294.8 H190.9 V294.8 H231.3 V294.8 H242.8 V286.0 H260.2 V145.2 H277.5 V140.8 H294.8 V123.2 H312.1 V123.2 H346.7 V123.2 H364.0 V118.8" class="line1"/>
+<circle cx="64.0" cy="303.6" r="4" class="dot1"/>
+<circle cx="104.4" cy="303.6" r="4" class="dot1"/>
+<circle cx="150.5" cy="294.8" r="4" class="dot1"/>
+<circle cx="190.9" cy="294.8" r="4" class="dot1"/>
+<circle cx="231.3" cy="294.8" r="4" class="dot1"/>
+<circle cx="242.8" cy="286.0" r="4" class="dot1"/>
+<circle cx="260.2" cy="145.2" r="4" class="dot1"/>
+<circle cx="277.5" cy="140.8" r="4" class="dot1"/>
+<circle cx="294.8" cy="123.2" r="4" class="dot1"/>
+<circle cx="312.1" cy="123.2" r="4" class="dot1"/>
+<circle cx="346.7" cy="123.2" r="4" class="dot1"/>
+<circle cx="364.0" cy="118.8" r="4" class="dot1"/>
+<text x="150.5" y="282.8" class="t1" font-size="11.5" font-weight="600" text-anchor="start">8 until Nov 17</text>
+<text x="362.0" y="108.8" class="t1" font-size="11.5" font-weight="600" text-anchor="end">48</text>
+<text x="64.0" y="348.0" class="t3" font-size="11" text-anchor="middle">Oct 19</text>
+<text x="185.2" y="348.0" class="t3" font-size="11" text-anchor="middle">Nov 9</text>
+<text x="300.5" y="348.0" class="t3" font-size="11" text-anchor="middle">Nov 29</text>
+<text x="364.0" y="348.0" class="t3" font-size="11" text-anchor="middle">Dec 10</text>
+<line x1="64" y1="330" x2="364" y2="330" class="axis"/>
+<text x="430.0" y="92.0" class="t1" font-size="13" font-weight="600">Terrain unit test cases</text>
+<line x1="430" y1="330.0" x2="730" y2="330.0" class="grid"/>
+<text x="424.0" y="334.0" class="t3" font-size="11" text-anchor="end">0</text>
+<line x1="430" y1="259.6" x2="730" y2="259.6" class="grid"/>
+<text x="424.0" y="263.6" class="t3" font-size="11" text-anchor="end">80</text>
+<line x1="430" y1="189.2" x2="730" y2="189.2" class="grid"/>
+<text x="424.0" y="193.2" class="t3" font-size="11" text-anchor="end">160</text>
+<line x1="430" y1="118.8" x2="730" y2="118.8" class="grid"/>
+<text x="424.0" y="122.8" class="t3" font-size="11" text-anchor="end">240</text>
+<path d="M430.0 304.5 H470.4 V296.6 H516.5 V269.3 H556.9 V236.7 H597.3 V176.0 H608.8 V170.7 H626.2 V170.7 H643.5 V161.0 H660.8 V149.6 H678.1 V146.1 H712.7 V146.1 H730.0 V117.9" class="line1"/>
+<circle cx="430.0" cy="304.5" r="4" class="dot1"/>
+<circle cx="470.4" cy="296.6" r="4" class="dot1"/>
+<circle cx="516.5" cy="269.3" r="4" class="dot1"/>
+<circle cx="556.9" cy="236.7" r="4" class="dot1"/>
+<circle cx="597.3" cy="176.0" r="4" class="dot1"/>
+<circle cx="608.8" cy="170.7" r="4" class="dot1"/>
+<circle cx="626.2" cy="170.7" r="4" class="dot1"/>
+<circle cx="643.5" cy="161.0" r="4" class="dot1"/>
+<circle cx="660.8" cy="149.6" r="4" class="dot1"/>
+<circle cx="678.1" cy="146.1" r="4" class="dot1"/>
+<circle cx="712.7" cy="146.1" r="4" class="dot1"/>
+<circle cx="730.0" cy="117.9" r="4" class="dot1"/>
+<text x="436.0" y="296.5" class="t1" font-size="11.5" font-weight="600" text-anchor="start">29</text>
+<text x="728.0" y="107.9" class="t1" font-size="11.5" font-weight="600" text-anchor="end">241</text>
+<text x="430.0" y="348.0" class="t3" font-size="11" text-anchor="middle">Oct 19</text>
+<text x="551.2" y="348.0" class="t3" font-size="11" text-anchor="middle">Nov 9</text>
+<text x="666.5" y="348.0" class="t3" font-size="11" text-anchor="middle">Nov 29</text>
+<text x="730.0" y="348.0" class="t3" font-size="11" text-anchor="middle">Dec 10</text>
+<line x1="430" y1="330" x2="730" y2="330" class="axis"/>
+<text x="24.0" y="404.0" class="t3" font-size="11.5">Render tests: 27 of the 48 are ignored on every backend, each with a written</text><text x="24.0" y="420.0" class="t3" font-size="11.5">reason, so 21 run on every backend. Unit tests: TEST and TEST_F cases in files named terrain* (other files also test terrain).</text><text x="24.0" y="436.0" class="t3" font-size="11.5">Source: the terrain branch&#x27;s git history.</text>
+</svg>

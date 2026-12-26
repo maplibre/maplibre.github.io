@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-labelledby="title desc">
+<title id="title">Pull requests per week</title>
+<desc id="desc">Merged and opened, terrain branch. The week of December 7 has four days of data (counted December 10).</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+.bg{fill:#fcfcfb;stroke:#dddcd7;}
+.t1{fill:#0b0b0b;} .t2{fill:#52514e;} .t3{fill:#6f6e68;}
+.grid{stroke:#e6e5e1;stroke-width:1;} .axis{stroke:#b9b8b1;stroke-width:1;}
+.before{fill:#a7a59d;} .after{fill:#2a78d6;} .vt{fill:#2a78d6;} .oth{fill:#eb6834;}
+.othline{fill:none;stroke:#eb6834;stroke-width:2;}
+.after-l{fill:#86b6ef;} .none{fill:#d9d8d2;}
+.line1{fill:none;stroke:#2a78d6;stroke-width:2;} .line2{fill:none;stroke:#eb6834;stroke-width:2;}
+.dot1{fill:#2a78d6;stroke:#fcfcfb;stroke-width:2;} .dot2{fill:#eb6834;stroke:#fcfcfb;stroke-width:2;}
+.ref{stroke:#6f6e68;stroke-width:1.5;stroke-dasharray:5 4;fill:none;}
+.spine{stroke:#c9c8c1;stroke-width:2;}
+.chip-full{fill:#2a78d6;} .chip-part{fill:#86b6ef;} .chip-build{fill:#c9c8c1;} .chip-none{fill:#e6e5e1;}
+.hollow{fill:#fcfcfb;stroke:#2a78d6;stroke-width:2;stroke-dasharray:3 2;}
+.rowband{fill:#f3f2ef;}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19;stroke:#3a3a36;}
+.t1{fill:#f0efec;} .t2{fill:#c3c2b7;} .t3{fill:#9d9c93;}
+.grid{stroke:#2e2e2b;} .axis{stroke:#55544f;}
+.before{fill:#6b6a64;} .after{fill:#3987e5;} .vt{fill:#3987e5;} .oth{fill:#d95926;}
+.othline{stroke:#d95926;}
+.after-l{fill:#1c5cab;} .none{fill:#3a3a36;}
+.line1{stroke:#3987e5;} .line2{stroke:#d95926;}
+.dot1{fill:#3987e5;stroke:#1a1a19;} .dot2{fill:#d95926;stroke:#1a1a19;}
+.ref{stroke:#9d9c93;}
+.spine{stroke:#4a4a45;}
+.chip-full{fill:#3987e5;} .chip-part{fill:#1c5cab;} .chip-build{fill:#55544f;} .chip-none{fill:#2e2e2b;}
+.hollow{fill:#1a1a19;stroke:#3987e5;}
+.rowband{fill:#222220;}
+}
+</style>
+<rect x="0.5" y="0.5" width="759.0" height="409.0" rx="10" class="bg" />
+<text x="24.0" y="34.0" class="t1" font-size="17" font-weight="600">Pull requests per week</text>
+<text x="24.0" y="54.0" class="t2" font-size="12.5">Merged and opened, terrain branch.</text>
+<rect x="24.0" y="72.0" width="12.0" height="12.0" rx="2" class="oth" />
+<text x="42.0" y="82.0" class="t2" font-size="12">Merged</text>
+<rect x="110.0" y="72.0" width="12.0" height="12.0" rx="2" class="oth" opacity="0.4"/>
+<text x="128.0" y="82.0" class="t2" font-size="12">Opened</text>
+<line x1="70" y1="330.0" x2="710" y2="330.0" class="grid"/>
+<text x="62.0" y="334.0" class="t3" font-size="11" text-anchor="end">0</text>
+<line x1="70" y1="272.5" x2="710" y2="272.5" class="grid"/>
+<text x="62.0" y="276.5" class="t3" font-size="11" text-anchor="end">10</text>
+<line x1="70" y1="215.0" x2="710" y2="215.0" class="grid"/>
+<text x="62.0" y="219.0" class="t3" font-size="11" text-anchor="end">20</text>
+<line x1="70" y1="157.5" x2="710" y2="157.5" class="grid"/>
+<text x="62.0" y="161.5" class="t3" font-size="11" text-anchor="end">30</text>
+<line x1="70" y1="100.0" x2="710" y2="100.0" class="grid"/>
+<text x="62.0" y="104.0" class="t3" font-size="11" text-anchor="end">40</text>
+<rect x="81.2" y="272.5" width="27.2" height="57.5" rx="2" class="oth" />
+<text x="94.8" y="267.5" class="t1" font-size="11" font-weight="600" text-anchor="middle">10</text>
+<rect x="110.4" y="266.8" width="27.2" height="63.2" rx="2" class="oth" opacity="0.4"/>
+<text x="124.0" y="261.8" class="t2" font-size="11" text-anchor="middle">11</text>
+<text x="109.4" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Oct 19</text>
+<rect x="161.2" y="220.8" width="27.2" height="109.2" rx="2" class="oth" />
+<text x="174.8" y="215.8" class="t1" font-size="11" font-weight="600" text-anchor="middle">19</text>
+<rect x="190.4" y="226.5" width="27.2" height="103.5" rx="2" class="oth" opacity="0.4"/>
+<text x="204.0" y="221.5" class="t2" font-size="11" text-anchor="middle">18</text>
+<text x="189.4" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Oct 26</text>
+<rect x="241.2" y="266.8" width="27.2" height="63.2" rx="2" class="oth" />
+<text x="254.8" y="261.8" class="t1" font-size="11" font-weight="600" text-anchor="middle">11</text>
+<rect x="270.4" y="312.8" width="27.2" height="17.2" rx="2" class="oth" opacity="0.4"/>
+<text x="284.0" y="307.8" class="t2" font-size="11" text-anchor="middle">3</text>
+<text x="269.4" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Nov 2</text>
+<rect x="321.2" y="146.0" width="27.2" height="184.0" rx="2" class="oth" />
+<text x="334.8" y="141.0" class="t1" font-size="11" font-weight="600" text-anchor="middle">32</text>
+<rect x="350.4" y="151.8" width="27.2" height="178.2" rx="2" class="oth" opacity="0.4"/>
+<text x="364.0" y="146.8" class="t2" font-size="11" text-anchor="middle">31</text>
+<text x="349.4" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Nov 9</text>
+<rect x="401.2" y="163.2" width="27.2" height="166.8" rx="2" class="oth" />
+<text x="414.8" y="158.2" class="t1" font-size="11" font-weight="600" text-anchor="middle">29</text>
+<rect x="430.4" y="163.2" width="27.2" height="166.8" rx="2" class="oth" opacity="0.4"/>
+<text x="444.0" y="158.2" class="t2" font-size="11" text-anchor="middle">29</text>
+<text x="429.4" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Nov 16</text>
+<rect x="481.2" y="134.5" width="27.2" height="195.5" rx="2" class="oth" />
+<text x="494.8" y="129.5" class="t1" font-size="11" font-weight="600" text-anchor="middle">34</text>
+<rect x="510.4" y="128.8" width="27.2" height="201.2" rx="2" class="oth" opacity="0.4"/>
+<text x="524.0" y="123.8" class="t2" font-size="11" text-anchor="middle">35</text>
+<text x="509.4" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Nov 23</text>
+<rect x="561.2" y="301.2" width="27.2" height="28.8" rx="2" class="oth" />
+<text x="574.8" y="296.2" class="t1" font-size="11" font-weight="600" text-anchor="middle">5</text>
+<rect x="590.4" y="278.2" width="27.2" height="51.8" rx="2" class="oth" opacity="0.4"/>
+<text x="604.0" y="273.2" class="t2" font-size="11" text-anchor="middle">9</text>
+<text x="589.4" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Nov 30</text>
+<rect x="641.2" y="174.8" width="27.2" height="155.2" rx="2" class="oth" />
+<text x="654.8" y="169.8" class="t1" font-size="11" font-weight="600" text-anchor="middle">27</text>
+<rect x="670.4" y="169.0" width="27.2" height="161.0" rx="2" class="oth" opacity="0.4"/>
+<text x="684.0" y="164.0" class="t2" font-size="11" text-anchor="middle">28</text>
+<text x="669.4" y="348.0" class="t2" font-size="11.5" text-anchor="middle">Dec 7</text>
+<line x1="543.6" y1="100" x2="543.6" y2="330" class="ref"/>
+<text x="547.6" y="112.0" class="t3" font-size="11">Gap checklist filed</text>
+<text x="24.0" y="396.0" class="t3" font-size="11.5">The week of December 7 has four days of data (counted December 10).</text>
+</svg>
