@@ -1,98 +1,102 @@
 {
-  "_maplibre-gl-worker.u8LV9Bgr.js": {
-    "file": "_astro/maplibre-gl-worker.u8LV9Bgr.js",
+  "_maplibre-gl-989c462b.CrL36ha7.css": {
+    "file": "_astro/maplibre-gl-989c462b.CrL36ha7.css",
+    "src": "_maplibre-gl-989c462b.CrL36ha7.css"
+  },
+  "_maplibre-gl-worker.BHhPobQj.js": {
+    "file": "_astro/maplibre-gl-worker.BHhPobQj.js",
     "name": "maplibre-gl-worker",
     "assets": [
-      "_astro/maplibre-gl-worker-C6xj8iGO.js"
+      "_astro/maplibre-gl-worker-BOrYnPHS.js"
     ]
   },
-  "_prefetch.Dr31lufI.js": {
-    "file": "_astro/prefetch.Dr31lufI.js",
+  "_prefetch.Z4wzrt2F.js": {
+    "file": "_astro/prefetch.Z4wzrt2F.js",
     "name": "prefetch"
   },
   "_shuffleList.DOBlvJWM.js": {
     "file": "_astro/shuffleList.DOBlvJWM.js",
     "name": "shuffleList"
   },
-  "_web.D3Ib_ysv.js": {
-    "file": "_astro/web.D3Ib_ysv.js",
+  "_web.CQCbheAW.js": {
+    "file": "_astro/web.CQCbheAW.js",
     "name": "web"
   },
   "astro:scripts/page.js": {
-    "file": "_astro/page.CZpLv-iH.js",
+    "file": "_astro/page.Cv91blHT.js",
     "name": "page",
     "src": "astro:scripts/page.js",
     "isEntry": true,
     "imports": [
-      "_prefetch.Dr31lufI.js"
+      "_prefetch.Z4wzrt2F.js"
     ]
   },
   "node_modules/@astrojs/solid-js/dist/client.js": {
-    "file": "_astro/client.Bfuc5_EV.js",
+    "file": "_astro/client.fJZpNL_X.js",
     "name": "client",
     "src": "node_modules/@astrojs/solid-js/dist/client.js",
     "isEntry": true,
     "imports": [
-      "_web.D3Ib_ysv.js"
+      "_web.CQCbheAW.js"
     ]
   },
   "node_modules/astro/components/ClientRouter.astro?astro&type=script&index=0&lang.ts": {
-    "file": "_astro/ClientRouter.astro_astro_type_script_index_0_lang.D4D63INt.js",
+    "file": "_astro/ClientRouter.astro_astro_type_script_index_0_lang.C__68ujx.js",
     "name": "ClientRouter.astro_astro_type_script_index_0_lang",
     "src": "node_modules/astro/components/ClientRouter.astro?astro&type=script&index=0&lang.ts",
     "isEntry": true,
     "imports": [
-      "_prefetch.Dr31lufI.js"
+      "_prefetch.Z4wzrt2F.js"
     ]
   },
   "node_modules/photoswipe/dist/photoswipe.esm.js": {
-    "file": "_astro/photoswipe.esm.D8hKJaD8.js",
+    "file": "_astro/photoswipe.esm.C5Xh8Yzi.js",
     "name": "photoswipe.esm",
     "src": "node_modules/photoswipe/dist/photoswipe.esm.js",
     "isDynamicEntry": true
   },
   "src/components/BoardAndTeam.tsx": {
-    "file": "_astro/BoardAndTeam.B5QJ2hvc.js",
+    "file": "_astro/BoardAndTeam.D2VxKM6I.js",
     "name": "BoardAndTeam",
     "src": "src/components/BoardAndTeam.tsx",
     "isEntry": true,
     "imports": [
-      "_web.D3Ib_ysv.js",
+      "_web.CQCbheAW.js",
       "_shuffleList.DOBlvJWM.js"
     ]
   },
   "src/components/CommunityMap.tsx": {
-    "file": "_astro/CommunityMap.E5yuta8H.js",
+    "file": "_astro/CommunityMap.D0w6_cw9.js",
     "name": "CommunityMap",
     "src": "src/components/CommunityMap.tsx",
     "isEntry": true,
     "imports": [
-      "_web.D3Ib_ysv.js",
-      "_maplibre-gl-worker.u8LV9Bgr.js"
+      "_web.CQCbheAW.js",
+      "_maplibre-gl-worker.BHhPobQj.js"
     ]
   },
   "src/components/LandingPageMap.tsx": {
-    "file": "_astro/LandingPageMap.ByMOEPa3.js",
+    "file": "_astro/LandingPageMap.CxEXzn9J.js",
     "name": "LandingPageMap",
     "src": "src/components/LandingPageMap.tsx",
     "isEntry": true,
     "imports": [
-      "_web.D3Ib_ysv.js",
-      "_maplibre-gl-worker.u8LV9Bgr.js"
+      "_web.CQCbheAW.js",
+      "_maplibre-gl-worker.BHhPobQj.js"
     ]
   },
   "src/components/Sponsors.tsx": {
-    "file": "_astro/Sponsors.BkvvzuG2.js",
+    "file": "_astro/Sponsors.DiNgrRwC.js",
     "name": "Sponsors",
     "src": "src/components/Sponsors.tsx",
     "isEntry": true,
     "imports": [
-      "_web.D3Ib_ysv.js",
+      "_web.CQCbheAW.js",
       "_shuffleList.DOBlvJWM.js"
     ]
   },
   "src/components/ZoomableImage.astro?astro&type=script&index=0&lang.ts": {
-    "file": "_astro/ZoomableImage.astro_astro_type_script_index_0_lang.AHntKw3R.js",
+    "file": "_astro/ZoomableImage.astro_astro_type_script_index_0_lang.CapLBAID.js",
     "name": "ZoomableImage.astro_astro_type_script_index_0_lang",
     "src": "src/components/ZoomableImage.astro?astro&type=script&index=0&lang.ts",
     "isEntry": true,
@@ -101,13 +105,13 @@
     ]
   },
   "src/content/news/2022-05-20-terrain3d/TerrainMap.tsx": {
-    "file": "_astro/TerrainMap.CuENiNZF.js",
+    "file": "_astro/TerrainMap.CYPFHHob.js",
     "name": "TerrainMap",
     "src": "src/content/news/2022-05-20-terrain3d/TerrainMap.tsx",
     "isEntry": true,
     "imports": [
-      "_web.D3Ib_ysv.js",
-      "_maplibre-gl-worker.u8LV9Bgr.js"
+      "_web.CQCbheAW.js",
+      "_maplibre-gl-worker.BHhPobQj.js"
     ]
   },
   "src/pages/community.astro?astro&type=script&index=0&lang.ts": {
@@ -116,9 +120,9 @@
     "src": "src/pages/community.astro?astro&type=script&index=0&lang.ts",
     "isEntry": true
   },
-  "_worker__astro/maplibre-gl-worker-C6xj8iGO.js": {
+  "_worker__astro/maplibre-gl-worker-BOrYnPHS.js": {
     "src": "node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs",
-    "file": "_astro/maplibre-gl-worker-C6xj8iGO.js",
+    "file": "_astro/maplibre-gl-worker-BOrYnPHS.js",
     "isWorkerEntry": true,
     "name": "maplibre-gl-worker",
     "isDynamicEntry": false,
