@@ -17,7 +17,7 @@
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/solid-js": "^8.0.1",
-    "@fontsource/alata": "^6.0.0",
+    "@fontsource/alata": "^6.0.1",
     "@igor.dvlpr/astro-post-excerpt": "4.1.1-alpha.0",
     "@solidjs/web": "^2.0.6",
     "astro": "^7.5.3",
