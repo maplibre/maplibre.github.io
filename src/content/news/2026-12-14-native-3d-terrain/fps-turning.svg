@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" width="760" height="272" role="img" aria-labelledby="title desc">
+<title id="title">Frames per second, before and after removing Metal GPU waits</title>
+<desc id="desc">Higher is better. Range across three alternating turns per launch. Device: iPhone 15 Pro Max, iOS 27.2, 120 Hz, release build. Scene: raster basemap, hillshade, 3D terrain (exaggeration 1.5), zoom 14, pitch 60, one full turn in 10 s. Longest frame gap 43–50 ms to 17–18 ms.</desc>
+<style>
+text{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;}
+.bg{fill:#fcfcfb;stroke:#dddcd7;}
+.t1{fill:#0b0b0b;} .t2{fill:#52514e;} .t3{fill:#6f6e68;}
+.grid{stroke:#e6e5e1;stroke-width:1;} .axis{stroke:#b9b8b1;stroke-width:1;}
+.before{fill:#a7a59d;} .after{fill:#2a78d6;} .vt{fill:#2a78d6;} .oth{fill:#eb6834;}
+.othline{fill:none;stroke:#eb6834;stroke-width:2;}
+.after-l{fill:#86b6ef;} .none{fill:#d9d8d2;}
+.line1{fill:none;stroke:#2a78d6;stroke-width:2;} .line2{fill:none;stroke:#eb6834;stroke-width:2;}
+.dot1{fill:#2a78d6;stroke:#fcfcfb;stroke-width:2;} .dot2{fill:#eb6834;stroke:#fcfcfb;stroke-width:2;}
+.ref{stroke:#6f6e68;stroke-width:1.5;stroke-dasharray:5 4;fill:none;}
+.spine{stroke:#c9c8c1;stroke-width:2;}
+.chip-full{fill:#2a78d6;} .chip-part{fill:#86b6ef;} .chip-build{fill:#c9c8c1;} .chip-none{fill:#e6e5e1;}
+.hollow{fill:#fcfcfb;stroke:#2a78d6;stroke-width:2;stroke-dasharray:3 2;}
+.rowband{fill:#f3f2ef;}
+@media (prefers-color-scheme: dark){
+.bg{fill:#1a1a19;stroke:#3a3a36;}
+.t1{fill:#f0efec;} .t2{fill:#c3c2b7;} .t3{fill:#9d9c93;}
+.grid{stroke:#2e2e2b;} .axis{stroke:#55544f;}
+.before{fill:#6b6a64;} .after{fill:#3987e5;} .vt{fill:#3987e5;} .oth{fill:#d95926;}
+.othline{stroke:#d95926;}
+.after-l{fill:#1c5cab;} .none{fill:#3a3a36;}
+.line1{stroke:#3987e5;} .line2{stroke:#d95926;}
+.dot1{fill:#3987e5;stroke:#1a1a19;} .dot2{fill:#d95926;stroke:#1a1a19;}
+.ref{stroke:#9d9c93;}
+.spine{stroke:#4a4a45;}
+.chip-full{fill:#3987e5;} .chip-part{fill:#1c5cab;} .chip-build{fill:#55544f;} .chip-none{fill:#2e2e2b;}
+.hollow{fill:#1a1a19;stroke:#3987e5;}
+.rowband{fill:#222220;}
+}
+</style>
+<rect x="0.5" y="0.5" width="759.0" height="271.0" rx="10" class="bg" />
+<text x="24.0" y="34.0" class="t1" font-size="17" font-weight="600">Frames per second, before and after removing Metal GPU waits</text>
+<text x="24.0" y="54.0" class="t2" font-size="12.5">Higher is better. Range across three alternating turns per launch.</text>
+<rect x="24.0" y="70.0" width="12.0" height="12.0" rx="2" class="before" />
+<text x="42.0" y="80.0" class="t2" font-size="12">Before</text>
+<rect x="104.0" y="70.0" width="12.0" height="12.0" rx="2" class="after" />
+<text x="122.0" y="80.0" class="t2" font-size="12">After</text><line x1="118.0" y1="111.0" x2="118.0" y2="160.0" class="grid"/>
+<text x="118.0" y="178.0" class="t3" font-size="11" text-anchor="middle">0</text>
+<line x1="209.7" y1="111.0" x2="209.7" y2="160.0" class="grid"/>
+<text x="209.7" y="178.0" class="t3" font-size="11" text-anchor="middle">25</text>
+<line x1="301.3" y1="111.0" x2="301.3" y2="160.0" class="grid"/>
+<text x="301.3" y="178.0" class="t3" font-size="11" text-anchor="middle">50</text>
+<line x1="393.0" y1="111.0" x2="393.0" y2="160.0" class="grid"/>
+<text x="393.0" y="178.0" class="t3" font-size="11" text-anchor="middle">75</text>
+<line x1="484.7" y1="111.0" x2="484.7" y2="160.0" class="grid"/>
+<text x="484.7" y="178.0" class="t3" font-size="11" text-anchor="middle">100</text>
+<text x="558.0" y="194.0" class="t3" font-size="11" text-anchor="end">frames per second (the display tops out at 120)</text>
+<text x="24.0" y="106.0" class="t1" font-size="13" font-weight="600">Camera turning over 3D terrain</text>
+<text x="108.0" y="127.0" class="t2" font-size="12" text-anchor="end">Before</text>
+<rect x="118.0" y="114.0" width="115.1" height="16.0" rx="3" class="before" />
+<rect x="233.1" y="114.0" width="10.3" height="16.0" rx="3" class="before" opacity="0.45"/>
+<text x="251.4" y="127.0" class="t2" font-size="12.5">31.4–34.2 fps</text>
+<text x="108.0" y="149.0" class="t2" font-size="12" text-anchor="end">After</text>
+<rect x="118.0" y="136.0" width="437.1" height="16.0" rx="3" class="after" />
+<rect x="555.1" y="136.0" width="2.0" height="16.0" rx="3" class="after" opacity="0.45"/>
+<text x="563.8" y="149.0" class="t1" font-size="12.5" font-weight="600">119.2–119.4 fps</text>
+<line x1="118.0" y1="111.0" x2="118.0" y2="160.0" class="axis"/>
+<text x="24.0" y="226.0" class="t3" font-size="11.5">Device: iPhone 15 Pro Max, iOS 27.2, 120 Hz, release build. Scene: raster basemap, hillshade, 3D terrain</text><text x="24.0" y="242.0" class="t3" font-size="11.5">(exaggeration 1.5), zoom 14, pitch 60, one full turn in 10 s. Longest frame gap 43–50 ms to 17–18 ms.</text>
+</svg>
